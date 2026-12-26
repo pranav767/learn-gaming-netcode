@@ -1,0 +1,1551 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="The complete 0 to 1 to 100 learning path for Learn Gaming Netcode: stages, prerequisites, live and planned modules, concepts, failure models, fixes, modern solutions, electives and capstones." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="0 → 1 → 100 curriculum plan — Learn Gaming Netcode" />
+    <meta property="og:description" content="Staged mastery plan from ground zero to production game-backend operations, preserving all live modules 01–13." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/learn-gaming-netcode/favicon.svg" />
+    <title>0 → 1 → 100 curriculum plan — Learn Gaming Netcode</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('laglab.theme');
+          var theme = saved === 'dark' || saved === 'light'
+            ? saved
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#ffffff');
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+        document.addEventListener('click', function (event) {
+          var target = event.target;
+          var btn = target && target.closest ? target.closest('[data-theme-toggle]') : null;
+          if (!btn) return;
+          var root = document.documentElement;
+          var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem('laglab.theme', next);
+          } catch (error) {}
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', next === 'dark' ? '#0a0a0a' : '#ffffff');
+        });
+      })();
+    </script>
+    <link rel="stylesheet" href="/learn-gaming-netcode/_astro/index.DvAX0zMS.css" />
+    <style>
+    /* ---------- Curriculum plan preview page ---------- */
+
+    body {
+      background: var(--bg);
+    }
+
+    .plan-hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(900px 380px at 10% -30%, var(--accent-soft), transparent 72%),
+        var(--bg);
+    }
+
+    .plan-hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 58px 24px 50px;
+    }
+
+    .plan-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+    }
+
+    .plan-eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+    }
+
+    .plan-hero h1 {
+      margin: 18px 0 16px;
+      max-width: 800px;
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 650;
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .plan-hero .plan-lede {
+      margin: 0;
+      max-width: 720px;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--ink-2);
+      text-wrap: pretty;
+    }
+
+    .plan-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .plan-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+      line-height: 1.35;
+    }
+
+    .plan-chip-accent {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .doc-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 22px;
+    }
+
+    .doc-switcher a {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 550;
+      line-height: 1.3;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .doc-switcher a:hover {
+      border-color: var(--accent-border);
+      color: var(--accent-ink);
+    }
+
+    .doc-switcher a[aria-current='page'] {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .plan-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      align-items: center;
+    }
+
+    .plan-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .plan-layout {
+      display: grid;
+      grid-template-columns: 226px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 42px 24px 88px;
+    }
+
+    .plan-toc {
+      position: sticky;
+      top: 88px;
+      max-height: calc(100vh - 112px);
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+    }
+
+    .plan-toc-label {
+      margin: 0 0 12px;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .plan-toc-list,
+    .plan-toc-sub {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .plan-toc-list {
+      border-left: 1px solid var(--line);
+    }
+
+    .toc-item {
+      margin: 0;
+    }
+
+    .toc-link {
+      display: block;
+      margin-left: -1px;
+      padding: 6px 0 6px 13px;
+      border-left: 2px solid transparent;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      color: var(--ink);
+    }
+
+    .toc-link.is-active {
+      color: var(--accent-ink);
+      border-left-color: var(--accent);
+      font-weight: 550;
+    }
+
+    .plan-toc-sub {
+      margin-bottom: 2px;
+    }
+
+    .toc-h3 {
+      padding-top: 3px;
+      padding-bottom: 3px;
+      padding-left: 26px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .plan-body {
+      min-width: 0;
+      max-width: 1020px;
+    }
+
+    .plan-body > :first-child {
+      margin-top: 0;
+    }
+
+    .plan-body h2 {
+      margin: 58px 0 18px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--line);
+      font-size: clamp(23px, 2.6vw, 29px);
+      font-weight: 630;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      scroll-margin-top: 92px;
+      text-wrap: balance;
+    }
+
+    .plan-body h3 {
+      margin: 34px 0 12px;
+      font-size: 18.5px;
+      font-weight: 630;
+      line-height: 1.3;
+      letter-spacing: -0.018em;
+      color: var(--ink);
+      scroll-margin-top: 92px;
+      text-wrap: balance;
+    }
+
+    .plan-body p {
+      margin: 0 0 15px;
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: var(--ink-2);
+    }
+
+    .plan-body strong {
+      color: var(--ink);
+      font-weight: 620;
+    }
+
+    .plan-body em {
+      color: inherit;
+    }
+
+    .plan-body a {
+      color: var(--accent-ink);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    .plan-body a:hover {
+      color: var(--accent-hover);
+    }
+
+    .plan-body ul,
+    .plan-body ol {
+      margin: 0 0 18px;
+      padding-left: 1.35em;
+      color: var(--ink-2);
+    }
+
+    .plan-body li {
+      margin: 0 0 7px;
+      padding-left: 2px;
+      font-size: 15.5px;
+      line-height: 1.62;
+    }
+
+    .plan-body li::marker {
+      color: var(--muted-2);
+    }
+
+    .plan-body li > ul,
+    .plan-body li > ol {
+      margin-top: 7px;
+      margin-bottom: 4px;
+    }
+
+    .plan-body code {
+      padding: 1.5px 5px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--bg-soft);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      overflow-wrap: anywhere;
+    }
+
+    .plan-body hr {
+      height: 1px;
+      margin: 34px 0;
+      border: 0;
+      background: var(--line);
+    }
+
+    .plan-body .callout {
+      margin: 0 0 30px;
+      padding: 15px 18px;
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      background: var(--accent-soft);
+    }
+
+    .plan-body .callout p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .plan-body .table-wrap {
+      position: relative;
+      margin: 18px 0 28px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .plan-body .table-wrap:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .plan-body table {
+      width: 100%;
+      min-width: 620px;
+      margin: 0;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+      line-height: 1.52;
+      color: var(--ink-2);
+    }
+
+    .plan-body .table-wrap.table-wide table {
+      min-width: 980px;
+    }
+
+    .plan-body .table-wrap.table-xwide table {
+      min-width: 1320px;
+    }
+
+    .plan-body th {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 620;
+      text-align: left;
+      vertical-align: bottom;
+      white-space: nowrap;
+    }
+
+    .plan-body td {
+      padding: 11px 12px;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .plan-body tr:first-child td {
+      border-top: 0;
+    }
+
+    .plan-body tbody tr:nth-child(even) td {
+      background: color-mix(in srgb, var(--bg-subtle) 58%, transparent);
+    }
+
+    .plan-body td strong {
+      font-weight: 610;
+    }
+
+    .plan-body td code {
+      font-size: 0.9em;
+      white-space: normal;
+    }
+
+    .plan-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .plan-footer a {
+      color: var(--ink);
+      font-weight: 550;
+      text-decoration: none;
+    }
+
+    .plan-footer a:hover {
+      color: var(--accent-ink);
+    }
+
+    .plan-footer code {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+    }
+
+    @media (max-width: 1080px) {
+      .plan-layout {
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 34px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .plan-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        padding-top: 30px;
+      }
+
+      .plan-toc {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--bg-subtle);
+      }
+
+      .plan-toc-table {
+        border-left: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px 18px;
+      }
+
+      .toc-link {
+        margin-left: 0;
+        padding: 5px 0 5px 10px;
+        border-left: 2px solid transparent;
+      }
+
+      .plan-toc-sub {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .plan-hero-inner {
+        padding: 40px 18px 36px;
+      }
+
+      .plan-hero .plan-lede {
+        font-size: 16.5px;
+      }
+
+      .plan-layout {
+        padding: 24px 18px 64px;
+      }
+
+      .plan-toc-table {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .plan-body h2 {
+        margin-top: 46px;
+      }
+
+      .plan-body p,
+      .plan-body li {
+        font-size: 15px;
+      }
+
+      .plan-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toc-link {
+        transition: none;
+      }
+    }
+  
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/learn-gaming-netcode/" aria-label="Learn Gaming Netcode home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="17" height="17" fill="none">
+              <path d="M5 19c5 0 4-10 9-10s4 10 9 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+              <circle cx="5" cy="19" r="2.5" fill="currentColor"></circle>
+              <circle cx="14" cy="9" r="2.5" fill="currentColor"></circle>
+              <circle cx="23" cy="19" r="2.5" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-name">Learn Gaming Netcode</span>
+        </a>
+
+        <a class="header-back" href="/learn-gaming-netcode/" aria-label="Back to the current site">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 12H5" />
+            <path d="m11 6-6 6 6 6" />
+          </svg>
+          <span class="header-back-label">Back to site</span>
+        </a>
+
+        <div class="header-actions">
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" title="Toggle theme">
+            <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"></path>
+            </svg>
+            <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="plan-hero">
+        <div class="plan-hero-inner">
+          <span class="plan-eyebrow">
+            <span class="plan-eyebrow-dot" aria-hidden="true"></span>
+            Learn Gaming Netcode · Learning path
+          </span>
+          <h1>0 → 1 → 100 curriculum plan</h1>
+          <p class="plan-lede">
+            A staged path from ground-zero vocabulary to production mastery: basics first, then a working netcode loop, then stateful servers, fleets, live data, advanced models and capstones. Every area keeps failure models, fixes and modern solutions in view.
+          </p>
+          <div class="plan-meta">
+            <span class="plan-chip plan-chip-accent">0 → 1 → 100</span>
+            <span class="plan-chip">13 live · 13 planned</span>
+            <span class="plan-chip">Updated 26 Dec 2026</span>
+          </div>
+          <nav class="doc-switcher" aria-label="Curriculum documents">
+            <a href="/learn-gaming-netcode/curriculum.html">Roadmap &amp; source map</a>
+            <a href="/learn-gaming-netcode/source-inventory.html">Source inventory</a>
+            <a href="/learn-gaming-netcode/zero-to-hundred-plan.html" aria-current="page">0 → 1 → 100 plan</a>
+          </nav>
+          <div class="plan-hero-actions">
+            <a class="btn btn-primary" href="/learn-gaming-netcode/">
+              Open 13-module site
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12h15" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="#sec-1-how-to-read-this-plan">Jump to the plan</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="plan-layout">
+        <aside class="plan-toc" aria-label="On this page">
+          <p class="plan-toc-label">On this page</p>
+          <ul class="plan-toc-list plan-toc-table">
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-1-how-to-read-this-plan">1. How to read this plan</a>
+          <ul class="plan-toc-sub"><li><a class="toc-link toc-h3" href="#sec-1-1-altitudes">1.1 Altitudes</a></li><li><a class="toc-link toc-h3" href="#sec-1-2-canonical-identifiers-and-crosswalk">1.2 Canonical identifiers and crosswalk</a></li><li><a class="toc-link toc-h3" href="#sec-1-3-product-and-delivery-rules-unchanged">1.3 Product and delivery rules (unchanged)</a></li></ul>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-2-0-1-100-at-a-glance">2. 0 → 1 → 100 at a glance</a>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-3-recommended-next-build-waves-proposals-only">3. Recommended next build waves (proposals only)</a>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-4-stage-0-ground-zero-0-1">4. Stage 0 — Ground zero (0 → 1)</a>
+          <ul class="plan-toc-sub"><li><a class="toc-link toc-h3" href="#sec-4-1-orientation-unnumbered-not-a-module">4.1 Orientation (unnumbered; not a module)</a></li><li><a class="toc-link toc-h3" href="#sec-4-2-l01-d01-feel-the-lag">4.2 L01 · D01 — Feel the Lag</a></li><li><a class="toc-link toc-h3" href="#sec-4-3-l02-d02-tick-rate-trade-off">4.3 L02 · D02 — Tick Rate Trade-off</a></li><li><a class="toc-link toc-h3" href="#sec-4-4-l03-d03-smooth-remote-players">4.4 L03 · D03 — Smooth Remote Players</a></li></ul>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-5-stage-1-first-working-netcode-1">5. Stage 1 — First working netcode (1)</a>
+          <ul class="plan-toc-sub"><li><a class="toc-link toc-h3" href="#sec-5-1-l04-d04-predict-your-input">5.1 L04 · D04 — Predict Your Input</a></li><li><a class="toc-link toc-h3" href="#sec-5-2-l05-d05-reconcile-and-replay">5.2 L05 · D05 — Reconcile &amp; Replay</a></li><li><a class="toc-link toc-h3" href="#sec-5-3-l06-d06-rubber-band-detective">5.3 L06 · D06 — Rubber-band Detective</a></li><li><a class="toc-link toc-h3" href="#sec-5-4-l07-d07-lag-compensation">5.4 L07 · D07 — Lag Compensation</a></li><li><a class="toc-link toc-h3" href="#sec-5-5-l08-d08-is-it-even-the-network">5.5 L08 · D08 — Is It Even the Network?</a></li><li><a class="toc-link toc-h3" href="#sec-5-6-l09-d09-same-inputs-same-world">5.6 L09 · D09 — Same Inputs, Same World</a></li><li><a class="toc-link toc-h3" href="#sec-5-7-l10-d10-packets-get-lost-streams-get-stuck">5.7 L10 · D10 — Packets Get Lost, Streams Get Stuck</a></li></ul>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-6-stage-100-production-and-mastery">6. Stage 100 — Production &amp; mastery</a>
+          <ul class="plan-toc-sub"><li><a class="toc-link toc-h3" href="#sec-6a-live-production-backbone-l11-l13">6A. Live production backbone (L11–L13)</a></li><li><a class="toc-link toc-h3" href="#sec-6b-unbuilt-advanced-netcode-and-production-modules">6B. Unbuilt advanced netcode &amp; production modules</a></li></ul>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-7-electives-and-specialization-paths">7. Electives and specialization paths</a>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-8-capstones-assessments-and-deferred-labs">8. Capstones, assessments and deferred labs</a>
+          <ul class="plan-toc-sub"><li><a class="toc-link toc-h3" href="#sec-8-1-assessment-rubric">8.1 Assessment rubric</a></li><li><a class="toc-link toc-h3" href="#sec-8-2-capstones">8.2 Capstones</a></li><li><a class="toc-link toc-h3" href="#sec-8-3-deferred-labs-do-not-block-the-static-site">8.3 Deferred labs (do not block the static site)</a></li></ul>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-9-open-decisions-and-source-caveats">9. Open decisions and source caveats</a>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-10-one-page-takeaway">10. One-page takeaway</a>
+        </li>
+          </ul>
+        </aside>
+
+        <article class="plan-body"><div class="callout"><p><strong>Status:</strong> full learning-path plan built from the verified source inventory. Modules <strong>L01–L07</strong> remain Part 1 in their original order; the six shipped Level 4 labs remain live in their current public order <strong>L08–L13</strong>. Draft planning IDs <strong>D01–D26</strong> stay stable for cross-referencing: <strong>L11 = D16</strong>, <strong>L12 = D17</strong>, <strong>L13 = D24</strong>. Everything labelled <em>planned</em> below is a proposal, not a live module. VM, live-server and real-game labs remain deferred.
+<strong>Date:</strong> 2026-12-26
+<strong>Companions:</strong> <a href="curriculum.html">Curriculum &amp; source map</a> · <a href="source-inventory.html">Source inventory</a></p></div>
+<h2 id="sec-1-how-to-read-this-plan">1. How to read this plan</h2>
+<p>The curriculum uses three altitudes and two numbering systems so that nothing gets silently renumbered or deleted.</p>
+<h3 id="sec-1-1-altitudes">1.1 Altitudes</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Band</th>
+<th>Who it is for</th>
+<th>What “done” means</th>
+<th>Where it lives now</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>0 — Ground zero</strong></td>
+<td>No netcode background; comfortable with basic programming ideas.</td>
+<td>Can explain why online games lag, tick, interpolate, and what a snapshot is; reads a latency/jitter/loss number without blaming RTT by reflex.</td>
+<td>Live <strong>L01–L03</strong> plus the unnumbered orientation in §4.1.</td>
+</tr>
+<tr>
+<td><strong>1 — First working netcode</strong></td>
+<td>Can write simple functions and wants to build/debug a playable loop.</td>
+<td>Implements prediction, reconciliation, trace debugging, fairness, diagnosis, lockstep and packet handling; can defend model choices.</td>
+<td>Live <strong>L04–L10</strong>.</td>
+</tr>
+<tr>
+<td><strong>100 — Production &amp; mastery</strong></td>
+<td>Wants to ship and operate multiplayer systems; understands trade-offs and trust boundaries.</td>
+<td>Runs stateful game-server fleets, live schema/data changes, databases, matchmaking/locations, advanced netcode/anti-cheat and capstones; knows when a source is unverified and when a simple answer is wrong.</td>
+<td>Live <strong>L11–L13</strong>, then unbuilt drafts <strong>D11–D15, D18–D23, D25–D26</strong>, capstones/electives.</td>
+</tr>
+</tbody></table></div>
+<h3 id="sec-1-2-canonical-identifiers-and-crosswalk">1.2 Canonical identifiers and crosswalk</h3>
+<ul>
+<li><strong>L01–L13</strong> = current public site order. <strong>Do not renumber live modules or move L01–L07 out of Part 1.</strong></li>
+<li><strong>D01–D26</strong> = stable draft IDs from the full curriculum map. They are planning IDs, not necessarily future display orders.</li>
+<li>Future display orders should be assigned only when a module ships (next available <strong>L14+</strong>), and every listing must keep both the display order and draft ID until the map is reconciled.</li>
+</ul>
+<div class="table-wrap table-wide" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Live order</th>
+<th>Live title / slug</th>
+<th>Draft ID</th>
+<th>Stage</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>L01</td>
+<td>Feel the Lag (<code>feel-the-lag</code>)</td>
+<td>D01</td>
+<td>0→1</td>
+<td>Live</td>
+</tr>
+<tr>
+<td>L02</td>
+<td>Tick Rate Trade-off (<code>tick-rate</code>)</td>
+<td>D02</td>
+<td>0→1</td>
+<td>Live</td>
+</tr>
+<tr>
+<td>L03</td>
+<td>Smooth Remote Players (<code>smooth-remote-players</code>)</td>
+<td>D03</td>
+<td>0→1</td>
+<td>Live</td>
+</tr>
+<tr>
+<td>L04</td>
+<td>Predict Your Input (<code>predict-your-input</code>)</td>
+<td>D04</td>
+<td>1</td>
+<td>Live</td>
+</tr>
+<tr>
+<td>L05</td>
+<td>Reconcile &amp; Replay (<code>reconcile-and-replay</code>)</td>
+<td>D05</td>
+<td>1</td>
+<td>Live</td>
+</tr>
+<tr>
+<td>L06</td>
+<td>Rubber-band Detective (<code>rubber-band-detective</code>)</td>
+<td>D06</td>
+<td>1</td>
+<td>Live</td>
+</tr>
+<tr>
+<td>L07</td>
+<td>Lag Compensation (<code>lag-compensation</code>)</td>
+<td>D07</td>
+<td>1</td>
+<td>Live</td>
+</tr>
+<tr>
+<td>L08</td>
+<td>Is It Even the Network? (<code>is-it-even-the-network</code>)</td>
+<td>D08</td>
+<td>1</td>
+<td>Live</td>
+</tr>
+<tr>
+<td>L09</td>
+<td>Same Inputs, Same World (<code>same-inputs-same-world</code>)</td>
+<td>D09</td>
+<td>1</td>
+<td>Live</td>
+</tr>
+<tr>
+<td>L10</td>
+<td>Packets Get Lost, Streams Get Stuck (<code>packets-get-lost</code>)</td>
+<td>D10</td>
+<td>1</td>
+<td>Live</td>
+</tr>
+<tr>
+<td>L11</td>
+<td>Your Game Server Isn’t a Web API (<code>game-server-not-a-web-api</code>)</td>
+<td><strong>D16</strong></td>
+<td>100</td>
+<td>Live</td>
+</tr>
+<tr>
+<td>L12</td>
+<td>Fleets, Allocation &amp; Autoscaling (<code>fleets-allocation-autoscaling</code>)</td>
+<td><strong>D17</strong></td>
+<td>100</td>
+<td>Live</td>
+</tr>
+<tr>
+<td>L13</td>
+<td>Change the Schema While Players Are Online (<code>change-the-schema-while-players-online</code>)</td>
+<td><strong>D24</strong></td>
+<td>100</td>
+<td>Live</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Rewind the Whole Match (<code>rewind-the-whole-match</code>)</td>
+<td>D11</td>
+<td>100</td>
+<td>Planned — advanced</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Who Gets the Bandwidth? (<code>who-gets-the-bandwidth</code>)</td>
+<td>D12</td>
+<td>100</td>
+<td>Planned — core</td>
+</tr>
+<tr>
+<td>—</td>
+<td>The Server Is the Man (<code>the-server-is-the-man</code>)</td>
+<td>D13</td>
+<td>100</td>
+<td>Planned — core</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Bits on the Wire (<code>bits-on-the-wire</code>)</td>
+<td>D14</td>
+<td>100</td>
+<td>Planned — candidate/elective</td>
+</tr>
+<tr>
+<td>—</td>
+<td>The Other Half of Online (<code>the-other-half-of-online</code>)</td>
+<td>D15</td>
+<td>100</td>
+<td>Planned — core; backend map provisional</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Rooms, Seats &amp; Reuse (<code>rooms-seats-and-reuse</code>)</td>
+<td>D18</td>
+<td>100</td>
+<td>Planned — advanced</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Update the Fleet Without Kicking Players Out (<code>update-the-fleet-without-kicking-players</code>)</td>
+<td>D19</td>
+<td>100</td>
+<td>Planned — core</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Where on Earth Should the Servers Live? (<code>where-should-servers-live</code>)</td>
+<td>D20</td>
+<td>100</td>
+<td>Planned — core</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Matchmaking Is a Latency Product (<code>matchmaking-is-a-latency-product</code>)</td>
+<td>D21</td>
+<td>100</td>
+<td>Planned — core</td>
+</tr>
+<tr>
+<td>—</td>
+<td>When the Direct Path Fails (<code>when-the-direct-path-fails</code>)</td>
+<td>D22</td>
+<td>100</td>
+<td>Planned — advanced/elective</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Databases at Launch (<code>databases-at-launch</code>)</td>
+<td>D23</td>
+<td>100</td>
+<td>Planned — core</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Fix Live Player Data Safely (<code>fix-live-player-data-safely</code>)</td>
+<td>D25</td>
+<td>100</td>
+<td>Planned — core</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Sandboxing &amp; Blast Radius (<code>sandboxing-and-blast-radius</code>)</td>
+<td>D26</td>
+<td>100</td>
+<td><strong>Parked</strong> — intended source unconfirmed</td>
+</tr>
+</tbody></table></div>
+<h3 id="sec-1-3-product-and-delivery-rules-unchanged">1.3 Product and delivery rules (unchanged)</h3>
+<ul>
+<li>Browser-first, static, no install: <strong>short lesson → code-edit lab with deterministic checks and a simulation proof → recap + self-check quiz</strong>.</li>
+<li>Progress stays in <code>localStorage</code>; deployed as static GitHub Pages under <code>/learn-gaming-netcode/</code>.</li>
+<li>No VM, live server, real-game dependency, or tunnel is required for the main path.</li>
+<li>Existing modules 01–07 stay Part 1. Additive changes only; no deletions of modules or research.</li>
+<li>VM/live/real-game experiences are later optional extensions, not prerequisites for the browser credential.</li>
+</ul>
+<hr>
+<h2 id="sec-2-0-1-100-at-a-glance">2. 0 → 1 → 100 at a glance</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Current live path</th>
+<th>Planned additions</th>
+<th>Exit proof</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>0 — Ground zero</strong></td>
+<td>L01 Feel the Lag, L02 Tick Rate Trade-off, L03 Smooth Remote Players</td>
+<td>Orientation micro-lessons / glossary (§4.1)</td>
+<td>Learner can diagnose a simple feel problem (latency vs tick vs interpolation) and passes L01–L03 checks.</td>
+</tr>
+<tr>
+<td><strong>1 — First working netcode</strong></td>
+<td>L04 Predict Your Input, L05 Reconcile &amp; Replay, L06 Rubber-band Detective, L07 Lag Compensation, L08 Is It Even the Network?, L09 Same Inputs, Same World, L10 Packets Get Lost</td>
+<td>Optional reading from multiplayernetworking.com and source-inventory</td>
+<td>Learner implements a prediction/reconciliation loop, reads a trace and names the true bottleneck, and can contrast authoritative server, lockstep and UDP/TCP trade-offs.</td>
+</tr>
+<tr>
+<td><strong>100 — Production &amp; mastery</strong></td>
+<td><strong>L11 Your Game Server Isn’t a Web API (D16)</strong>, <strong>L12 Fleets, Allocation &amp; Autoscaling (D17)</strong>, <strong>L13 Change the Schema While Players Are Online (D24)</strong></td>
+<td>D11–D15, D18–D23, D25, D26 (parked), electives, CP-1/CP-2, deferred VM labs</td>
+<td>Learner can operate the lifecycle (Ready/Reserved/Allocated/Unhealthy/Shutdown), order allocation/autoscaling rules, run a six-phase schema migration, choose network model/topology, and complete a capstone under fault injection.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Total live today:</strong> 13 modules. Lab-minute labels sum to <strong>135 minutes</strong> (about 2 h 15 min) plus reading, quizzes and experimentation.</p>
+<hr>
+<h2 id="sec-3-recommended-next-build-waves-proposals-only">3. Recommended next build waves (proposals only)</h2>
+<p>This is a build recommendation, not a change to the live order.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Wave</th>
+<th>Modules</th>
+<th>Why this grouping</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Already shipped (first wave)</strong></td>
+<td>L08–L10, L11/D16, L12/D17, L13/D24</td>
+<td>Proves trace, simulation, code and backend-style labs without VMs.</td>
+</tr>
+<tr>
+<td><strong>Wave 2 — finish the core production path</strong></td>
+<td>L/D19 Update the Fleet Without Kicking Players Out; D23 Databases at Launch; D20 Where on Earth Should the Servers Live?; D21 Matchmaking Is a Latency Product; D18 Rooms, Seats &amp; Reuse; D25 Fix Live Player Data Safely</td>
+<td>Extends live L11–L13 into rollout, data, placement, queueing and safe admin operations. Each can be a browser lab.</td>
+</tr>
+<tr>
+<td><strong>Wave 3 — finish the core netcode path</strong></td>
+<td>D12 Who Gets the Bandwidth?; D13 The Server Is the Man; D11 Rewind the Whole Match; D15 The Other Half of Online; D22 When the Direct Path Fails</td>
+<td>Completes replication/trust, alternative network model and platform services; D13 should ship before any competitive capstone.</td>
+</tr>
+<tr>
+<td><strong>Electives / parked</strong></td>
+<td>D14 Bits on the Wire; D26 Sandboxing &amp; Blast Radius</td>
+<td>D14 is optional depth. D26 waits for the correct source.</td>
+</tr>
+</tbody></table></div>
+<p>Dependencies:</p>
+<ul>
+<li>D18 needs L12/D17; D19 needs L11/D16 + L12/D17; D20/D21 pair naturally; D23/D25 follow L13/D24; D12/D13 deepen L08–L10; D11 builds on L09 and L05; D22 builds on L08/L10 and Mandel relay/P2P talks.</li>
+</ul>
+<hr>
+<h2 id="sec-4-stage-0-ground-zero-0-1">4. Stage 0 — Ground zero (0 → 1)</h2>
+<p><strong>Goal:</strong> replace “the game lags” with a small set of testable mechanisms. No networking math prerequisite beyond percentages and averages; basic programming syntax helps.</p>
+<h3 id="sec-4-1-orientation-unnumbered-not-a-module">4.1 Orientation (unnumbered; not a module)</h3>
+<p><strong>Concepts:</strong> client vs server; dedicated server authority; state snapshot; tick rate; latency/RTT; jitter; packet loss; interpolation; prediction; local vs remote player. Emphasise the source lesson from mas “What is lag?” that <strong>lag is a symptom with many causes</strong>, not a synonym for ping.</p>
+<p><strong>Failure models → fixes / modern solutions:</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Failure model</th>
+<th>Why it misleads beginners</th>
+<th>Fix / modern framing</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“High ping is the only lag”</td>
+<td>Low average RTT can hide jitter, hitches, low FPS, TCP stalls or tick quantization.</td>
+<td>Introduce an added-latency budget early; L08 makes it quantitative.</td>
+</tr>
+<tr>
+<td>“Send more snapshots” / “just raise tick rate”</td>
+<td>Bandwidth and CPU rise with rate; packet loss and jitter still hurt.</td>
+<td>Trade-off framing in L02; prioritization in D12.</td>
+</tr>
+<tr>
+<td>“Use TCP so packets arrive”</td>
+<td>Ordered delivery turns loss into head-of-line blocking delay.</td>
+<td>UDP + application reliability in L10; redundancy and rewind in later modules.</td>
+</tr>
+<tr>
+<td>“Clients can just tell the server where they are”</td>
+<td>Client authority is trivially cheatable.</td>
+<td>Server authority from the start; trust boundaries in D13.</td>
+</tr>
+</tbody></table></div>
+<p><strong>Reading (optional):</strong> Gaffer’s “What Every Programmer Needs To Know About Game Networking”; mas “What is lag?”; <em>1500 Archers</em> for historical context.</p>
+<h3 id="sec-4-2-l01-d01-feel-the-lag">4.2 L01 · D01 — Feel the Lag</h3>
+<ul>
+<li><strong>Stage/type:</strong> 0→1, Level 1 · Simulation · 8 min · <strong>Live</strong>.</li>
+<li><strong>Concepts:</strong> interpolation delay; local input response vs remote smoothness; buffering snapshots to hide jitter; why prediction is not yet involved.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Remote players teleport/stutter</em> → buffer snapshots/interpolate instead of snapping; modern engines interpolate remote proxies while predicting local input.</li>
+<li><em>Increasing delay until everything is smooth</em> → adds input-to-display lag; tune delay to jitter and snapshot cadence, not to worst-case forever.</li>
+<li><em>Blaming network RTT for local feel</em> → isolate local prediction/interpolation from transport.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> implement <code>predictPosition()</code> and choose <code>INTERPOLATION_DELAY_MS</code>; pass code checks and collect 3 orbs. <strong>Outcome:</strong> explain the interpolation-vs-responsiveness trade-off and name what the local player should feel versus see.</li>
+</ul>
+<h3 id="sec-4-3-l02-d02-tick-rate-trade-off">4.3 L02 · D02 — Tick Rate Trade-off</h3>
+<ul>
+<li><strong>Stage/type:</strong> 0→1, Level 1 · Simulation · 8 min · <strong>Live</strong>.</li>
+<li><strong>Concepts:</strong> tick/server step rate; snapshot rate; bandwidth per second; quantisation of world updates; smoothness vs cost.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Choosing maximum tick rate</em> → bandwidth/CPU blow up; mas scaling post shows how tick/snapshot rates multiply cost; use subticks or event-driven updates where the simulation allows.</li>
+<li><em>Too-low tick</em> → visible stepping and up to a full tick of input wait (Titanfall 1 at 10 Hz = 100 ms; 60 Hz = 16.67 ms).</li>
+<li><em>Confusing tick rate with render FPS</em> → clients can render between snapshots; keep server tick and snapshot/update cadence explicit.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> implement <code>bandwidthKBps(rateHz)</code> and choose <code>SNAPSHOT_RATE_HZ</code>; satisfy smoothness and bandwidth bounds. <strong>Outcome:</strong> compute bandwidth from rate and justify a cadence.</li>
+</ul>
+<h3 id="sec-4-4-l03-d03-smooth-remote-players">4.4 L03 · D03 — Smooth Remote Players</h3>
+<ul>
+<li><strong>Stage/type:</strong> 0→1, Level 1 · Simulation · 9 min · <strong>Live</strong>.</li>
+<li><strong>Concepts:</strong> snapshot buffering, interpolation, jitter buffer, playback delay, hold-frame decision.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Jitter causes jittery remote motion</em> → hold a small interpolation buffer (playback slightly behind newest snapshot).</li>
+<li><em>Buffer too large</em> → sluggish remote actions; cap added delay.</li>
+<li><em>Extrapolation without bounds</em> → overshoot on direction changes; prefer interpolation for remote display, predict only local player in this model.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> complete <code>shouldHoldFrame()</code> and choose delay; pass smoothness across seeds and stay under the added-delay cap. <strong>Outcome:</strong> explain why a jitter buffer is a delay budget.</li>
+</ul>
+<p><strong>Stage 0 exit check:</strong> learner can define RTT, jitter, tick, snapshot, interpolation; can look at a sample trace and separate transport latency, tick quantization and interpolation delay; passes L01–L03. If not, repeat the three labs and read mas “What is lag?” before L04.</p>
+<hr>
+<h2 id="sec-5-stage-1-first-working-netcode-1">5. Stage 1 — First working netcode (1)</h2>
+<p><strong>Goal:</strong> build and debug a responsive, authoritative loop; know where prediction/reconciliation/fairness stop and where diagnosis/model choice begins.</p>
+<h3 id="sec-5-1-l04-d04-predict-your-input">5.1 L04 · D04 — Predict Your Input</h3>
+<ul>
+<li><strong>Stage/type:</strong> 1, Level 2 · Code lab · 12 min · <strong>Live</strong>.</li>
+<li><strong>Concepts:</strong> deterministic client-side movement simulation; normalized diagonal movement; pure state update; separating input from rendering; prediction as a local optimistic guess.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Diagonal speed bug</em> → normalize movement vector before scaling by speed; tests catch non-axis drift.</li>
+<li><em>Frame-rate-dependent movement</em> → integrate with fixed <code>dt</code> and same math on client/server (alternatively use fixed-point where cross-platform determinism is required).</li>
+<li><em>Mutating shared state in a prediction helper</em> → keep <code>predictPosition()</code> pure so replay can call it repeatedly.</li>
+<li><em>Treating prediction as authority</em> → server remains authoritative; prediction only hides RTT.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> normalize diagonal movement and implement pure <code>predictPosition()</code>; deterministic checks pass. <strong>Outcome:</strong> implement local prediction that can be safely replayed.</li>
+</ul>
+<h3 id="sec-5-2-l05-d05-reconcile-and-replay">5.2 L05 · D05 — Reconcile &amp; Replay</h3>
+<ul>
+<li><strong>Stage/type:</strong> 1, Level 2 · Code lab · 16 min · <strong>Live</strong>.</li>
+<li><strong>Concepts:</strong> server snapshot + pending input buffer; <code>seq</code>/<code>ackSeq</code>; correction threshold or unconditional correction; replay unacknowledged inputs from authoritative state; keeping the local player responsive while accepting the server’s truth.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Trust the first server snapshot and drop pending inputs</em> → visible bounce and lost local intent; always start from snapshot then replay inputs newer than ack.</li>
+<li><em>Gate corrections behind “only if error is large”</em> → Gaffer/mas warn small undetected drifts become pops; apply server correction and replay so reconciliation is continuously exercised.</li>
+<li><em>Replay inputs already acknowledged</em> → double-apply movement; use sequence numbers to know exactly which pending inputs remain.</li>
+<li><em>Correction code disagrees with prediction code</em> → client/server math drift; share the same movement function, test determinism.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> implement <code>reconcile(snapshot, pendingInputs, speed)</code>; pass trust/replay/closed-loop tests. <strong>Outcome:</strong> explain snapshot-first-then-replay and closed-loop convergence.</li>
+</ul>
+<h3 id="sec-5-3-l06-d06-rubber-band-detective">5.3 L06 · D06 — Rubber-band Detective</h3>
+<ul>
+<li><strong>Stage/type:</strong> 1, Level 2 · Trace lab · 12 min · <strong>Live</strong>.</li>
+<li><strong>Concepts:</strong> reading time-series traces; sawtooth pattern; locating client-side bugs from symptoms; snapshot handling; speed integration; validation of fixes with closed-loop proof.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Periodic backward yanks (sawtooth)</em> → find hidden local cause instead of raising interpolation delay; in the lab, fix movement speed calculation and snapshot handler.</li>
+<li><em>Diagnosing from vibes</em> → trace-specific evidence: timestamps, ack sequences, speed, server vs client positions.</li>
+<li><em>Fixing one symptom, leaving the loop broken</em> → prove the fix with a closed-loop harness.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> diagnose sawtooth, find two hidden bugs, fix speed and snapshot handler; closed-loop proof passes. <strong>Outcome:</strong> debug netcode from traces rather than guessing.</li>
+</ul>
+<h3 id="sec-5-4-l07-d07-lag-compensation">5.4 L07 · D07 — Lag Compensation</h3>
+<ul>
+<li><strong>Stage/type:</strong> 1, Level 3 · Simulation · 10 min · <strong>Live</strong>.</li>
+<li><strong>Concepts:</strong> server historical-state ring buffer; rewind to what the shooter saw; RTT-based rewind window; server timing authority; fairness between low- and high-ping players; cap as anti-abuse.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>No rewind</em> → high-ping players must lead shots; hits on what they saw are rejected.</li>
+<li><em>Unbounded rewind</em> → high-ping/lag-switch players shoot deep into the past and hit behind cover; cap window (~100 ms recommended, never beyond ~250 ms worst case per mas); validate server-side timing and rate.</li>
+<li><em>Using one-way latency instead of round trip</em> → under- or over-rewind; rewind ≈ RTT plus a small buffer, clamped.</li>
+<li><em>Rewinding everything including game state</em> → deep-state corrections get expensive; keep authoritative server history and rewind only what hit validation needs.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> implement <code>rewindWindowMs(rtt)</code> and <code>shouldAcceptStaleShot(rtt)</code>; fair shots land and stale shots are rejected. <strong>Outcome:</strong> explain the fairness/exploit trade-off of lag compensation.</li>
+</ul>
+<p><strong>Milestone 1A (after L07):</strong> learner has a working authoritative movement loop with prediction, reconciliation, trace debugging and capped lag compensation.</p>
+<h3 id="sec-5-5-l08-d08-is-it-even-the-network">5.5 L08 · D08 — Is It Even the Network?</h3>
+<ul>
+<li><strong>Stage/type:</strong> 1, Level 4 · Trace lab · 10 min · <strong>Live</strong> (<code>is-it-even-the-network</code>).</li>
+<li><strong>Concepts:</strong> added-latency budget, not just RTT. In the shipped model:
+<code>budget = max(0, 1000/clientFps − 1000/60) + 1000/serverHz + 1000/snapshotHz + inputBufferMs + 2×jitterMs + serverHitchMs + (tcpStallMs only when transport is TCP and lossPct &gt; 0)</code>.
+Diagnosis order: server hitch ≥ 100 ms, TCP stall ≥ 100 ms with loss, low-FPS frame cost ≥ 25 ms, doubled jitter ≥ 80 ms; <strong>largest score wins</strong>, fallback RTT. Ignore the TCP stall counter on UDP or zero loss.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Fine ping, laggy feel</em> → budget exposes FPS, tick/snapshot quantisation, jitter, hitch, TCP HoL; fix the dominant term, not the average RTT.</li>
+<li><em>Misreading counters</em> → do not blame TCP on UDP/no-loss; do not blame server hitch when it is client frame time.</li>
+<li><em>One cause per ticket</em> → real telemetry can stack causes; use weighted contributions and ground-truth checks.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> implement <code>lagBudget(sample)</code> and <code>diagnoseLag(trace)</code>; attribution matches hidden ground truth and effective latency meets budget across four support-ticket scenarios (low FPS, server hitch, TCP stall, jittery Wi-Fi). <strong>Outcome:</strong> defend a diagnosis from telemetry.</li>
+</ul>
+<h3 id="sec-5-6-l09-d09-same-inputs-same-world">5.6 L09 · D09 — Same Inputs, Same World</h3>
+<ul>
+<li><strong>Stage/type:</strong> 1, Level 4 · Simulation · 10 min · <strong>Live</strong> (<code>same-inputs-same-world</code>).</li>
+<li><strong>Concepts:</strong> deterministic lockstep; peers exchange commands, not world state (1500 Archers); turn scheduling ahead of latency; input-delay buffer vs responsiveness; speed control/host target frame rate; checksums/desync detection; determinism discipline (fixed math, seeded RNG, identical call counts); NAT/relay and lag-switch considerations from mas network models.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>One peer’s tiny nondeterminism desyncs the match</em> → seeded synchronized RNG, fixed-point math, deterministic ordering/iteration, checksums, recorded command logs for repro.</li>
+<li><em>Slowest peer stalls everyone</em> → schedule turns ahead; adapt turn length smoothly; relay/authoritative variants penalise or drop laggers; rollback for fighting games.</li>
+<li><em>Buffer too small/large</em> → drops commands or adds needless input delay; choose buffer to cover jitter/loss within input-delay budget.</li>
+<li><em>Client cheat via commands or lag switch</em> → validate commands send/receive; authoritative simulation server or relay time-keeper when rewards/rank matter.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> build turn engine; schedule commands N turns ahead; run two clients at different RTTs; identical checksum each turn, no stall under jitter, injected non-deterministic call detected as out-of-sync. <strong>Outcome:</strong> reason about determinism and lockstep trade-offs; know when not to use lockstep.</li>
+</ul>
+<h3 id="sec-5-7-l10-d10-packets-get-lost-streams-get-stuck">5.7 L10 · D10 — Packets Get Lost, Streams Get Stuck</h3>
+<ul>
+<li><strong>Stage/type:</strong> 1, Level 4 · Simulation · 10 min · <strong>Live</strong> (<code>packets-get-lost</code>).</li>
+<li><strong>Concepts:</strong> TCP ordered reliable stream vs UDP datagrams; head-of-line blocking; sequence numbers/acks; redundancy (repeat recent unacked inputs); gap-filling receiver; idempotent input handling; loss vs latency; burst loss vs average loss.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>One lost TCP segment freezes all later state</em> → realtime traffic over UDP with its own reliability policy; WebSocket/HTTP inherit TCP HoL.</li>
+<li><em>Waiting for retransmission before advancing</em> → duplicate recent unacked inputs in subsequent packets; receiver accepts newest useful data and fills gaps when they arrive.</li>
+<li><em>Duplicate/out-of-order processing corrupts state</em> → sequence/ack checks, dedupe, idempotent receiver.</li>
+<li><em>Sizing redundancy for average loss only</em> → mas: loss is bursty; size for bursts and measure spikes.</li>
+<li><em>Making every message reliable</em> → unnecessary retransmit delay; choose reliability selectively (e.g. inputs/events, not fresh snapshots).</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> implement sequence/ack handling and resend/duplicate-recent-inputs policy with gap-filling receiver; TCP queue vs UDP channel under burst loss/jitter shows visible TCP stall spike while useful input freshness is preserved, and duplicates/out-of-order packets are safe. <strong>Outcome:</strong> choose delivery semantics per message type.</li>
+</ul>
+<p><strong>Stage 1 exit check:</strong> learner can build a small authoritative movement loop (L04–L07), diagnose a multi-cause trace (L08), explain deterministic lockstep and when it fails (L09), and choose UDP/reliability semantics under burst loss (L10). <strong>Stage 1 capstone equivalent:</strong> combine L04–L07 into a self-authored closed-loop prototype.</p>
+<hr>
+<h2 id="sec-6-stage-100-production-and-mastery">6. Stage 100 — Production &amp; mastery</h2>
+<p><strong>Goal:</strong> operate stateful multiplayer systems and make correct architecture choices under cost, failure, fairness and live traffic. This stage starts with the three live production modules, then covers unbuilt advanced/production modules, electives and capstones.</p>
+<h3 id="sec-6a-live-production-backbone-l11-l13">6A. Live production backbone (L11–L13)</h3>
+<h4>6A.1 L11 · D16 — Your Game Server Isn’t a Web API</h4>
+<ul>
+<li><strong>Stage/type:</strong> 100, Level 4 · Trace lab · 10 min · <strong>Live</strong> (<code>game-server-not-a-web-api</code>).</li>
+<li><strong>Concepts:</strong> long-lived stateful ticking process vs stateless request handler; containers/Pods/Deployments/Services; Agones <code>GameServer</code> + SDK sidecar; GameServer states and transitions; <code>READY</code>, <code>ALLOCATE</code>, <code>RESERVE</code>, <code>WATCH</code>, <code>LABEL</code>, <code>ANNOTATION</code>, <code>SHUTDOWN/EXIT</code>, <code>CRASH</code>, <code>UNHEALTHY</code>, player connect/disconnect; terminal states; reuse via <code>READY</code> on an Allocated server.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Treating match servers as interchangeable web replicas</em> → orchestrator must understand game lifecycle; only Ready is allocatable; Allocated/Reserved are protected from replacement.</li>
+<li><em>Allowing illegal transitions</em> → pure reducer rejects or ignores invalid commands and never corrupts counts; terminal states stay terminal.</li>
+<li><em>Crash/hang left in pool</em> → CRASH/EXIT/UNHEALTHY move to terminal/unhealthy handling; health checks detect silent hangs; fleet replaces.</li>
+<li><em>Reusing a dirty server</em> → READY on Allocated returns it to pool; developer must zero player/inventory/room state; first lab teaches the transition, D18 adds reuse safety.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> implement <code>reduceGameServer(state, sdkCommand)</code>; drive a 16-command trace with READY/ALLOCATE/RESERVE/SHUTDOWN/EXIT/CRASH/UNHEALTHY and player connect/disconnect; status counts match Agones lifecycle; invalid transitions do not corrupt state. <strong>Outcome:</strong> trace a server lifecycle and explain why Kubernetes needs Agones concepts (<code>GameServer</code>, <code>Fleet</code>, SDK sidecar).</li>
+</ul>
+<h4>6A.2 L12 · D17 — Fleets, Allocation &amp; Autoscaling</h4>
+<ul>
+<li><strong>Stage/type:</strong> 100, Level 4 · Simulation · 10 min · <strong>Live</strong> (<code>fleets-allocation-autoscaling</code>).</li>
+<li><strong>Concepts:</strong> Fleet of warm servers; <code>Packed</code> vs <code>Distributed</code> scheduling; ordered selectors, labels/state/capacity filters; allocation only to Ready servers that fit party size, deterministic lowest-id tie-break, pure non-mutating allocation check; ready-buffer autoscaling; <code>Reserved</code> protected from scale-down; scale-down only idle Ready servers; asymptotics of percentage buffers.</li>
+<li><strong>Shipped lab formulas/rules:</strong> eligible server = Ready + available capacity ≥ party size; ordered selectors, lowest id tie-break; percentage buffer <code>ceil(allocated × pct / 100)</code>, desired = <code>allocated + buffer</code> clamped to <code>[minReplicas, maxReplicas]</code>; Reserved excluded from scale-down; only idle Ready removed. (Keep exact lab rules—these are what the live checks assert.)</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Double-booking the same server</em> → atomic allocation/state transition; pure selection then mutate once; in real Agones allocation controller marks Allocated.</li>
+<li><em>Scale-down kills a live match</em> → protect Allocated and Reserved; remove only idle Ready; Agones rolling update skips Allocated.</li>
+<li><em>Buffer mis-sized</em> → ceil percentage buffer plus clamps; too small causes cold-start queues, too large burns money; combine with capacity counters/lists or webhook policy for custom needs.</li>
+<li><em>Eventual consistency</em> → SDK list/counter updates may take ~1 s to reach allocator; leave headroom and handle stale capacity on connect.</li>
+<li><em>Packing fragmentation</em> → Packed empties nodes for cluster autoscaler; Distributed spreads for bare-metal fault isolation.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> implement ordered selector allocation and <code>desiredReplicas</code> with clamps; simulation of concurrent matches and changing load produces zero double-allocations, all eligible placed, buffer maintained, bounds respected, Reserved untouched. <strong>Outcome:</strong> explain fleet orchestration and defend autoscaling choices.</li>
+</ul>
+<h4>6A.3 L13 · D24 — Change the Schema While Players Are Online</h4>
+<ul>
+<li><strong>Stage/type:</strong> 100, Level 4 · Simulation · 10 min · <strong>Live</strong> (<code>change-the-schema-while-players-online</code>).</li>
+<li><strong>Concepts:</strong> expand → dual write → batched backfill → read switch → stop old writes → contract; mixed v1/v2 app traffic during rolling deploy/rollback; version-tolerant reads/writes; cursor-based resumable backfill; lock-aware DDL; destructive step last; why blocking DDL causes outage; config/build compatibility for live matches.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Rename/drop column directly</em> → old code breaks or DDL lock blocks all traffic; use expand/contract and lock-aware DDL (<code>CREATE INDEX CONCURRENTLY</code>, <code>NOT VALID</code> + <code>VALIDATE CONSTRAINT</code>, <code>lock_timeout</code>; <code>gh-ost</code> for MySQL hot tables).</li>
+<li><em>Backfill in one huge transaction</em> → locks/bloat/timeout; batch with cursor/throttle/resume, copy missing and stale values.</li>
+<li><em>Switch reads before backfill completes</em> → nulls/mismatches; gate on reconciliation metrics; dual-write during transition.</li>
+<li><em>Stop old writes/deploy contract too early</em> → rollback and in-flight old pods fail; wait until old version is gone and rollback window passed.</li>
+<li><em>Migrating a running match mid-tick</em> → keep matchmaking/build compatibility and versioned config; matches finish on their build.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> implement version-tolerant <code>readProfile</code>/<code>writeProfile</code> and cursor-based <code>backfillBatch</code>; harness runs mixed v1/v2 traffic through each deploy step; zero failed requests and zero mismatched reads through all six phases; contracting early fails; resumed backfill reaches zero mismatches; blocking DDL scenario demonstrates outage. <strong>Outcome:</strong> plan and defend a live migration.</li>
+</ul>
+<h3 id="sec-6b-unbuilt-advanced-netcode-and-production-modules">6B. Unbuilt advanced netcode &amp; production modules</h3>
+<p>These are proposals only. Each shows concepts, failure models, fixes/modern solutions and the intended proof so the curriculum is complete before implementation starts.</p>
+<h4>6B.1 D11 — Rewind the Whole Match (rollback)</h4>
+<ul>
+<li><strong>Stage/status:</strong> 100 · planned Advanced · sim + code · <strong>planned</strong> (not live).</li>
+<li><strong>Concepts:</strong> rollback vs delay-based netcode; save/restore whole simulation state each frame; predict remote inputs; on confirmed input, roll back to saved state and resimulate; input delay of ~2–3 frames at 60 Hz often needed to make rollbacks less disruptive; deterministic simulation; CPU cost risk.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Visual misprediction snaps</em> → hide short rollbacks, add small input delay, track visual/audio effects across rollback boundaries.</li>
+<li><em>Rollback spiral / CPU overload</em> → cap rollback frames, bound simulation cost, design deterministic lightweight state, avoid physics-heavy/CPU-bound games (mas network models notes LittleBigPlanet exception).</li>
+<li><em>Frame off-by-one bugs</em> → strict frame-indexed state snapshots and tests; compare replayed present with authoritative state.</li>
+<li><em>Lag switching/prediction abuse</em> → relay/server timing, max rollback limits.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> save/restore/rollback-resimulate a tiny two-fighter sim under 100 ms latency and a mispredicted remote input; replayed present matches authoritative state, misprediction frames under budget, edge tests pass. <strong>Outcome:</strong> choose rollback vs lockstep vs server prediction by genre.</li>
+</ul>
+<h4>6B.2 D12 — Who Gets the Bandwidth?</h4>
+<ul>
+<li><strong>Stage/status:</strong> 100 · planned Core · code + sim.</li>
+<li><strong>Concepts:</strong> Unreal-style replication under a bandwidth cap; relevancy rules (ROLE_None, attached to skeleton, <code>bAlwaysRelevant</code>, <code>bOnlyRelevantToOwner</code>, owner, hidden/non-colliding/silent, line-of-sight, recently visible ~2–10 s); <code>NetPriority</code> ratios (Actor 1.0, Pawns 2.0, PlayerController 3.0, Projectiles 2.5, Inventory 1.4, Vehicle 3.0); fair-share prioritisation; dirty properties/delta; variables eventually reliable vs function replication bypassing limits; quantisation and class defaults.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Bandwidth exhaustion as player count grows</em> → relevancy + priority + delta/quantisation; split world/player servers at scale (mas 1M-player FPS thought experiment).</li>
+<li><em>High-frequency replicated function flood starves variables</em> → prefer replicated properties/state; keep functions rare/immediate only for events.</li>
+<li><em>False relevance leaks hidden info</em> → server-side visibility/fog-of-war rules; relevance heuristics have errors (large actors LOS, sound occlusion) but must not leak hidden actors.</li>
+<li><em>Starvation of low-priority actors</em> → priority ratios and fair-share allocation; ensure ticks/events still arrive within bounds.</li>
+<li><em>Stuck dirty flags when irrelevant</em> → clear only when serialised or handle relevance transitions explicitly.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> implement <code>relevantActors(player, actors)</code> and <code>allocateBudget(actors, budgetBytes)</code>; 150-actor arena under strict KB/s cap keeps threats/priority actors updated, no starvation, total ≤ cap, rule tests pass. <strong>Outcome:</strong> explain and implement server replication budgets.</li>
+</ul>
+<h4>6B.3 D13 — The Server Is the Man</h4>
+<ul>
+<li><strong>Stage/status:</strong> 100 · planned Core · trace + code.</li>
+<li><strong>Concepts:</strong> trust boundaries; <code>ROLE_Authority</code>, <code>ROLE_AutonomousProxy</code>, <code>ROLE_SimulatedProxy</code>; what clients may predict vs what server validates; Unreal movement prediction/<code>SavedMove</code>/<code>ServerMove</code>; weapon fire pattern (client cosmetic, server spawns projectile/damage); cheat families: speedhack/teleport, aimbots/wallhacks/radars, lag switch; validation of movement, timing, rate, ammo, reachability, stale shots; jitter tolerance.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Client-authoritative position</em> → server authority + bounds; reject impossible displacement/velocity.</li>
+<li><em>Speedhack via client clock</em> → server clock rate checks, but tolerate jitter/packet loss (UDK notes false positives under heavy loss).</li>
+<li><em>Aimbot/wallhack/radar</em> → keep hidden info server-side, filter replication, validate aim/kill rates, anti-cheat tooling; no client-side secret can be assumed hidden.</li>
+<li><em>Lag switch / high-ping abuse</em> → cap lag-comp window, detect suspicious loss/pattern, rate limits.</li>
+<li><em>Over-strict validation rejects legit jitter</em> → tolerance bands and replay-based validation; test against 200-packet legit-jitter stream.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> inspect a trace with speedhacker, teleporter and laggy legit player; implement <code>validateMove(state, move)</code> with speed/time/position bounds; reject all cheat packets, accept 100% of legit-jitter stream, cheats blocked before altering world state. <strong>Outcome:</strong> reason from trust boundaries rather than “add an anti-cheat”.</li>
+</ul>
+<h4>6B.4 D14 — Bits on the Wire (candidate/elective)</h4>
+<ul>
+<li><strong>Stage/status:</strong> 100 · planned Candidate/elective · code.</li>
+<li><strong>Concepts:</strong> quantisation; bit-packing; delta snapshots against acknowledged baseline; snapshot size vs tick rate; ack/baseline loss; class defaults and static arrays limits (UDK); serialisation libraries (Serialize/yojimbo/reliable from multiplayernetworking index).</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Sending full uncompressed state</em> → delta from acked baseline; quantise vectors/rotations; avoid replicating defaults.</li>
+<li><em>Ack lost / baseline mismatch</em> → keep ack history, fall back to larger update, never desync permanently.</li>
+<li><em>Bit-packing beyond business need</em> → measure bandwidth saved vs CPU/debug cost; could be folded into D12 rather than standing alone.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> encode/decode snapshot with quantisation + delta against acked baseline; round-trip within tolerance and bytes ≤ budget across motion cases. <strong>Outcome:</strong> understand packet-level bandwidth work.</li>
+</ul>
+<h4>6B.5 D15 — The Other Half of Online (backend map)</h4>
+<ul>
+<li><strong>Stage/status:</strong> 100 · planned Core · code + sim. Backend-domain map is provisional (no verified “Gaming Backend Notes” source).</li>
+<li><strong>Concepts:</strong> platform services vs game servers: accounts/identity, entitlements/economy/ledgers, store, parties/presence/chat, matchmaking, provisioning/orchestration, results/progression, live config, telemetry, moderation; session flow login → party → queue → allocation → match → result; stateless services vs stateful game servers scaling/release models; idempotent result handling/exactly-once effects.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Retried match-result delivery double-awards XP/currency</em> → idempotency key/event ID, durable store, return prior result on duplicate.</li>
+<li><em>Same ID conflicting payload</em> → reject conflict, audit; don’t overwrite silently.</li>
+<li><em>Crash between award and acknowledgement</em> → transactional/ledger write + outbox/retry; design client retries safely.</li>
+<li><em>Monolith coupling</em> → separate stateless platform services from stateful game server orchestration (Mandel/Agones pattern).</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> implement <code>applyMatchResult(store, event)</code> keyed by event ID; duplicated/restarted deliveries award once and return prior result; same-ID conflicting payload rejected. <strong>Outcome:</strong> map a full game session to backend services and data guarantees.</li>
+</ul>
+<h4>6B.6 D18 — Rooms, Seats &amp; Reuse</h4>
+<ul>
+<li><strong>Stage/status:</strong> 100 · planned Advanced · sim + code.</li>
+<li><strong>Concepts:</strong> Agones player capacity and Counters &amp; Lists; allocate into an already-Allocated server with room (lobby/persistent world) vs one-shot match servers; <code>gameServerState: Allocated</code> + list <code>minAvailable</code>; <code>READY()</code> reuse after session; zero-state reset; stale list view/eventual consistency (~1 s); reservations; party joins.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Overfilling a room</em> → track capacity server-side, re-check at connect, reservations handle stale allocator view.</li>
+<li><em>Reusing dirty state</em> → explicit reset inventory/cooldowns/rooms/score before <code>READY()</code>, or prefer one-session-per-process (Agones docs recommend termination for safety/packing, allow reuse when startup is slow).</li>
+<li><em>Race between join and list update</em> → reservations/headroom; treat SDK view as eventually consistent.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> implement <code>selectJoinTarget(fleet, partySize)</code> and <code>canReuse(server)</code>; joins/leaves/parties against delayed list view; never exceed capacity, reservations handle stale view, reuse only after zero-state confirmation. <strong>Outcome:</strong> decide between single-use and reusable game servers with evidence.</li>
+</ul>
+<h4>6B.7 D19 — Update the Fleet Without Kicking Players Out</h4>
+<ul>
+<li><strong>Stage/status:</strong> 100 · planned Core · sim + trace.</li>
+<li><strong>Concepts:</strong> Agones Fleet RollingUpdate (<code>maxSurge</code>, <code>maxUnavailable</code>, skip Allocated, only Ready counts available, wait for Ready), Recreate, blue/green two Fleets + shared labels/allocation preference; FleetAutoscaler interplay; health checks (<code>Health()</code> period/failureThreshold, Unhealthy replacement/backoff); Kubernetes disruption/eviction; graceful drain; cluster autoscaler vs fleet autoscaler.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Rollout terminates live matches</em> → skip Allocated; drain via game SDK shutdown after match; blue/green rollback.</li>
+<li><em>All new version pods crash/never become Ready</em> → rollout waits, healthy old servers remain; health checks mark Unhealthy and replace; bounded surge cost.</li>
+<li><em>Autoscaler and rollout fight</em> → documented FleetAutoscaler guide integration; scale only Ready buffer; protect Reserved.</li>
+<li><em>Node eviction/downscale disrupts sessions</em> → PodDisruptionBudget/eviction settings, graceful termination, spread vs packed trade-off.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> implement <code>nextUpdateAction(state)</code> respecting surge/unavailable/floor, skipping Allocated and replacing only Ready idle; trace with bad v2 failing health proves zero Allocated terminated, Ready floor held, unhealthy v2 pulled, rollback keeps old fleet serving. <strong>Outcome:</strong> plan safe live fleet upgrades and rollback.</li>
+</ul>
+<h4>6B.8 D20 — Where on Earth Should the Servers Live?</h4>
+<ul>
+<li><strong>Stage/status:</strong> 100 · planned Core · code + sim.</li>
+<li><strong>Concepts:</strong> latency vs matchmaking pool fragmentation; target playable range 0–100 ms; best average latency 25–30 ms and half of players above average; regional hubs (Chicago, Miami, São Paulo, Frankfurt, Singapore, Sydney, Johannesburg, Dubai, Mumbai) and alternatives (Dallas/Ohio/Iowa, Guam, Cape Town, Bahrain); real routing geography (Colombia/Ecuador/Peru → Miami 80–85 ms, Singapore–Tokyo ~67 ms, Perth–Sydney ~47 ms, South Africa–Frankfurt ~170 ms); latency divergence; low-ping/high-ping fairness; ping servers vs haversine vs 30-day latency maps.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Adding dozens of city locations</em> → fragments pool, longer queues, skill mismatch, latency divergence; prefer regional hubs and make game tolerant 0–100 ms.</li>
+<li><em>Haversine/geographic region labels pick wrong datacenter</em> → use measured daily latency maps; e.g. Andes routing; tune by per-country analytics.</li>
+<li><em>Only average latency tracked</em> → track tails and min–max divergence per player/region; bad routes need acceleration (mas acceleration post) or routing changes.</li>
+<li><em>Ignoring distance floor</em> → speed of light is hard; no server nearby means relay/acceleration or accepting higher latency.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> with synthetic density + RTT matrix, implement <code>pickRegion(player, regions)</code>; evaluate average RTT, fragmentation/wait and divergence across 1-hub/regional/dense deployments; meet RTT objective while preserving minimum pool and catch nearest-by-distance trap. <strong>Outcome:</strong> justify datacenter placement with metrics.</li>
+</ul>
+<h4>6B.9 D21 — Matchmaking Is a Latency Product</h4>
+<ul>
+<li><strong>Stage/status:</strong> 100 · planned Core · sim + code.</li>
+<li><strong>Concepts:</strong> mas matchmaker: 4-player matches; identical 0–50 ms / playable ≤100 ms; per-datacenter queues, players may sit in several; per-second random datacenter walk + queue shuffle; state machine <code>NEW → IDEAL (≤50 ms) / EXPAND (≤100 ms) → WARMBODY → PLAYING / BOTS / FAILED</code>; 10 s transitions; <code>BETWEEN_MATCH</code> 30 s; break player islands after every match; latency estimation (haversine, ping servers, 30-day greyscale maps); queue-time/RTT metrics; rematch probability and peak CCU; party sizes; bot fallback.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Players form cliques/islands then can’t match on CCU down-slope</em> → break up after each match (<code>BETWEEN_MATCH</code>), shuffle queues.</li>
+<li><em>Strict latency threshold → endless queue</em> → widen IDEAL→EXPAND→WARMBODY with timeouts; bots/failed fallback.</li>
+<li><em>Ping-server estimate hides bad game route (hash/port mismatch)</em> → daily 30-day latency maps as preferred estimator.</li>
+<li><em>Long-tail queue / region imbalance</em> → per-datacenter queues, multi-queue membership, random walk, simulation tuning on a realistic day of arrivals.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> implement <code>tickMatchmaker(state, now)</code> covering queue membership and timeout transitions; replay compressed day of arrivals; no player stuck beyond budget, average queue/RTT targets met, rematches broken, party sizes respected, timeout boundaries exact. <strong>Outcome:</strong> tune matchmaking as a latency/queueing system.</li>
+</ul>
+<h4>6B.10 D22 — When the Direct Path Fails</h4>
+<ul>
+<li><strong>Stage/status:</strong> 100 · planned Advanced/elective · sim + code.</li>
+<li><strong>Concepts:</strong> P2P direct connectivity, NAT types/firewalls, NAT punch-through, relays as fallback; relay vs dedicated server vs P2P (Mandel talks); relay density/cost; added latency; network acceleration (relays, multi-relay route steering, multipath, packet tagging/L4S; Network Next &gt;50M unique players; REMATCH results); Quilkin UDP proxy/service mesh (endpoints, filters, XDS, Agones manage mode, Allocated-only endpoints, routing tokens, metrics, P99 ~0.5 ms); DDoS/access control.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Two peers can’t connect behind NAT/firewall</em> → NAT punch-through attempts, relay fallback guarantees reachability.</li>
+<li><em>Bad internet route / ASN hash sends traffic badly</em> → acceleration relay routing, multi-relay, multipath for low-bandwidth titles; measure tails, not averages.</li>
+<li><em>Host advantage/migration in P2P</em> → relay or dedicated authority.</li>
+<li><em>Exposed game-server IP / DDoS</em> → UDP proxy layer (Quilkin) hides endpoints, tokens/access control, rate limits, generic UDP metrics; proxy HA/load balancer is new critical path.</li>
+<li><em>Treating mean latency as enough</em> → latency divergence, loss spikes, jitter spikes; use tail and session metrics.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> implement <code>chooseRoute(a, b, probes, relays)</code> → direct when punch-through works else best relay; vary NAT types/RTTs; 100% reachability, direct preferred when viable, relay latency under cap, deterministic tie-breaks. <strong>Outcome:</strong> choose topology and acceleration/relay layers with cost/latency evidence.</li>
+</ul>
+<h4>6B.11 D23 — Databases at Launch</h4>
+<ul>
+<li><strong>Stage/status:</strong> 100 · planned Core · sim + code.</li>
+<li><strong>Concepts:</strong> Mandel DB talk; DB as bottleneck under spiky game load (launch, content drop); hot data (profiles, sessions, inventories/wallets, match results); read replicas and eventual consistency; sharding/partition keys/hot-key skew; proxy/router abstraction; connection pools; write queues; idempotent writes; backups/restores; metrics (pool saturation, p99, errors, replication lag, cache hit rate); load testing while scaling; zero-downtime operational levers.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Single primary melts under launch spike</em> → read replicas for reads, shard/split writes, bounded write queues, connection pooling; vertical scaling is a stopgap with downtime.</li>
+<li><em>Read-your-own-write violated (gold coin disappears on replica)</em> → route critical reads to primary or use consistent session tokens/version tracking.</li>
+<li><em>Hot shard/key</em> → choose partition key to spread load; re-shard plan; proxy isolates routing changes from app servers.</li>
+<li><em>Scaling requires maintenance mode</em> → design runtime-scaleable topology; load-test scale operations; avoid peak downtime (Mandel).</li>
+<li><em>Lost purchases/results under retries</em> → idempotency keys/ledger transactions (ties to D15).</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> “Survive launch night”: <code>readProfile</code>/<code>writeProfile</code> with cache + shard routing + bounded write queue; login/result spike simulation keeps errors/p99 within budget, no lost purchases/results, cache invalidation correct on write; wrong shard key/tiny pool visibly melts down. <strong>Outcome:</strong> operate game data tier under spike load.</li>
+</ul>
+<h4>6B.12 D25 — Fix Live Player Data Safely</h4>
+<ul>
+<li><strong>Stage/status:</strong> 100 · planned Core · sim + code.</li>
+<li><strong>Concepts:</strong> admin API/tooling vs raw SQL; auth/authz, idempotency key, optimistic concurrency/version check, append-only audit log (who/why/ticket/what), approval/four-eyes for high-risk actions, dry-run/sandbox, compensating ledger entries, read replicas for inspection, race with live match, rollback plan; mapping routine data edits vs schema migrations.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Raw UPDATE with no audit</em> → unreviewable, unauditable, breaks trust; validated admin command with audit + reason.</li>
+<li><em>Double-click/retry grants twice</em> → idempotency key + transaction; duplicate returns prior result.</li>
+<li><em>Concurrent writer overwrites progress</em> → optimistic version/expected-version check, conflict error, retry/merge policy.</li>
+<li><em>Partial failure leaves grant without ledger/audit</em> → single transaction/outbox; compensation entries rather than destructive edits.</li>
+<li><em>Testing on production data</em> → dry-run against realistic snapshot/sandbox; read replica for inspection.</li>
+</ul>
+</li>
+<li><strong>Lab/proof:</strong> implement <code>grantReward(command)</code> with idempotency key, expected-version check, ledger + audit writes atomically; harness covers retries, duplicate click, concurrent writer, stale version, failed transaction retry; exactly one grant, no lost concurrent progress, complete audit, dry-run changes nothing. <strong>Outcome:</strong> design safe live-ops tooling.</li>
+</ul>
+<h4>6B.13 D26 — Sandboxing &amp; Blast Radius (parked)</h4>
+<ul>
+<li><strong>Stage/status:</strong> 100 · planned Candidate · parked until intended source is identified (<code>CcfxgDIWkz4</code> is the database talk).</li>
+<li><strong>Concepts (provisional, from Kubernetes/Agones security context):</strong> untrusted mods/UGC/client code; container vs VM/microVM isolation; Pod hardening (non-root, read-only FS, dropped capabilities, seccomp, quotas, network policy); keeping match servers away from persistent services; sandboxed dev/test data; blast radius.</li>
+<li><strong>Failure models → fixes/modern solutions:</strong><ul>
+<li><em>Game server compromises node or DB credentials</em> → least-privilege service accounts, network policy, secret isolation, non-root/read-only pod specs.</li>
+<li><em>Noisy/infinite loop container starves host</em> → resource requests/limits, probes, isolation.</li>
+<li><em>Terminology confusion</em> → CNCF “Sandbox” project/status differs from workload sandboxing; label clearly.</li>
+</ul>
+</li>
+<li><strong>Draft lab/proof (if unblocked):</strong> <code>auditPodSpec(spec)</code> flags unsafe settings and shows attack paths closed; optional future VM lab compares hardened vs default pod. <strong>Outcome:</strong> reason about blast radius with concrete controls.</li>
+</ul>
+<hr>
+<h2 id="sec-7-electives-and-specialization-paths">7. Electives and specialization paths</h2>
+<p>After Stage 100 core (or in parallel), learners can choose a track. Each track still uses the same lesson→lab→proof format.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Track</th>
+<th>Core path</th>
+<th>Electives / extras</th>
+<th>Capstone</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Competitive FPS / action</strong></td>
+<td>L01–L10, D13, D12, D11 (rollback context), D20, D21, D22, D14 optional</td>
+<td>mas lag/lag-comp/acceleration, UDK prediction, multiplayernetworking Overwatch/Valorant/Source talks</td>
+<td>CP-1 4-Player Arena; optional lag-comp fairness experiment</td>
+</tr>
+<tr>
+<td><strong>RTS / fighting / deterministic</strong></td>
+<td>L01–L10, D11, D20, D21, D22, D13</td>
+<td>D14 optional; GGPO/rollback, 1500 Archers, relay/lockstep models</td>
+<td>CP-2 Lockstep RTS / Rollback Arena mini-capstone</td>
+</tr>
+<tr>
+<td><strong>Backend / platform engineering</strong></td>
+<td>L08, L10–L13, D15, D18, D19, D20, D21, D23, D25</td>
+<td>D14 optional, D26 if unblocked, Quilkin/Agones talks</td>
+<td>“Launch night” integrated backend sim or VM V1–V3 later</td>
+</tr>
+<tr>
+<td><strong>Low-latency / network infrastructure</strong></td>
+<td>L08–L10, D12, D13, D20, D22, D23</td>
+<td>mas XDP/AF_XDP/acceleration posts, multiplayernetworking transport libraries</td>
+<td>Browser relay/route sim + future real-socket VM V4</td>
+</tr>
+</tbody></table></div>
+<p><strong>Optional electives already grounded in sources:</strong></p>
+<ul>
+<li><strong>Kernel-path high-scale networking (browser concept module, optional):</strong> XDP/eBPF packet path, reflect/drop/filter/relay, verifier limits, AF_XDP UMEM/rings, source-IP RX-queue spreading, 10G packet rates; UDP backend 1M-client scaling pitfalls (buffers, <code>SO_REUSEPORT</code>, batching, sharding, statelessness, kernel drops); FPS 1M-player architecture math (player/world servers, delivery O(N²), world DB); space-game 10–20 Mbps/player scope. These are readings/simulations unless a future real-socket lab exists.</li>
+<li><strong>Network acceleration (mas):</strong> tail metrics, ASN hashing, packet tagging/L4S, relay steering, multipath, REMATCH/Network Next results; limit claims to the dated sources.</li>
+<li><strong>Platform orchestration (Agones docs):</strong> allocator service, multi-cluster allocation, high availability, controlling disruption, matchmaker registration, high-density servers.</li>
+</ul>
+<hr>
+<h2 id="sec-8-capstones-assessments-and-deferred-labs">8. Capstones, assessments and deferred labs</h2>
+<h3 id="sec-8-1-assessment-rubric">8.1 Assessment rubric</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Evidence expected</th>
+<th>Example assessment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>0</strong></td>
+<td>Explains vocabulary and first-order trade-offs; passes L01–L03 checks.</td>
+<td>Given a trace and sample config, label RTT/jitter/tick/interpolation and predict which change improves feel.</td>
+</tr>
+<tr>
+<td><strong>1</strong></td>
+<td>Implements prediction/reconciliation/trace fixes/lag comp; diagnoses budget; explains lockstep + UDP; passes L04–L10 checks.</td>
+<td>Closed-loop browser prototype; trace-based diagnosis with hidden ground truth; model-selection short answer.</td>
+</tr>
+<tr>
+<td><strong>100</strong></td>
+<td>Applies lifecycle/allocation/migration rules; reasons about failure domains, data consistency, trust, cost/latency; passes live L11–L13 and chosen advanced modules; capstone.</td>
+<td>Mixed-version migration sim; fleet burst/rollout sim with faults; capstone review against failure/fix rubric.</td>
+</tr>
+</tbody></table></div>
+<h3 id="sec-8-2-capstones">8.2 Capstones</h3>
+<ul>
+<li><strong>CP-1 · 4-Player Arena (browser, future):</strong> integrates prediction, reconciliation, interpolation, tick rate and capped lag compensation into one deterministic-tested browser game. Natural first capstone after L07; would be stronger after D13.</li>
+<li><strong>CP-2 · Rollback Arena / Lockstep RTS mini-capstone (browser, optional):</strong> exercises D11 or L09 determinism, turn scheduling/speed control, checksums/desync detection; optional if D11/rollback content is built.</li>
+<li><strong>CP-3 · Production backend drill (browser, optional):</strong> connects L11–L13 + D19/D21/D23/D25 into a simulated launch/rollout/incident sequence with fault injection; no VM required.</li>
+</ul>
+<h3 id="sec-8-3-deferred-labs-do-not-block-the-static-site">8.3 Deferred labs (do not block the static site)</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>What it adds</th>
+<th>Prerequisite / why deferred</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>VM V1 — Real Agones</strong></td>
+<td>kind/k3s cluster, containerize <code>simple-game-server</code>, install Agones, Fleet, GameServerAllocation, <code>READY</code>/<code>ALLOCATE</code>/<code>PLAYER_CONNECT</code>, observe Pods/states.</td>
+<td>Needs container runtime/VM; docs 1.63.0 vs example <code>release-1.51.0</code> checked.</td>
+</tr>
+<tr>
+<td><strong>VM V2 — Live migration dress rehearsal</strong></td>
+<td>Postgres + two app versions + rolling deploy + batched backfill + lock-aware DDL.</td>
+<td>Real DB/VM; static L13 sim is the browser substitute.</td>
+</tr>
+<tr>
+<td><strong>VM V3 — Matchmaker on real day dataset</strong></td>
+<td>Run/port mas matchmaker simulation and compare tuning.</td>
+<td>Can run later in browser/VM; data set needed.</td>
+</tr>
+<tr>
+<td><strong>VM V4 — Real sockets/NAT/relay</strong></td>
+<td>Actual UDP under loss/jitter, NAT-like constraints, optional Quilkin local proxy.</td>
+<td>Needs networking runtime; browser sims cover concepts now.</td>
+</tr>
+<tr>
+<td><strong>Real-game edit/render</strong></td>
+<td>Add prediction/interpolation/reconciliation/telemetry to a small open-source game; optionally record playable renders.</td>
+<td>Deferred; keep out of static dependency path.</td>
+</tr>
+<tr>
+<td><strong>Small-game explainers</strong></td>
+<td>Playable RTS lockstep toy / rollback dojo above lessons.</td>
+<td>Future exploration only.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="sec-9-open-decisions-and-source-caveats">9. Open decisions and source caveats</h2>
+<ol>
+<li><strong>Sandboxing source:</strong> confirm the intended talk for D26. Until then D26 remains parked; <code>CcfxgDIWkz4</code> is <em>Databases for Games, Drawn Badly</em>.</li>
+<li><strong>“Gaming Backend Notes”:</strong> share the link/file or approve the provisional backend-domain map for D15.</li>
+<li><strong>Future display ordering:</strong> keep live L01–L13 fixed; when unbuilt modules ship, assign L14+ and retain draft IDs in cross-references. Confirm the Wave 2/Wave 3 sequence in §3.</li>
+<li><strong>Scope of unbuilt core modules:</strong> optionally fold D14 into D12, D20+D21 into one larger module, or D25 into D23 if reducing module count matters. Do not delete draft IDs without a crosswalk.</li>
+<li><strong>Bad-network prevalence discrepancy:</strong> cite as approximate range, not a single figure: mas “What is lag?”/acceleration says ~10% at any time / ~60% monthly; mas XDP post says ~5–10% / ~90%. The structural claim (bad conditions shift over time and hit most players monthly) is consistent.</li>
+<li><strong>Dated industry context:</strong> 2026 claims (AWS GameLift free egress, Multiplay shutdown/name change, 1000-player space game) reflect recent posts, not timeless rules; space-game 10–20 Mbps/player is a different design from the 1M-player FPS ~1 Mbps thought experiment.</li>
+<li><strong>Agones version gap:</strong> docs 1.63.0 vs example <code>release-1.51.0</code>; verify feature gates/commands before VM V1.</li>
+<li><strong>ChatGPT share link:</strong> inaccessible; no curriculum claims depend on it.</li>
+</ol>
+<hr>
+<h2 id="sec-10-one-page-takeaway">10. One-page takeaway</h2>
+<ul>
+<li><strong>0:</strong> feel the lag, tick rate, interpolation (L01–L03) — build the vocabulary and latency budget habit.</li>
+<li><strong>1:</strong> predict, reconcile, trace-debug, lag compensate, diagnose any “lag”, compare lockstep, handle packet loss (L04–L10) — build a working loop and genre literacy.</li>
+<li><strong>100:</strong> run stateful game servers, allocate/autoscale fleets, migrate live schemas, roll out fleets, place servers, matchmake by latency, protect data, choose replication/trust/rollback/relay/DB strategies (L11–L13 + D11–D26 proposals + capstones) — ship and operate without breaking live players.</li>
+</ul>
+</article>
+      </div>
+    </main>
+
+    <footer class="plan-footer">
+      <div class="plan-footer-links">
+        <a href="/learn-gaming-netcode/">← Back to Learn Gaming Netcode</a>
+        <a href="/learn-gaming-netcode/curriculum.html">Roadmap</a>
+        <a href="/learn-gaming-netcode/source-inventory.html">Sources</a>
+        <a href="/learn-gaming-netcode/zero-to-hundred-plan.html">0→1→100</a>
+      </div>
+      <span>Generated from <code>research/zero-to-hundred-plan.md</code> · static GitHub Pages snapshot</span>
+    </footer>
+
+    <script>
+      (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll('.plan-toc a[href^="#"]'));
+        if (!links.length || !('IntersectionObserver' in window)) return;
+        var byId = {};
+        links.forEach(function (link) {
+          var id = decodeURIComponent(link.getAttribute('href').slice(1));
+          byId[id] = link;
+        });
+        var targets = Object.keys(byId)
+          .map(function (id) { return document.getElementById(id); })
+          .filter(Boolean);
+        function setActive(id) {
+          links.forEach(function (link) {
+            var isActive = link.getAttribute('href') === '#' + id;
+            link.classList.toggle('is-active', isActive);
+          });
+        }
+        if (targets.length) setActive(targets[0].id);
+        var visible = new Map();
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            visible.set(entry.target.id, entry.isIntersecting);
+          });
+          for (var i = 0; i < targets.length; i++) {
+            if (visible.get(targets[i].id)) {
+              setActive(targets[i].id);
+              break;
+            }
+          }
+        }, { rootMargin: '-96px 0px -68% 0px', threshold: 0 });
+        targets.forEach(function (target) { observer.observe(target); });
+      })();
+    </script>
+  </body>
+</html>

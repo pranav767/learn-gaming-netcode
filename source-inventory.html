@@ -1,0 +1,1854 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Source-by-source concepts, failure models, fixes and modern solutions from Gaffer, 1500 Archers, UDK, mas-bandwidth, Agones, Mark Mandel, multiplayernetworking.com and live database-change references." />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="Source inventory — Learn Gaming Netcode" />
+    <meta property="og:description" content="Every supplied source mined for concepts, failure models, fixes, modern solutions and module mappings." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/learn-gaming-netcode/favicon.svg" />
+    <title>Source inventory — Learn Gaming Netcode</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('laglab.theme');
+          var theme = saved === 'dark' || saved === 'light'
+            ? saved
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#ffffff');
+        } catch (error) {
+          document.documentElement.dataset.theme = 'light';
+        }
+        document.addEventListener('click', function (event) {
+          var target = event.target;
+          var btn = target && target.closest ? target.closest('[data-theme-toggle]') : null;
+          if (!btn) return;
+          var root = document.documentElement;
+          var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          try {
+            localStorage.setItem('laglab.theme', next);
+          } catch (error) {}
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', next === 'dark' ? '#0a0a0a' : '#ffffff');
+        });
+      })();
+    </script>
+    <link rel="stylesheet" href="/learn-gaming-netcode/_astro/index.DvAX0zMS.css" />
+    <style>
+    /* ---------- Curriculum plan preview page ---------- */
+
+    body {
+      background: var(--bg);
+    }
+
+    .plan-hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(900px 380px at 10% -30%, var(--accent-soft), transparent 72%),
+        var(--bg);
+    }
+
+    .plan-hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 58px 24px 50px;
+    }
+
+    .plan-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-ink);
+    }
+
+    .plan-eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+    }
+
+    .plan-hero h1 {
+      margin: 18px 0 16px;
+      max-width: 800px;
+      font-size: clamp(36px, 5vw, 56px);
+      font-weight: 650;
+      line-height: 1.02;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    .plan-hero .plan-lede {
+      margin: 0;
+      max-width: 720px;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--ink-2);
+      text-wrap: pretty;
+    }
+
+    .plan-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 24px;
+    }
+
+    .plan-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+      line-height: 1.35;
+    }
+
+    .plan-chip-accent {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .doc-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 22px;
+    }
+
+    .doc-switcher a {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 550;
+      line-height: 1.3;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .doc-switcher a:hover {
+      border-color: var(--accent-border);
+      color: var(--accent-ink);
+    }
+
+    .doc-switcher a[aria-current='page'] {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .plan-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      align-items: center;
+    }
+
+    .plan-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .plan-layout {
+      display: grid;
+      grid-template-columns: 226px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 42px 24px 88px;
+    }
+
+    .plan-toc {
+      position: sticky;
+      top: 88px;
+      max-height: calc(100vh - 112px);
+      overflow-y: auto;
+      padding-right: 4px;
+      scrollbar-width: thin;
+    }
+
+    .plan-toc-label {
+      margin: 0 0 12px;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .plan-toc-list,
+    .plan-toc-sub {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .plan-toc-list {
+      border-left: 1px solid var(--line);
+    }
+
+    .toc-item {
+      margin: 0;
+    }
+
+    .toc-link {
+      display: block;
+      margin-left: -1px;
+      padding: 6px 0 6px 13px;
+      border-left: 2px solid transparent;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .toc-link:hover {
+      color: var(--ink);
+    }
+
+    .toc-link.is-active {
+      color: var(--accent-ink);
+      border-left-color: var(--accent);
+      font-weight: 550;
+    }
+
+    .plan-toc-sub {
+      margin-bottom: 2px;
+    }
+
+    .toc-h3 {
+      padding-top: 3px;
+      padding-bottom: 3px;
+      padding-left: 26px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .plan-body {
+      min-width: 0;
+      max-width: 1020px;
+    }
+
+    .plan-body > :first-child {
+      margin-top: 0;
+    }
+
+    .plan-body h2 {
+      margin: 58px 0 18px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--line);
+      font-size: clamp(23px, 2.6vw, 29px);
+      font-weight: 630;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      scroll-margin-top: 92px;
+      text-wrap: balance;
+    }
+
+    .plan-body h3 {
+      margin: 34px 0 12px;
+      font-size: 18.5px;
+      font-weight: 630;
+      line-height: 1.3;
+      letter-spacing: -0.018em;
+      color: var(--ink);
+      scroll-margin-top: 92px;
+      text-wrap: balance;
+    }
+
+    .plan-body p {
+      margin: 0 0 15px;
+      font-size: 15.5px;
+      line-height: 1.68;
+      color: var(--ink-2);
+    }
+
+    .plan-body strong {
+      color: var(--ink);
+      font-weight: 620;
+    }
+
+    .plan-body em {
+      color: inherit;
+    }
+
+    .plan-body a {
+      color: var(--accent-ink);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+
+    .plan-body a:hover {
+      color: var(--accent-hover);
+    }
+
+    .plan-body ul,
+    .plan-body ol {
+      margin: 0 0 18px;
+      padding-left: 1.35em;
+      color: var(--ink-2);
+    }
+
+    .plan-body li {
+      margin: 0 0 7px;
+      padding-left: 2px;
+      font-size: 15.5px;
+      line-height: 1.62;
+    }
+
+    .plan-body li::marker {
+      color: var(--muted-2);
+    }
+
+    .plan-body li > ul,
+    .plan-body li > ol {
+      margin-top: 7px;
+      margin-bottom: 4px;
+    }
+
+    .plan-body code {
+      padding: 1.5px 5px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      background: var(--bg-soft);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      overflow-wrap: anywhere;
+    }
+
+    .plan-body hr {
+      height: 1px;
+      margin: 34px 0;
+      border: 0;
+      background: var(--line);
+    }
+
+    .plan-body .callout {
+      margin: 0 0 30px;
+      padding: 15px 18px;
+      border: 1px solid var(--accent-border);
+      border-radius: 12px;
+      background: var(--accent-soft);
+    }
+
+    .plan-body .callout p {
+      margin: 0;
+      color: var(--ink-2);
+      font-size: 14px;
+      line-height: 1.65;
+    }
+
+    .plan-body .table-wrap {
+      position: relative;
+      margin: 18px 0 28px;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .plan-body .table-wrap:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .plan-body table {
+      width: 100%;
+      min-width: 620px;
+      margin: 0;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 13px;
+      line-height: 1.52;
+      color: var(--ink-2);
+    }
+
+    .plan-body .table-wrap.table-wide table {
+      min-width: 980px;
+    }
+
+    .plan-body .table-wrap.table-xwide table {
+      min-width: 1320px;
+    }
+
+    .plan-body th {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg-subtle);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 620;
+      text-align: left;
+      vertical-align: bottom;
+      white-space: nowrap;
+    }
+
+    .plan-body td {
+      padding: 11px 12px;
+      border-top: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .plan-body tr:first-child td {
+      border-top: 0;
+    }
+
+    .plan-body tbody tr:nth-child(even) td {
+      background: color-mix(in srgb, var(--bg-subtle) 58%, transparent);
+    }
+
+    .plan-body td strong {
+      font-weight: 610;
+    }
+
+    .plan-body td code {
+      font-size: 0.9em;
+      white-space: normal;
+    }
+
+    .plan-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .plan-footer a {
+      color: var(--ink);
+      font-weight: 550;
+      text-decoration: none;
+    }
+
+    .plan-footer a:hover {
+      color: var(--accent-ink);
+    }
+
+    .plan-footer code {
+      font-family: var(--font-mono);
+      font-size: 0.92em;
+    }
+
+    @media (max-width: 1080px) {
+      .plan-layout {
+        grid-template-columns: 200px minmax(0, 1fr);
+        gap: 34px;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .plan-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        padding-top: 30px;
+      }
+
+      .plan-toc {
+        position: static;
+        max-height: none;
+        overflow: visible;
+        padding: 16px 18px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--bg-subtle);
+      }
+
+      .plan-toc-table {
+        border-left: 0;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px 18px;
+      }
+
+      .toc-link {
+        margin-left: 0;
+        padding: 5px 0 5px 10px;
+        border-left: 2px solid transparent;
+      }
+
+      .plan-toc-sub {
+        display: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .plan-hero-inner {
+        padding: 40px 18px 36px;
+      }
+
+      .plan-hero .plan-lede {
+        font-size: 16.5px;
+      }
+
+      .plan-layout {
+        padding: 24px 18px 64px;
+      }
+
+      .plan-toc-table {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .plan-body h2 {
+        margin-top: 46px;
+      }
+
+      .plan-body p,
+      .plan-body li {
+        font-size: 15px;
+      }
+
+      .plan-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toc-link {
+        transition: none;
+      }
+    }
+  
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="/learn-gaming-netcode/" aria-label="Learn Gaming Netcode home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="17" height="17" fill="none">
+              <path d="M5 19c5 0 4-10 9-10s4 10 9 10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+              <circle cx="5" cy="19" r="2.5" fill="currentColor"></circle>
+              <circle cx="14" cy="9" r="2.5" fill="currentColor"></circle>
+              <circle cx="23" cy="19" r="2.5" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <span class="brand-name">Learn Gaming Netcode</span>
+        </a>
+
+        <a class="header-back" href="/learn-gaming-netcode/" aria-label="Back to the current site">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 12H5" />
+            <path d="m11 6-6 6 6 6" />
+          </svg>
+          <span class="header-back-label">Back to site</span>
+        </a>
+
+        <div class="header-actions">
+          <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle light and dark theme" title="Toggle theme">
+            <svg class="theme-icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.4 14.2A8.6 8.6 0 0 1 9.8 3.6a8.6 8.6 0 1 0 10.6 10.6Z"></path>
+            </svg>
+            <svg class="theme-icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="plan-hero">
+        <div class="plan-hero-inner">
+          <span class="plan-eyebrow">
+            <span class="plan-eyebrow-dot" aria-hidden="true"></span>
+            Learn Gaming Netcode · Research
+          </span>
+          <h1>Source inventory</h1>
+          <p class="plan-lede">
+            Every supplied game-networking and backend source mined for concepts, failure models, fixes, modern solutions and module mappings — with discrepancies and version gaps kept visible.
+          </p>
+          <div class="plan-meta">
+            <span class="plan-chip plan-chip-accent">Complete source pass</span>
+            <span class="plan-chip">16 mas posts · 6 Mandel talks</span>
+            <span class="plan-chip">Updated 26 Dec 2026</span>
+          </div>
+          <nav class="doc-switcher" aria-label="Curriculum documents">
+            <a href="/learn-gaming-netcode/curriculum.html">Roadmap &amp; source map</a>
+            <a href="/learn-gaming-netcode/source-inventory.html" aria-current="page">Source inventory</a>
+            <a href="/learn-gaming-netcode/zero-to-hundred-plan.html">0 → 1 → 100 plan</a>
+          </nav>
+          <div class="plan-hero-actions">
+            <a class="btn btn-primary" href="/learn-gaming-netcode/">
+              Open 13-module site
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12h15" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="#sec-1-coverage-map">Jump to the coverage map</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="plan-layout">
+        <aside class="plan-toc" aria-label="On this page">
+          <p class="plan-toc-label">On this page</p>
+          <ul class="plan-toc-list plan-toc-table">
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-1-coverage-map">1. Coverage map</a>
+          <ul class="plan-toc-sub"><li><a class="toc-link toc-h3" href="#sec-source-corrections-and-discrepancies-to-keep-visible">Source corrections and discrepancies to keep visible</a></li></ul>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-2-gaffer-on-games-what-every-programmer-needs-to-know-about-game-networking">2. Gaffer On Games — &quot;What Every Programmer Needs To Know About Game Networking&quot;</a>
+          <ul class="plan-toc-sub"><li><a class="toc-link toc-h3" href="#sec-2-1-concepts">2.1 Concepts</a></li><li><a class="toc-link toc-h3" href="#sec-2-2-failure-models-and-fixes">2.2 Failure models and fixes</a></li><li><a class="toc-link toc-h3" href="#sec-2-3-modern-solutions-and-limits">2.3 Modern solutions and limits</a></li><li><a class="toc-link toc-h3" href="#sec-2-4-module-mapping">2.4 Module mapping</a></li></ul>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-3-1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond">3. &quot;1500 Archers on a 28.8&quot; — Network Programming in Age of Empires and Beyond</a>
+          <ul class="plan-toc-sub"><li><a class="toc-link toc-h3" href="#sec-3-1-design-goals-and-constraints">3.1 Design goals and constraints</a></li><li><a class="toc-link toc-h3" href="#sec-3-2-core-architecture">3.2 Core architecture</a></li><li><a class="toc-link toc-h3" href="#sec-3-3-transport-ordering-and-redundancy">3.3 Transport, ordering and redundancy</a></li><li><a class="toc-link toc-h3" href="#sec-3-4-determinism-desync-and-tooling">3.4 Determinism, desync and tooling</a></li><li><a class="toc-link toc-h3" href="#sec-3-5-failure-models-and-fixes">3.5 Failure models and fixes</a></li><li><a class="toc-link toc-h3" href="#sec-3-6-modern-solutions-and-limits">3.6 Modern solutions and limits</a></li><li><a class="toc-link toc-h3" href="#sec-3-7-module-mapping">3.7 Module mapping</a></li></ul>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-4-udk-unreal-networking-architecture">4. UDK — Unreal Networking Architecture</a>
+          <ul class="plan-toc-sub"><li><a class="toc-link toc-h3" href="#sec-4-1-model-and-concepts">4.1 Model and concepts</a></li><li><a class="toc-link toc-h3" href="#sec-4-2-movement-prediction-flow">4.2 Movement prediction flow</a></li><li><a class="toc-link toc-h3" href="#sec-4-3-failure-models-and-fixes">4.3 Failure models and fixes</a></li><li><a class="toc-link toc-h3" href="#sec-4-4-module-mapping">4.4 Module mapping</a></li></ul>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-5-mas-bandwidth-com-all-16-sitemap-posts">5. mas-bandwidth.com — all 16 sitemap posts</a>
+          <ul class="plan-toc-sub"><li><a class="toc-link toc-h3" href="#sec-5-1-what-is-lag">5.1 What is lag?</a></li><li><a class="toc-link toc-h3" href="#sec-5-2-choosing-the-right-network-model-for-your-multiplayer-game">5.2 Choosing the right network model for your multiplayer game</a></li><li><a class="toc-link toc-h3" href="#sec-5-3-planning-server-locations-for-your-multiplayer-game">5.3 Planning server locations for your multiplayer game</a></li><li><a class="toc-link toc-h3" href="#sec-5-4-creating-a-matchmaker-for-your-multiplayer-game">5.4 Creating a matchmaker for your multiplayer game</a></li><li><a class="toc-link toc-h3" href="#sec-5-5-the-case-for-network-acceleration-in-multiplayer-games">5.5 The case for network acceleration in multiplayer games</a></li><li><a class="toc-link toc-h3" href="#sec-5-6-rematch-accelerated-by-network-next">5.6 REMATCH Accelerated by Network Next</a></li><li><a class="toc-link toc-h3" href="#sec-5-7-creating-a-first-person-shooter-with-one-million-players">5.7 Creating a first person shooter with one million players</a></li><li><a class="toc-link toc-h3" href="#sec-5-8-5-9-writing-highly-scalable-backends-in-udp-question-solution">5.8–5.9 Writing highly scalable backends in UDP (question + solution)</a></li><li><a class="toc-link toc-h3" href="#sec-5-10-xdp-for-game-programmers">5.10 XDP for Game Programmers</a></li><li><a class="toc-link toc-h3" href="#sec-5-11-sending-millions-of-packets-per-second-with-afxdp">5.11 Sending millions of packets per-second with AF_XDP</a></li><li><a class="toc-link toc-h3" href="#sec-5-12-so-i-m-making-a-1000-player-multiplayer-space-game">5.12 So I'm making a 1000 player multiplayer space game</a></li><li><a class="toc-link toc-h3" href="#sec-5-13-some-history-around-titanfall-and-apex-legends-multiplayer">5.13 Some history around Titanfall and Apex Legends multiplayer</a></li><li><a class="toc-link toc-h3" href="#sec-5-14-the-best-thing-that-s-ever-happened-for-multiplayer-games">5.14 The best thing that's ever happened for multiplayer games?</a></li><li><a class="toc-link toc-h3" href="#sec-5-15-5-16-brief-notices">5.15–5.16 Brief notices</a></li></ul>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-6-agones-documentation-and-examples-simple-game-server">6. Agones documentation and `examples/simple-game-server`</a>
+          <ul class="plan-toc-sub"><li><a class="toc-link toc-h3" href="#sec-6-1-what-agones-is-and-what-it-assumes">6.1 What Agones is and what it assumes</a></li><li><a class="toc-link toc-h3" href="#sec-6-2-gameserver-lifecycle-and-health">6.2 GameServer lifecycle and health</a></li><li><a class="toc-link toc-h3" href="#sec-6-3-fleets-allocation-autoscaling-and-updates">6.3 Fleets, allocation, autoscaling and updates</a></li><li><a class="toc-link toc-h3" href="#sec-6-4-failure-models-and-fixes">6.4 Failure models and fixes</a></li><li><a class="toc-link toc-h3" href="#sec-6-5-module-mapping">6.5 Module mapping</a></li></ul>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-7-mark-mandel-six-verified-talks">7. Mark Mandel — six verified talks</a>
+          <ul class="plan-toc-sub"><li><a class="toc-link toc-h3" href="#sec-7-1-dedicated-servers-nlfigftydc">7.1 Dedicated servers (`Nl_FIGFtYdc`)</a></li><li><a class="toc-link toc-h3" href="#sec-7-2-packing-5tv4z4fcd74">7.2 Packing (`5tv4Z4FcD74`)</a></li><li><a class="toc-link toc-h3" href="#sec-7-3-databases-ccfxgdiwkz4">7.3 Databases (`CcfxgDIWkz4`)</a></li><li><a class="toc-link toc-h3" href="#sec-7-4-peer-to-peer-xtynjwvycfs">7.4 Peer-to-peer (`XtyNJWVyCfs`)</a></li><li><a class="toc-link toc-h3" href="#sec-7-5-relay-servers-4fi7jmu2k0o">7.5 Relay servers (`4fI7jMu2K0o`)</a></li><li><a class="toc-link toc-h3" href="#sec-7-6-agones-quilkin-rhohkiydrqw">7.6 Agones + Quilkin (`RHOHkIYdrqw`)</a></li></ul>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-8-multiplayernetworking-com-curated-reading-map">8. multiplayernetworking.com — curated reading map</a>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-9-live-database-change-references-supplemental">9. Live database-change references (supplemental)</a>
+          <ul class="plan-toc-sub"><li><a class="toc-link toc-h3" href="#sec-9-1-stripe-online-migrations">9.1 Stripe — online migrations</a></li><li><a class="toc-link toc-h3" href="#sec-9-2-fowler-parallel-change-expand-contract">9.2 Fowler — Parallel Change (expand/contract)</a></li><li><a class="toc-link toc-h3" href="#sec-9-3-syntaqx-zero-downtime-postgres-migrations">9.3 syntaqx — zero-downtime Postgres migrations</a></li><li><a class="toc-link toc-h3" href="#sec-9-4-github-gh-ost">9.4 GitHub `gh-ost`</a></li><li><a class="toc-link toc-h3" href="#sec-9-5-direct-answer-carried-into-curriculum-module-13-draft-24-and-25">9.5 Direct answer carried into curriculum (module 13 / draft #24 and 25)</a></li></ul>
+        </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-10-cross-source-synthesis-what-the-sources-agree-on">10. Cross-source synthesis: what the sources agree on</a>
+          <ul class="plan-toc-sub"><li><a class="toc-link toc-h3" href="#sec-10-1-failure-model-taxonomy">10.1 Failure-model taxonomy</a></li><li><a class="toc-link toc-h3" href="#sec-10-2-evolution-of-solutions-across-the-sources">10.2 Evolution of solutions across the sources</a></li><li><a class="toc-link toc-h3" href="#sec-10-3-source-links-and-artifacts">10.3 Source links and artifacts</a></li><li><a class="toc-link toc-h3" href="#sec-10-4-what-remains-unverified">10.4 What remains unverified</a></li></ul>
+        </li>
+          </ul>
+        </aside>
+
+        <article class="plan-body"><div class="callout"><p><strong>Status:</strong> completed research pass across every supplied source. This document records the concepts, failure models, fixes, modern solutions, discrepancies and module mappings from Gaffer On Games, <em>1500 Archers on a 28.8</em>, the UDK Networking Overview, all 16 mas-bandwidth posts, multiplayernetworking.com, Agones docs and <code>simple-game-server</code>, six Mark Mandel talks, and live-database-change references. Every claim below is tied to the source that supports it; where a source is provisional or unverified it is labelled.
+<strong>Date:</strong> 2026-12-26
+<strong>Companion documents:</strong> <a href="curriculum.html">Full curriculum &amp; source map</a> · <a href="zero-to-hundred-plan.html">0 → 1 → 100 curriculum plan</a></p></div>
+<h2 id="sec-1-coverage-map">1. Coverage map</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What it is</th>
+<th>Verification</th>
+<th>Primary module coverage</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Gaffer On Games — &quot;What Every Programmer Needs To Know About Game Networking&quot;</strong></td>
+<td>Short history from peer-to-peer lockstep through Quake client/server to QuakeWorld client-side prediction.</td>
+<td>Full text re-read; original article dated 24 Feb 2010.</td>
+<td>01, 04–06, 09–11, 13</td>
+</tr>
+<tr>
+<td><strong>Game Developer — &quot;1500 Archers on a 28.8&quot;</strong></td>
+<td>Paul Bettner&#39;s postmortem of Age of Empires I/II/RTS3 networking.</td>
+<td>Full text re-read; published 22 Mar 2001.</td>
+<td>09, 10, 12, 13, 14, 15, 23</td>
+</tr>
+<tr>
+<td><strong>UDK — Unreal Networking Architecture</strong></td>
+<td>Epic&#39;s reference on Unreal&#39;s replication, relevancy, prioritization, prediction, roles, physics replication and cheat vectors.</td>
+<td>Extracted full text re-read section by section.</td>
+<td>04–06, 11–14, 22</td>
+</tr>
+<tr>
+<td><strong>mas-bandwidth.com</strong></td>
+<td>16 posts by Glenn Fiedler covering lag, network models, locations, matchmaking, acceleration, FPS backend scaling, UDP at scale, XDP/AF_XDP, Titanfall history, free egress, space game and two brief notices.</td>
+<td>All 16 sitemap posts downloaded and read; key stats cross-checked.</td>
+<td>08, 10–13, 15, 17, 20–23, electives</td>
+</tr>
+<tr>
+<td><strong>multiplayernetworking.com</strong></td>
+<td>Curated index of articles, talks, libraries and tools across netcode topics.</td>
+<td>Index parsed; used as a reading map, not as a primary technical claim.</td>
+<td>08–14, 22</td>
+</tr>
+<tr>
+<td><strong>Agones docs</strong></td>
+<td>Official documentation for game-server orchestration on Kubernetes.</td>
+<td>Extracted docs from current site (1.63.0) covering overview, prerequisites, GameServer, Fleet, Allocation, FleetAutoscaler, health, counters/lists, fleet updates, allocator, scheduling, multi-cluster, HA and integration patterns.</td>
+<td>11, 12, 14–18</td>
+</tr>
+<tr>
+<td><strong>Agones <code>examples/simple-game-server</code> @ <code>release-1.51.0</code></strong></td>
+<td>Small Go UDP/TCP toy server used to exercise the Agones SDK.</td>
+<td>README and command vocabulary verified; note the pinned example is 1.51.0 while the docs site is 1.63.0.</td>
+<td>11, 12 (lab vocabulary), 14–16, future VM lab</td>
+</tr>
+<tr>
+<td><strong>Mark Mandel — six talks</strong></td>
+<td>&quot;Online Game Technology, Drawn Badly&quot; series plus an Agones + Quilkin conference talk.</td>
+<td>All six transcripts read; video identities verified (see §9).</td>
+<td>11, 12, 15–20, 22, 26</td>
+</tr>
+<tr>
+<td><strong>Live database-change references</strong></td>
+<td>Stripe online migrations, Martin Fowler&#39;s ParallelChange, syntaqx zero-downtime migrations, GitHub <code>gh-ost</code>.</td>
+<td>All four researched; concepts verified against each source.</td>
+<td>13, 14, 17</td>
+</tr>
+<tr>
+<td><strong>&quot;Gaming Backend Notes&quot;</strong></td>
+<td>Supplied as a source title.</td>
+<td><strong>Not found</strong> as a unique public source under that title. Backend-domain map is provisional.</td>
+<td>14, 17</td>
+</tr>
+<tr>
+<td><strong>ChatGPT share link</strong></td>
+<td>Supplied as a source.</td>
+<td>Returns a login/not-found shell; no conversation content retrievable. Not used.</td>
+<td>—</td>
+</tr>
+</tbody></table></div>
+<h3 id="sec-source-corrections-and-discrepancies-to-keep-visible">Source corrections and discrepancies to keep visible</h3>
+<ol>
+<li><strong><code>CcfxgDIWkz4</code> is not a sandboxing talk.</strong> It resolves to <em>&quot;Databases for Games, Drawn Badly&quot;</em> (published 17 Jul 2020). Draft module 26 (sandboxing) stays parked until the intended source is identified.</li>
+<li><strong>Bad-network prevalence statistics differ by article.</strong> <em>&quot;What is lag?&quot;</em> / <em>&quot;The case for network acceleration&quot;</em> say roughly <strong>10% of players have bad network performance at any time and ~60% monthly</strong>. <em>&quot;XDP for Game Programmers&quot;</em> says <strong>~5–10% at any time and ~90% monthly</strong>. Both come from the same author/data set; treat the exact percentage as approximate and cite the range plus the disagreement. The structural claim (bad performance moves around and affects most players over a month) is consistent.</li>
+<li><strong>Agones docs vs example version.</strong> The live docs describe Agones 1.63.0 features; the supplied example link is pinned to <code>release-1.51.0</code>. Feature availability and exact names should be checked against the chosen release when building VM/real-cluster labs.</li>
+<li><strong>&quot;Gaming Backend Notes&quot; is unresolved.</strong> The backend-domain map in module 14 is provisional and grounded in Agones, Mark Mandel and supplementary backend references.</li>
+<li><strong>Mas article dates span 2024–2026.</strong> Statements about AWS GameLift free egress, Multiplay shutdown and the 1000-player space game are dated 2026 and should be treated as recent industry context, not timeless architecture rules.</li>
+<li><strong>Space-game bandwidth figure differs from the 1M-player FPS thought experiment.</strong> The space game targets 10–20 Mbps per player; the million-player FPS assumes ~1 Mbps down / ~100 kbps up per player. They are different designs and should not be conflated.</li>
+</ol>
+<hr>
+<h2 id="sec-2-gaffer-on-games-what-every-programmer-needs-to-know-about-game-networking">2. Gaffer On Games — &quot;What Every Programmer Needs To Know About Game Networking&quot;</h2>
+<p><strong>Source:</strong> Glenn Fiedler, Gaffer On Games, 24 Feb 2010. This is the clearest short account of why game networking evolved from deterministic peers to authoritative servers with client-side prediction.</p>
+<h3 id="sec-2-1-concepts">2.1 Concepts</h3>
+<ul>
+<li><strong>Peer-to-peer lockstep:</strong> every machine starts from a common initial state, receives the same set of turn commands and simulates the same deterministic rules. Nothing except commands goes over the wire.</li>
+<li><strong>Limits of lockstep:</strong> complete determinism is hard; every peer must wait for the most lagged player&#39;s commands before simulating a turn; late join requires capturing a deterministic world snapshot, so it is rare.</li>
+<li><strong>Why RTS games still use it:</strong> the world state is too large to exchange (thousands of units), so exchanging commands is the only sane option.</li>
+<li><strong>Quake (1996) client/server:</strong> the world exists only on the server; clients send inputs and receive state snapshots; clients interpolate between snapshots. Non-determinism across machines no longer matters. Players can join/leave mid-match and more players fit because bandwidth per player drops.</li>
+<li><strong>Why pure client/server still felt bad:</strong> input-to-effect delay equals at least one round trip. On 300+ ms modem connections, pressing forward or fire had a visible wait.</li>
+<li><strong>QuakeWorld client-side prediction:</strong> the client runs a subset of player movement code immediately (guesses), keeps a circular buffer of past states and inputs, then accepts the authoritative server correction and invisibly replays unacknowledged inputs to the predicted present, holding the rest of the world fixed.</li>
+<li><strong>Authority is non-negotiable:</strong> if clients simply told the server &quot;here is my position&quot;, cheaters would dodge rockets and teleport. Server remains authoritative; corrections are needed mainly when something external happens (hit by rocket, bumping an enemy) or when cheating.</li>
+</ul>
+<h3 id="sec-2-2-failure-models-and-fixes">2.2 Failure models and fixes</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Failure model</th>
+<th>Why it happens</th>
+<th>Fix / modern solution</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>One small simulation difference becomes a desync</td>
+<td>Non-determinism compounds like a butterfly effect across peers.</td>
+<td>Avoid lockstep when the game cannot be deterministic; deterministic lockstep needs checksums, fixed-point/controlled math and disciplined random/runtime rules.</td>
+</tr>
+<tr>
+<td>Most-lagged-player stall</td>
+<td>Lockstep barrier waits for every peer.</td>
+<td>Dedicated authoritative server or relay with time; predictive/rollback models in latency-sensitive genres.</td>
+</tr>
+<tr>
+<td>Large state cannot be sent</td>
+<td>World state consists of thousands of entities.</td>
+<td>Send commands (lockstep) rather than state, or split simulation across player/world servers (see mas FPS article).</td>
+</tr>
+<tr>
+<td>Local input feels delayed by RTT</td>
+<td>Pure client/server waits for the server round trip.</td>
+<td>Client-side prediction, optimistic local simulation, reconciliation and replay.</td>
+</tr>
+<tr>
+<td>Visual pops / rubber-banding</td>
+<td>Applying a past server correction verbatim yanks the player backward.</td>
+<td>Keep the circular buffer, discard old states, replay pending inputs from the corrected state; correct only on genuine disagreement.</td>
+</tr>
+<tr>
+<td>Trivially hackable client authority</td>
+<td>Client claims its own position.</td>
+<td>Server-authoritative state and validation; prediction is only a presentation/local guess.</td>
+</tr>
+</tbody></table></div>
+<h3 id="sec-2-3-modern-solutions-and-limits">2.3 Modern solutions and limits</h3>
+<ul>
+<li>The QuakeWorld pattern — <strong>optimistic local simulation + authoritative correction + replay</strong> — is still the backbone of competitive FPS netcode, extended with lag compensation, delta compression, interest management and anti-cheat.</li>
+<li>It does not fit every game: fighting games need rollback or delay-based lockstep; large strategy games need deterministic lockstep or authoritative simulation servers; open-world co-op may use distributed authority (mas network-models post).</li>
+<li>Server authority costs money (dedicated servers) and adds complexity because client and server share simulation code.</li>
+</ul>
+<h3 id="sec-2-4-module-mapping">2.4 Module mapping</h3>
+<ul>
+<li><strong>01–06:</strong> prediction, reconciliation, circular buffer, replay, rubber-banding and trace debugging.</li>
+<li><strong>09–11:</strong> deterministic lockstep, rollback and packet-loss approaches.</li>
+<li><strong>13:</strong> cheat resistance and server authority.</li>
+<li><strong>20–22:</strong> choice of network model and server infrastructure.</li>
+</ul>
+<hr>
+<h2 id="sec-3-1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond">3. &quot;1500 Archers on a 28.8&quot; — Network Programming in Age of Empires and Beyond</h2>
+<p><strong>Source:</strong> Paul Bettner, Game Developer, 22 Mar 2001. A primary account of deterministic command-stream networking at Ensemble Studios, including the operational lessons that are usually omitted from summaries.</p>
+<h3 id="sec-3-1-design-goals-and-constraints">3.1 Design goals and constraints</h3>
+<ul>
+<li>8-player real-time battles over LAN, modem-to-modem and internet.</li>
+<li>Target minimum machine: <strong>Pentium 90, 16 MB RAM, 28.8 modem</strong>; <strong>15 fps</strong> target.</li>
+<li>Genie engine: 2D, single-threaded, 256-color tiled world; roughly <strong>30% rendering, 30% AI + pathfinding, 30% simulation</strong>, with frame time varying by up to <strong>200 ms</strong> depending on view, pathfinding and AI planning.</li>
+<li>Sending unit state directly would have capped the game at roughly <strong>250 moving units</strong>; the design wanted cities, catapults, archers, warriors and triremes in large battles.</li>
+</ul>
+<h3 id="sec-3-2-core-architecture">3.2 Core architecture</h3>
+<ul>
+<li><strong>Simultaneous simulation:</strong> every machine runs the exact same simulation from the same initial state, driven by the same player commands at the same scheduled turns.</li>
+<li><strong>Commands ahead of time:</strong> commands issued during turn 1000 execute on turn 1002, about <strong>200 ms turns</strong>. This gives messages time to travel, be acknowledged and be processed while the game keeps animating.</li>
+<li><strong>Speed control:</strong> each client calculates a maintainable frame rate and sends a &quot;Turn Done&quot; message including that frame rate plus the longest average ping it sees to any peer (2 bytes total). A designated host computes target frame rate and turn length. The turn length rises quickly to cover latency spikes and settles back down slowly, so small adjustments stay smooth. Better to run steadily at a slower turn length than run fast and stutter.</li>
+<li><strong>The user&#39;s expectation:</strong> for RTS, <strong>250 ms command latency is unnoticed</strong>, <strong>250–500 ms is playable</strong>, and <strong>beyond 500 ms becomes noticeable</strong> in a bad way. A consistent slow response is far better than alternating between 80 ms and 500 ms, which players read as &quot;jerky&quot;.</li>
+<li><strong>Measured user behaviour:</strong> players issue commands roughly every 1.5–2 s on average, with bursts of 3–4 commands/s at battle crescendos. Click-spamming repeat orders caused traffic spikes; a filter dropping repeated commands to the same location reduced it sharply.</li>
+</ul>
+<h3 id="sec-3-3-transport-ordering-and-redundancy">3.3 Transport, ordering and redundancy</h3>
+<ul>
+<li>UDP was used, with ordering, drop detection and resending handled by each client.</li>
+<li>Messages carried a turn number plus sequence number. Messages for past turns were discarded.</li>
+<li>Receiver assumption: <strong>&quot;When in doubt, assume it dropped.&quot;</strong></li>
+<li>Out-of-order arrivals triggered immediate resend requests; a late acknowledgement caused the sender to resend proactively without waiting to be asked.</li>
+<li>Commands were validated <strong>on send and on receive</strong>.</li>
+</ul>
+<h3 id="sec-3-4-determinism-desync-and-tooling">3.4 Determinism, desync and tooling</h3>
+<ul>
+<li>Because all peers must reach the same result, client or traffic tampering usually produces an <strong>out-of-sync</strong> flag and stops the game; local information leaks (map reveal) remained possible and needed patches.</li>
+<li>Desync hunting was the hardest bug class:<ul>
+<li>Tiny differences multiply over time (the example of a deer spawning slightly off, foraging differently, later causing a villager to path slightly differently and miss a spear).</li>
+<li>Debug data was enormous: 50 MB message traces and world object dumps.</li>
+<li>Root causes included using a different number of random calls in simulation, non-simulated random effects such as terrain sounds, local machine factors (free time, hardware, settings) and floating-point differences.</li>
+<li>Explicit sync strategy: seeded and synchronized RNG, fixed call counts, simulation restricted to deterministic inputs, checksums on world objects/pathfinding/targeting, and tools built early.</li>
+</ul>
+</li>
+<li><strong>Metering is king:</strong> keep human-readable, low-overhead metering always on; make it reviewable by testers; alert when boundary conditions are exceeded; do not remove metering early before final code is verified.</li>
+<li><strong>Validate third-party transports yourself:</strong> they wrote independent test applications to verify DirectPlay&#39;s &quot;guaranteed delivery&quot; and &quot;guaranteed order&quot; claims and to stress connection flooding, simultaneous matchmaking connects and dropped guaranteed packets.</li>
+<li><strong>Test modems early and throughout:</strong> simulate latency and bad links in the lab; don&#39;t rely on LAN playtests.</li>
+<li><strong>AoE II additions:</strong> deterministic recorded games (also the best bug repro tool), file transfer, persistent stats/reporting through The Zone, DirectPlay lobby launch setup.</li>
+<li><strong>RTS3 / net.lib:</strong> stayed with synchronous simulation while adding 3D, TCP/IP and home-network/NAT goals; built an in-house layered network library:<ul>
+<li><strong>Socks</strong> — socket abstraction.</li>
+<li><strong>Link</strong> — Packet, Link, Listener, NetworkAddress, Ping, Data stream.</li>
+<li><strong>Multiplayer</strong> — Client, Session, Channel/Ordered Channel, Shared Data, TimeSync.</li>
+<li><strong>Game Communications</strong> — game-side helpers.</li>
+<li>Peer mesh topology: lower latency and no central failure point, but roughly <code>n(n-1)/2</code> connections, more failure points and some NAT setups impossible.</li>
+<li>Sync macros compiled out in release, rich sync data capture, plus multiplayer-aware console commands and config variables so tests could toggle behavior synchronously on every peer.</li>
+</ul>
+</li>
+</ul>
+<h3 id="sec-3-5-failure-models-and-fixes">3.5 Failure models and fixes</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Failure model</th>
+<th>Evidence</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Slowest peer sets game pace</td>
+<td>Lockstep waits on the most lagged machine.</td>
+<td>Speed control/turn length adjusted from reported frame rate and pings; smooth, slow adjustments.</td>
+</tr>
+<tr>
+<td>Command arrives after its turn</td>
+<td>Latency swings 20–1000 ms; turns are ~200 ms.</td>
+<td>Schedule commands two turns ahead; acknowledge/resend; out-of-order resend requests.</td>
+</tr>
+<tr>
+<td>Lost/reordered/dedup commands</td>
+<td>Best-effort UDP.</td>
+<td>Turn + sequence IDs, discard stale, resend requests, proactive resend, validate send/receive.</td>
+</tr>
+<tr>
+<td>Desync from tiny difference</td>
+<td>One unseeded random call or different RNG call count diverges worlds.</td>
+<td>Deterministic RNG/seeds, sync macros, world checksums, traces, recorded-game repros, compile-out tools.</td>
+</tr>
+<tr>
+<td>Network unused in LAN tests</td>
+<td>Real internet latency and modems not exercised.</td>
+<td>Modem testing throughout; latency/network simulation; third-party transport test harnesses.</td>
+</tr>
+<tr>
+<td>Repeat spam floods commands</td>
+<td>Players click repeatedly while excited.</td>
+<td>Filter duplicate commands at the same location; enforce command rate expectations.</td>
+</tr>
+<tr>
+<td>Blind trust in transport libraries</td>
+<td>DirectPlay claims may not hold under stress.</td>
+<td>Independent verification apps and simulators.</td>
+</tr>
+<tr>
+<td>Invisible regressions after metering removed</td>
+<td>Removing metering too early hid message-length/frequency problems.</td>
+<td>Keep metering on; boundary alerts; educate testers.</td>
+</tr>
+</tbody></table></div>
+<h3 id="sec-3-6-modern-solutions-and-limits">3.6 Modern solutions and limits</h3>
+<ul>
+<li>The core lesson (commands + deterministic simulation + scheduled turns + checksums) still defines RTS lockstep and fighting-game rollback. Modern engines add rollback, relay time arbiters, replay files and automated desync diffing.</li>
+<li>It cannot remove the fundamental cost: turn length/input delay and determinism discipline. For fast action games, server-authoritative prediction is a better trade.</li>
+</ul>
+<h3 id="sec-3-7-module-mapping">3.7 Module mapping</h3>
+<ul>
+<li><strong>09</strong> lockstep scheduler and determinism; <strong>10</strong> loss/order/redundancy; <strong>12/13</strong> validation and server/peer authority; <strong>14</strong> protocol and simulation architecture; <strong>15/23</strong> backend stats, launches and match services; <strong>22</strong> peer vs relay topologies.</li>
+</ul>
+<hr>
+<h2 id="sec-4-udk-unreal-networking-architecture">4. UDK — Unreal Networking Architecture</h2>
+<p><strong>Source:</strong> Epic Games, <em>Unreal Networking Architecture</em> (UDK docs, Unreal Engine 1/2-era details). This is the most detailed public description of a production actor-replication system and its operational failure modes.</p>
+<h3 id="sec-4-1-model-and-concepts">4.1 Model and concepts</h3>
+<ul>
+<li><strong>Generalized client/server:</strong> the server is the authority (&quot;the server is the man&quot;); clients show an approximation. Dedicated vs listen vs standalone modes (<code>ENetMode</code>).</li>
+<li><strong>Roles:</strong><ul>
+<li><code>ROLE_None</code>: not networked.</li>
+<li><code>ROLE_SimulatedProxy</code>: remote actor simulated approximately from replicated state/animation; may run only <code>simulated</code> functions/states.</li>
+<li><code>ROLE_AutonomousProxy</code>: local player-controlled actor; can predict movement and run any function/state.</li>
+<li><code>ROLE_Authority</code>: server (or locally spawned client-only effects); full control.</li>
+<li><code>Role</code> and <code>RemoteRole</code> are reversed on server and client.</li>
+</ul>
+</li>
+<li><strong>Bandwidth limitation:</strong> not every actor or variable update is sent; replication conditions define what a client should receive.</li>
+<li><strong>Relevancy:</strong> server only tells a client about its relevant set:<ol>
+<li><code>RemoteRole == ROLE_None</code> → irrelevant.</li>
+<li>Attached to a skeleton → relevancy follows the base.</li>
+<li><code>bAlwaysRelevant</code> → relevant.</li>
+<li><code>bOnlyRelevantToOwner</code> (e.g., inventory) → only the owning client.</li>
+<li><code>Owner == Player</code> → relevant.</li>
+<li>Hidden, non-colliding and no ambient sound → not relevant.</li>
+<li>Line-of-sight visible → relevant.</li>
+<li>Was visible within the last ~2–10 s (varies with perf optimizations) → relevant.</li>
+</ol>
+<ul>
+<li>Built-in heuristic weaknesses: large actors can be LOS false negatives; sound occlusion is not modelled. The docs argue the error is smaller than network latency anyway.</li>
+</ul>
+</li>
+<li><strong>Prioritization:</strong> each actor has <code>NetPriority</code>; only ratios matter. An actor at 2.0 updates twice as often as one at 1.0. Example values: Actor 1.0, Pawns 2.0, PlayerController 3.0, Projectiles 2.5, Inventory 1.4, Vehicle 3.0.</li>
+<li><strong>Variable replication:</strong> evaluated after each tick; only changed variables; only relevant actors; properties are &quot;eventually reliable&quot; (not every change is delivered; final state converges). In-flight changes that change back within one tick are invisible. Quantization: vectors → 16-bit signed ints, rotators → bytes; structs are all-or-nothing; static arrays limited to &lt; 448 bytes; dynamic arrays cannot replicate. Properties need not be sent if already equal to class defaults.</li>
+<li><strong>Replication conditions:</strong> evaluated very frequently on the server, so they must be cheap, side-effect-free and compare <code>Role</code>/<code>RemoteRole</code>; avoid function calls.</li>
+<li><strong>Function replication:</strong> immediate and bypasses bandwidth throttling, so floods can starve variable replication. Server→client function calls are only sent to the owning client (PlayerController, Pawn, Inventory), unlike multicast variables. <code>server</code> keyword client→server; <code>client</code> keyword server→owning client.</li>
+<li><strong>Simulated functions/states:</strong> only run on simulated proxies; subclasses must repeat the <code>simulated</code> keyword or the compiler warns.</li>
+<li><strong>Repnotify / ReplicatedEvent:</strong> run an event when a named property changes, letting one replicated flag initialize several client-side properties/components without replicating all of them.</li>
+<li><strong>Game flow:</strong> <code>InitGame</code> → <code>PreLogin</code> → <code>Login</code> → <code>PostLogin</code>; fail early in <code>PreLogin</code> when possible. Login spawns the <code>PlayerController</code>.</li>
+<li><strong>Weapon firing pattern:</strong> client immediately plays muzzle flash/sound/animation and predicts whether ammo/timing permits fire, calls <code>ServerStartFire</code>/<code>ServerStopFire</code>; server spawns the projectile/damage; projectile is replicated. Pure cosmetic effects are spawned client-side.</li>
+<li><strong>Projectiles:</strong> <code>bNetTemporary</code> sends initial state, then closes the actor channel; <code>bReplicateInstigator</code> preserves ownership. Client-side simulated hit effects save bandwidth; unsuitable for one-shot-kill projectiles if simulation diverges.</li>
+<li><strong>Attachments/sounds:</strong> avoid replicating coupled groups; weapons replicate only to owner; attachments are spawned client-side and driven by replicated pawn properties (e.g., <code>FlashCount</code>, <code>FiringMode</code>). Sounds use <code>ClientHearSound</code>, audio components, and client-side simulated sounds where possible.</li>
+<li><strong>Physics replication:</strong> rigid-body state (position, quaternion, linear/angular velocity, new-data flag) replicated atomically; quaternion sends 3 values and infers the 4th. Small moving corrections: <strong>20% position adjustment + 80% velocity toward target</strong>; large corrections or stopped objects: <strong>100% position snap</strong>. Ragdolls may replicate only hip location or tear off.</li>
+<li><strong>Performance tips:</strong> use simulated proxies/client-side effects; <code>Repnotify</code>; tune <code>NetPriority</code>; design class defaults to avoid replication; watch stuck dirty flags when actors are not relevant; animation can be skipped on server if gameplay-irrelevant.</li>
+<li><strong>Cheat detection:</strong> speedhack exploits client-clock movement timestamps; built-in detection compares client/server clock rates, but causes false positives under heavy packet loss. Aimbots and wallhacks/radars exist as UnrealScript and external cheats.</li>
+</ul>
+<h3 id="sec-4-2-movement-prediction-flow">4.2 Movement prediction flow</h3>
+<p>Client calls <code>MoveAutonomous</code>, stores each move in a <code>SavedMove</code> linked list, sends <code>ServerMove</code> with timestamp/input; server runs the same movement, compares result, and calls <code>ClientAckGoodMove</code> when close or <code>ClientAdjustPosition</code> when error exceeds threshold (sending state/physics/velocity/base). Client sets authoritative correction, clears older saved moves, and <code>ClientUpdatePosition</code> replays outstanding <code>SavedMove</code>s to the present. The server may send two moves at once to save bandwidth at the cost of correction latency; <code>ReplicateMove</code> can combine moves.</p>
+<h3 id="sec-4-3-failure-models-and-fixes">4.3 Failure models and fixes</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Failure model</th>
+<th>Mechanism</th>
+<th>Fix / modern analogue</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Bandwidth exhaustion</td>
+<td>Too many actors/variables/functions.</td>
+<td>Relevancy set + priority fair share + delta/quantization + avoid replicated cosmetic actors/functions.</td>
+</tr>
+<tr>
+<td>Choppy updates from function floods</td>
+<td>Replicated functions bypass bandwidth limits and can starve variables.</td>
+<td>Prefer replicated state/properties for high-frequency updates; keep functions rare.</td>
+</tr>
+<tr>
+<td>False relevance errors</td>
+<td>LOS misses large actors; hidden audio leaks.</td>
+<td>Heuristics and additional relevance conditions; accept approximation small relative to internet variance.</td>
+</tr>
+<tr>
+<td>Visual rubber-banding from corrections</td>
+<td>Server correction arrives in the past.</td>
+<td>SavedMove replay; ack good moves when error small; tune error thresholds and update cadence.</td>
+</tr>
+<tr>
+<td>Stuck dirty replication flags</td>
+<td>Irrelevant actors cannot serialize, so flags persist and burn CPU.</td>
+<td>Clear flags when actor becomes relevant or skip property replication appropriately.</td>
+</tr>
+<tr>
+<td>Physics jitter/snapping</td>
+<td>Authoritative rigid-body correction arrives late.</td>
+<td>20/80 position/velocity blend for small errors; 100% snap for large errors/stopped objects.</td>
+</tr>
+<tr>
+<td>Speedhack / clock manipulation</td>
+<td>Movement uses client clock.</td>
+<td>Server rate/clock checks; tolerate jitter without false positives.</td>
+</tr>
+<tr>
+<td>Aim / wall / radar cheats</td>
+<td>Client sees hidden info or automates aim.</td>
+<td>Keep hidden info server-side; aim validation, server-side visibility and anti-cheat tooling.</td>
+</tr>
+<tr>
+<td>Over-replicated effects and attachments</td>
+<td>Coupled actors desync or waste bandwidth.</td>
+<td>Client-side cosmetic effects and replicated scalar flags/properties.</td>
+</tr>
+</tbody></table></div>
+<h3 id="sec-4-4-module-mapping">4.4 Module mapping</h3>
+<ul>
+<li><strong>04–06:</strong> role-based prediction, SavedMove/replay and correction.</li>
+<li><strong>11–13:</strong> relevancy, prioritization, functions vs variables, cheat vectors.</li>
+<li><strong>14:</strong> snapshot/delta/quantization and replication conditions.</li>
+<li><strong>22:</strong> actor-replication vs game-state replication.</li>
+</ul>
+<hr>
+<h2 id="sec-5-mas-bandwidth-com-all-16-sitemap-posts">5. mas-bandwidth.com — all 16 sitemap posts</h2>
+<p><strong>Source:</strong> Glenn Fiedler, <em>Más Bandwidth</em> (2024–2026). All 16 posts returned by the sitemap were downloaded and parsed.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Post</th>
+<th>Date</th>
+<th>What it adds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5.1</td>
+<td><strong>What is lag?</strong></td>
+<td>15 Jun 2024</td>
+<td>The full field list of &quot;lag&quot; causes that are not latency, plus fixes.</td>
+</tr>
+<tr>
+<td>5.2</td>
+<td><strong>Choosing the right network model for your multiplayer game</strong></td>
+<td>27 May 2024</td>
+<td>Decision factors and pros/cons of eight network models.</td>
+</tr>
+<tr>
+<td>5.3</td>
+<td><strong>Planning server locations for your multiplayer game</strong></td>
+<td>22 Jun 2024</td>
+<td>Latency vs fragmentation, regional hub strategy, real topology and latency divergence.</td>
+</tr>
+<tr>
+<td>5.4</td>
+<td><strong>Creating a matchmaker for your multiplayer game</strong></td>
+<td>8 Jun 2024</td>
+<td>Per-datacenter queues, 50/100 ms thresholds, state machine, warm bodies, rematch separation, latency estimation.</td>
+</tr>
+<tr>
+<td>5.5</td>
+<td><strong>The case for network acceleration in multiplayer games</strong></td>
+<td>3 Jun 2024</td>
+<td>Why averages lie; distribution/tail metrics; 10%/60% bad-network claim; hash routing; relay acceleration techniques.</td>
+</tr>
+<tr>
+<td>5.6</td>
+<td><strong>REMATCH Accelerated by Network Next</strong></td>
+<td>18 Oct 2025</td>
+<td>Production acceleration results and free self-host tier.</td>
+</tr>
+<tr>
+<td>5.7</td>
+<td><strong>Creating a first person shooter with one million players</strong></td>
+<td>3 May 2024</td>
+<td>Player servers, world servers, world DB, delivery bottleneck, cost/BW math.</td>
+</tr>
+<tr>
+<td>5.8</td>
+<td><strong>Writing highly scalable backends in UDP</strong></td>
+<td>9 Apr 2024</td>
+<td>The 1M-client UDP interview question and why it is hard.</td>
+</tr>
+<tr>
+<td>5.9</td>
+<td><strong>Writing highly scalable backends in UDP. The solution.</strong></td>
+<td>14 Apr 2024</td>
+<td>The pitfalls on the road to 10k clients and the solution link.</td>
+</tr>
+<tr>
+<td>5.10</td>
+<td><strong>XDP for Game Programmers</strong></td>
+<td>1 Apr 2024</td>
+<td>XDP/eBPF mechanics, reflect/drop/whitelist/relay/crypto, verifier limits, DDoS relay.</td>
+</tr>
+<tr>
+<td>5.11</td>
+<td><strong>Sending millions of packets per-second with AF_XDP</strong></td>
+<td>29 Jul 2024</td>
+<td>UMEM/rings, raw headers, source-IP queue spreading, measured packet rates.</td>
+</tr>
+<tr>
+<td>5.12</td>
+<td><strong>So I&#39;m making a 1000 player multiplayer space game</strong></td>
+<td>30 Mar 2026</td>
+<td>1000 visible players, 10–20 Mbps/player, static/dynamic/cosmetic props, early-dev scope.</td>
+</tr>
+<tr>
+<td>5.13</td>
+<td><strong>Some history around Titanfall and Apex Legends multiplayer</strong></td>
+<td>30 Jun 2026</td>
+<td>Titanfall 10 Hz → Titanfall 2 20 Hz, single-player on local server, Multiplay bare-metal + cloud spillover, AWS free egress.</td>
+</tr>
+<tr>
+<td>5.14</td>
+<td><strong>The best thing that&#39;s ever happened for multiplayer games?</strong></td>
+<td>20 Jun 2026</td>
+<td>AWS GameLift free egress specifics and cost math.</td>
+</tr>
+<tr>
+<td>5.15</td>
+<td><strong>Back in a few months, I&#39;m networking an octopus</strong></td>
+<td>31 Jul 2024</td>
+<td>Brief notice: networking VR creatures for NeuroAnimation. No reusable technical claims.</td>
+</tr>
+<tr>
+<td>5.16</td>
+<td><strong>Come with me if you want to live</strong></td>
+<td>8 Jul 2026</td>
+<td>Placeholder for a future article. No technical content.</td>
+</tr>
+</tbody></table></div>
+<h3 id="sec-5-1-what-is-lag">5.1 What is lag?</h3>
+<p><strong>Core thesis:</strong> players use &quot;lag&quot; for anything weird or late. A network accelerator cannot fix non-network causes; fix those first. Latency is only one line item.</p>
+<p><strong>Failure models and fixes:</strong></p>
+<ul>
+<li><strong>TCP / WebSockets / HTTP:</strong> head-of-line blocking under latency and loss. No fix within TCP; use UDP-based protocols (WebRTC is UDP-based). Terminating TCP at a nearby edge helps but does not solve last-mile loss/latency; example: São Paulo players getting <strong>250 ms and 20% loss to servers in São Paulo</strong>. Fix for real-time data: UDP with redundancy (e.g., include all unacked inputs in every packet) so lost packets are recovered by the next packet instead of waiting for retransmission.</li>
+<li><strong>Low client FPS:</strong> adds input-to-action delay; common on older consoles and after content updates. Fix: target steady 60 fps; instrument client frame rate in analytics with level/character/item context.</li>
+<li><strong>Client or server hitches:</strong> asset streaming, mutex contention, unexpected code path. Client hitches shift client back relative to server → late inputs → rollbacks; server hitches stall packets to all clients → client shifts forward → early inputs → rollbacks. Fix: build debug triggers for hitches, make netcode tolerate them, track hitch frequency in analytics.</li>
+<li><strong>Too many game instances per machine:</strong> CPU/memory/bandwidth contention; heterogenous bare metal + cloud mixes make capacity planning harder. Fix: instrument underlying host as well as per-instance performance; watch for correlated low FPS/hitches on all instances on one host.</li>
+<li><strong>Noisy cloud neighbors:</strong> shared hardware contention. Fix: single-tenant arrangements or larger instances sliced into game servers yourself.</li>
+<li><strong>Defective bare metal:</strong> e.g., overheating machine with a broken fan. &quot;Trust, but verify&quot; the host. Fix: own health checks continuously, not only at provisioning; exclude bad servers mid-fleet.</li>
+<li><strong>Low server tick rate:</strong> quantization wait. Titanfall 1 at 10 Hz = world step every 100 ms; a packet arriving just after the server&#39;s socket pump waits up to 100 ms even if the client sends at ~144 Hz. On the client, 30 fps adds up to 33 ms; 60 Hz server = 16.67 ms worst-case; 144 Hz ≈ 7 ms. Fix: raise client/server rates; implement subticks that process packets immediately on arrival instead of quantizing to ticks.</li>
+<li><strong>LAN-only playtests:</strong> LAN hides the real game feel. Fix: mandatory simulated conditions matching launch — at least <strong>50 ms RTT</strong>, several frames of jitter, <strong>~1% steady loss plus bursts at least once per minute</strong>; designers must not be able to disable it.</li>
+<li><strong>Network changes mid-match:</strong> latency can wander low→high→low, jitter 0–100 ms, Wi-Fi microwave bursts, time-of-day congestion. Fix: debug toggles (50↔150 ms latency, 0↔100 ms jitter); test time sync/interpolation/de-jitter transitions; track packets arriving too late for buffers; accept deeper buffers and less aggressive buffer shortening.</li>
+<li><strong>Client-side prediction desync:</strong> client/server player code drifts; corrections become pops/warps. Fix: keep client/server code closely synced; <strong>always apply the server correction and re-simulation even when the result is close</strong> (do not gate on an error threshold), so rollback code is exercised and desyncs surface early; instrument visible corrections.</li>
+<li><strong>Broken lag compensation:</strong> ring buffer of historical states around ~1 second; server reconstructs the shooting client&#39;s view and interpolates targets; broken lag comp causes hits not credited. Example: Fiedler accidentally broke Titanfall 2 lag comp during development and designers noticed the same day in single-player. Fix: visualizations/debug tools; analytics for &quot;fake hits&quot; (client hit, server denies).</li>
+<li><strong>Lag switches:</strong> intentional packet dropping gives warping/hard-to-hit players. Fix depends on network model; buy lag switches and test during development.</li>
+<li><strong>No servers near players:</strong> speed of light is a hard floor; São Paulo players in Miami, Middle East on Frankfurt vs Dubai/Bahrain/Turkey. Fix: instrument approximate player lat/long via IP geolocation and deploy near major player populations.</li>
+<li><strong>Matchmaker sends players to wrong datacenter:</strong> geographic region labels lie. Colombia, Ecuador and Peru get better RTT to Miami (80–85 ms) than to São Paulo because the Amazon has no direct fiber. Fix: per-country analytics of datacenter chosen, percentage split and average latency; tune routing.</li>
+<li><strong>Cross-region parties:</strong> New York + Sydney friends. Fix: make the game latency tolerant; run playlists with one player at 250 ms; don&#39;t just forbid partying.</li>
+<li><strong>Latency divergence:</strong> São Paulo player whiplashed 180 ms Miami one match, 10 ms São Paulo the next. Fix: track min–max latency divergence per country/state and adjust matchmaking.</li>
+<li><strong>Low-ping advantage:</strong> lower latency may win more. Target: game plays identically 0–50 ms, acceptably 50–100 ms, degrades above. Fix: analytics bucketing kills/deaths/wins/damage by latency; use design and netcode to flatten the curve (target similar K/D below 100 ms).</li>
+<li><strong>High-ping lag-comp advantage:</strong> 250 ms+ players shoot far into the past and hit players behind cover. Fix: <strong>cap lag compensation window</strong>; recommendation ~100 ms, no more than 250 ms worst case.</li>
+<li><strong>Wrong network model:</strong> cannot be patched out; examples: fighting game without GGPO-style rollback (mentions <em>MultiVersus</em>), hyper-competitive FPS without Quake prediction/lag comp. Fix: choose the model from the start.</li>
+<li><strong>No input delay for tightly coupled mechanics:</strong> blocks, dodges, parries cannot all be predicted. Fix: add several frames of input delay; major fighting games do.</li>
+<li><strong>Game feel / &quot;death = lag&quot;:</strong> Bungie playtests used a &quot;lag button&quot; players jabbed whenever something felt laggy; recordings showed events like shield raised but hit anyway. Fixing those until players only pressed the button when they died was the goal.</li>
+</ul>
+<h3 id="sec-5-2-choosing-the-right-network-model-for-your-multiplayer-game">5.2 Choosing the right network model for your multiplayer game</h3>
+<p><strong>Decision factors:</strong> existing code; platforms (closed vs open); competitive vs cooperative; cheat incentive; latency sensitivity; budget for dedicated servers; players per match; world size/open-world streaming; CPU/physics load; coupling of player interactions; unit count; engine/plugin ecosystem.</p>
+<div class="table-wrap table-wide" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>How it works</th>
+<th>Strengths</th>
+<th>Weaknesses / failures</th>
+<th>Best fit / avoid</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Distributed authority</strong></td>
+<td>Objects/players simulated and owned by player machines; clients can own their player/vehicle/physics objects.</td>
+<td>No determinism needed; no dedicated servers; simulation cost spread across clients; large worlds; supports drop-in/drop-out; good for physics VR.</td>
+<td>Trusts clients (everyone can cheat); late join hard; distributed complexity; each client uploads owned object state to all others → O(n·m) upload, worse on asymmetric links.</td>
+<td>Converting single-player/co-op to multiplayer, open worlds, non-deterministic or CPU-bound physics. Avoid hyper-competitive fighting/FPS. Examples: Journey, God of War: Ascension, GTA Online, Dark Souls, Destiny, Uncharted.</td>
+</tr>
+<tr>
+<td><strong>Pure client/server</strong></td>
+<td>Server runs all simulation; clients send inputs and render interpolated snapshots.</td>
+<td>Simple client; low upstream bandwidth; client CPU free for rendering; only visual state sync; consistent shared time, good for interacting with destructible worlds.</td>
+<td>Input delay at least RTT plus jitter; time sync difficulty; internet hairpin routes (~5% of time avg worldwide, per article) add latency.</td>
+<td>Non-latency-sensitive games or a fixed 50–100 ms acceptable. Avoid without dedicated servers. Examples: Quake (pre-QuakeWorld).</td>
+</tr>
+<tr>
+<td><strong>Quake model: client-side prediction + lag compensation</strong></td>
+<td>Players run in their own time streams; local player simulates immediately; server sends deep-state corrections; client rolls back/replays. Remote players interpolated. Server keeps ~1 s visual-state ring buffer and rewinds targets to shooter&#39;s view; damage authoritative.</td>
+<td>Top-tier shooting feel; low upstream bandwidth; server handles most simulation.</td>
+<td>Expensive dedicated servers; shared client/server code complexity; shot-behind-cover paradox; vulnerability to latency injection (fake high latency to shoot further into past); poor for melee/tight coupling; costly for highly destructible worlds.</td>
+<td>Competitive FPS (Counterstrike, CoD, Titanfall, Apex, Valorant, QuakeWorld). Avoid for melee/fighting or no dedicated server budget.</td>
+</tr>
+<tr>
+<td><strong>CSP + client simulation of remote objects (Unreal default)</strong></td>
+<td>Remote objects continue simulating on client between updates; per-object priority accumulator; closer/more important objects updated more often; shots often require leading, with tolerance client-side.</td>
+<td>No interpolation buffer for remote objects (lower perceived latency); bandwidth scales via packet size/priority; familiar feel in Halo/Battlefield-style games.</td>
+<td>Players shoot at extrapolations; server cannot verify exact hits; higher client CPU/collision; dependency risk when a parent object update is missing; delta encoding harder because not every object is in every packet.</td>
+<td>Casual/co-op shooters, large worlds with many predictable projectiles/objects; Unreal defaults. Avoid for hyper-competitive FPS (consider SnapNet) or fighting games.</td>
+</tr>
+<tr>
+<td><strong>Peer-to-peer deterministic lockstep</strong></td>
+<td>Peers exchange inputs/commands; every peer waits for all inputs for the frame; simulation deterministic; checksums compare state.</td>
+<td>Almost no netcode code; tiny bandwidth; no server cost; replayable input stream.</td>
+<td>Determinism is hard across compilers/platforms; debugging desync awful; NAT traversal needed and may fail; fog-of-war leaks; lag switches can stall indefinitely; low player counts (~4–8).</td>
+<td>Classic RTS, turn-based or slow games without money/authority needs. Article says &quot;always&quot; avoid P2P lockstep without mitigation because lag switching is too effective.</td>
+</tr>
+<tr>
+<td><strong>Deterministic lockstep + relay/time server</strong></td>
+<td>Relay has a notion of time; detects lag switching/input timing abuse and can ban; removes NAT issues.</td>
+<td>All lockstep benefits; no NAT traversal; lag switches less effective.</td>
+<td>Must wait for slowest player or penalize/drop them; still low player counts.</td>
+<td>RTS (Starcraft II), fighting games without rollback.</td>
+</tr>
+<tr>
+<td><strong>GGPO-style rollback</strong></td>
+<td>Clients process confirmed inputs up to latest server time, fork state and predict local inputs to the present; when new input arrives, discard fork and resimulate.</td>
+<td>Hides latency; deterministic lockstep benefits; ideal for fighting games.</td>
+<td>Visual/audio effect tracking around rollbacks is hard; needs ~2–3 frames input delay at 60 Hz or rollbacks feel disruptive; CPU-bound games risk a &quot;spiral of death&quot;; low player counts (4–8, maybe 32).</td>
+<td>Fighting games and other low-player-count deterministic games. Avoid physics-heavy games (noting LittleBigPlanet as an exception).</td>
+</tr>
+<tr>
+<td><strong>Deterministic lockstep + authoritative simulation server</strong></td>
+<td>Relay also runs the game simulation with all inputs as an invisible player; secure server can grant progression/items.</td>
+<td>All lockstep benefits plus secure meta-game/progression.</td>
+<td>Must pay for dedicated servers; low player counts.</td>
+<td>Supercell-style games where secure rewards matter.</td>
+</tr>
+</tbody></table></div>
+<p>The article also rejects hybrid myths: a Street Fighter/FPS hybrid is not feasible because the models differ fundamentally; an FPS/MMO with millions is likely extremely expensive; fully destructible + client prediction for all physics is CPU-prohibitive today.</p>
+<h3 id="sec-5-3-planning-server-locations-for-your-multiplayer-game">5.3 Planning server locations for your multiplayer game</h3>
+<p><strong>Central trade-off:</strong> more locations lower average latency but fragment the matchmaking pool, hurting skill matching and queue times. First make the game tolerate a wide RTT range (ideally <strong>0–100 ms</strong>), then choose locations.</p>
+<p><strong>Reality check:</strong> even with servers in major cities everywhere, best average latency is ~<strong>25–30 ms</strong>; roughly 50% of players are above average. Don&#39;t chase the latency dragon with dozens of city deployments; that causes latency divergence. Aim for consistency.</p>
+<p><strong>Regional hub strategy (assuming playable 0–100 ms):</strong></p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Region</th>
+<th>Hub</th>
+<th>Why / alternatives and example RTTs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>North America</td>
+<td><strong>Chicago</strong></td>
+<td>Central to US/Canada population; historic internet exchange at 350 Cermak Road; alternatives Ohio or Iowa.</td>
+</tr>
+<tr>
+<td>Central America &amp; Caribbean</td>
+<td><strong>Miami</strong></td>
+<td>Subsea cable landing point; 80–85 ms to Colombia/Ecuador/Peru (accelerator often needed for consistency); Dallas alternative is better for Mexico but weaker for Caribbean/Central America.</td>
+</tr>
+<tr>
+<td>South America</td>
+<td><strong>São Paulo</strong></td>
+<td>Majority of South American players; good for Buenos Aires/Salvador; Chile and southern Peru under 100 ms. Bad for Colombia/Ecuador because no direct fiber across the Amazon.</td>
+</tr>
+<tr>
+<td>Europe</td>
+<td><strong>Frankfurt</strong></td>
+<td>Central, well connected; DE-CIX Frankfurt &gt;16 Tbps peak; works for Spain to Nordics/Eastern Europe/Turkey.</td>
+</tr>
+<tr>
+<td>Asia Pacific</td>
+<td><strong>Singapore</strong></td>
+<td>Covers Taiwan, Philippines, Vietnam, Malaysia, Indonesia, Perth; Tokyo ~67 ms; Guam alternative improves Japan/Korea latency.</td>
+</tr>
+<tr>
+<td>Australia &amp; NZ</td>
+<td><strong>Sydney</strong></td>
+<td>Central to Melbourne/Brisbane/Adelaide/NZ; Perth to Sydney ~47 ms via INDIGO subsea cable; overland fiber exists but may not be chosen without acceleration.</td>
+</tr>
+<tr>
+<td>South Africa</td>
+<td><strong>Johannesburg</strong></td>
+<td>Africa too large for Europe/Middle East play; Johannesburg–Frankfurt ~170 ms, Dubai ~179 ms; local region necessary; Cape Town alternative.</td>
+</tr>
+<tr>
+<td>Middle East</td>
+<td><strong>Dubai</strong></td>
+<td>Largest city and UAE-IX exchange; accelerator often needed for regional bad routing; Bahrain alternative.</td>
+</tr>
+<tr>
+<td>South Asia</td>
+<td><strong>Mumbai</strong></td>
+<td>Most populous Indian city; DE-CIX Mumbai is APAC&#39;s largest IX; Valorant India servers.</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>Acceleration can be configured to apply only when latency falls outside the target range, so cost is spent only on meaningful improvements.</li>
+<li><strong>Latency divergence</strong> is a separate metric from average latency; track it.</li>
+</ul>
+<h3 id="sec-5-4-creating-a-matchmaker-for-your-multiplayer-game">5.4 Creating a matchmaker for your multiplayer game</h3>
+<p><strong>Goal:</strong> quickly find low-latency matches (ideally near-instant). Game design: identical <strong>0–50 ms</strong>; plays well <strong>50–100 ms</strong>; degrades above 100 ms. <strong>4 players per match.</strong> Datacenters are distinct logical locations even within one city when different hosting companies have different network performance.</p>
+<p><strong>State machine per player:</strong></p>
+<ul>
+<li><code>NEW</code> → inspect datacenters under ideal threshold (≤50 ms): if any, <code>IDEAL</code>; else under expand threshold (≤100 ms): <code>EXPAND</code>; else <code>WARMBODY</code>.</li>
+<li><code>IDEAL</code>: players in a datacenter queue assemble into groups of 4; if no game within <strong>10 s</strong>, go to <code>EXPAND</code>.</li>
+<li><code>EXPAND</code>: same; if no game within <strong>10 s</strong>, go to <code>WARMBODY</code>.</li>
+<li><code>WARMBODY</code>: donate to any datacenter queue that needs a player regardless of latency; after <strong>10 s</strong>, <code>FAILED</code> (or bots).</li>
+<li><code>PLAYING</code> or <code>BOTS</code> → <code>BETWEEN MATCH</code> at match end; after <strong>30 s</strong>, back to <code>NEW</code>.</li>
+<li><strong>Break up players after every match.</strong> Otherwise cliques/&quot;islands&quot; form and new players cannot find matches during the down-slope of the CCU curve.</li>
+<li>Each datacenter has its own queue. Players may sit in multiple queues. Every second datacenters are visited in random order; each queue is shuffled to avoid pairing the same players repeatedly; groups of 4 are assembled; leftovers feed the next iteration.</li>
+</ul>
+<p><strong>Latency estimation options and failure modes:</strong></p>
+<ol>
+<li><strong>Haversine + fiber speed (2/3 c):</strong> fails when the closest datacenter is not the fastest (Peru → São Paulo by distance, Miami in practice due to Amazon).</li>
+<li><strong>Ping servers per datacenter at startup:</strong> fast, but route selection depends on hashing source/destination IP and ports, and game servers use different IP/port than ping servers. A good ping can hide a bad game route and vice versa.</li>
+<li><strong>Preferred: daily greyscale latency maps</strong> built over the last 30 days as a batch; O(1) lookup, averaged so transient internet fluctuations don&#39;t flip routing. Combined with network acceleration for bad routes.</li>
+</ol>
+<p><strong>Simulator results:</strong> average ~<strong>2 s</strong> queue, <strong>30–40 ms</strong> average RTT depending on time of day. Peak CCU is extremely sensitive to the chance a player plays another match (rematch probability).</p>
+<h3 id="sec-5-5-the-case-for-network-acceleration-in-multiplayer-games">5.5 The case for network acceleration in multiplayer games</h3>
+<ul>
+<li><strong>Averages lie:</strong> sample distribution is right-skewed with a long tail; ~50% of players have above-average latency. Average packet loss ~0.15% can still hide clumped bursts; count loss spikes per session. Average jitter can hide big mid-game spikes; many high-jitter players are on wired links.</li>
+<li><strong>Reported prevalence:</strong> around <strong>10%</strong> of players in bad network conditions at any time and around <strong>60%</strong> over a month; bad conditions move around and also harm teammates/opponents. (Differs from the 5–10%/90% figure in the XDP post — see §1.)</li>
+<li><strong>Cause:</strong> internet is ~100,000+ ASNs that do not coordinate; networks load-balance with hashes/modulo across upstreams with different performance. The article&#39;s home multi-WAN hash example: different destination IP/port per match selects different ISP. Fix at home by policy-routing UDP to the best line; at ISP scale, incentives push traffic out cheaply; traffic classification of games vs downloads is hard. Bad performance is a property of the internet, not just unlucky users.</li>
+<li><strong>Existence proof:</strong> Riot Direct (private network for League of Legends and Valorant, plus DDoS protection).</li>
+<li><strong>Techniques:</strong><ul>
+<li><strong>Packet tagging (DSCP/WMM):</strong> reduces Wi-Fi jitter today; needs user toggle because old routers misbehave; automatically supported on Xbox GDK official game port; ISP DOCSIS adoption expected over ~5 years.</li>
+<li><strong>L4S:</strong> helps congestion control over IP (5–10 year horizon); stops TCP sawtooth from filling buffers and lets games detect overload.</li>
+<li><strong>Subvert the hash with a relay:</strong> deploy relays in major cities, ping them from the client, route via relay when latency improves significantly. One hop.</li>
+<li><strong>Multi-relay route steering:</strong> relays across 10–20 hosting companies in major cities; route optimizer searches relay chains across providers when faster than direct.</li>
+<li><strong>Multipath:</strong> send copies across multiple routes to reduce loss/jitter; costs extra bandwidth; especially effective for low-bandwidth fighting games.</li>
+</ul>
+</li>
+<li><strong>Network Next:</strong> open-source C/C++ SDK and UE5 plugin; takes over UDP send/receive; backend in Golang on Google Cloud, load-tested to <strong>25M CCU</strong>, operating since 2017, accelerated <strong>&gt;50M unique players</strong>, including ESEA FastPath for ESL Counter-Strike. Hosted service, or license full source.</li>
+</ul>
+<h3 id="sec-5-6-rematch-accelerated-by-network-next">5.6 REMATCH Accelerated by Network Next</h3>
+<ul>
+<li>More than <strong>1M unique players</strong> since Season 1; <strong>52.33%</strong> accelerated at least once; in under a month:<ul>
+<li>Reduced packet loss for <strong>210,108 playtime hours</strong>; overall <strong>50% loss reduction</strong>.</li>
+<li>Latency reduction by <strong>10–25 ms</strong> for 99,592 h; <strong>25–50 ms</strong> for 99,217 h; <strong>50–100 ms</strong> for 41,509 h; <strong>&gt;100 ms</strong> for 24,114 h.</li>
+<li>Turkey→Istanbul: playtime above 60 ms fell <strong>4.7% → 0.3%</strong>; above 100 ms fell <strong>0.29% → 0.04%</strong>.</li>
+<li><strong>542,430</strong> packet-loss spikes (&gt;10% loss) avoided; <strong>282,022</strong> latency spikes (&gt;100 ms) avoided.</li>
+</ul>
+</li>
+<li>Even well-served regions (US, Europe) and players on Google Fiber or Riot Direct in LA saw spikes, reinforcing that routing can be bad locally.</li>
+<li>Free self-hosted use for games under <strong>10K CCU</strong>.</li>
+</ul>
+<h3 id="sec-5-7-creating-a-first-person-shooter-with-one-million-players">5.7 Creating a first person shooter with one million players</h3>
+<p>Back-of-envelope architecture:</p>
+<ul>
+<li><strong>Player servers:</strong> XDP + 10G NIC can handle <strong>8,000 players per 32-CPU bare-metal box</strong>; 125 boxes for 1M players at <strong>$1,870/mo each = $233,750/mo</strong> (≈ <strong>23.4¢/player/month</strong>). Assumes static world, fixed collision world, no player-player physical collision, no global tick — player steps forward on input arrival with client dt. Inputs at <strong>100 Hz × 100 bytes</strong>, UDP with <strong>last 10 inputs per packet</strong> (10× redundancy); authoritative server; client rollback/replay.</li>
+<li><strong>World servers:</strong> 10 km × 10 km world split into 100 1 km² cells; 100 boxes at $1,870 = <strong>$187,000/mo</strong> (≈ <strong>18.7¢/player</strong>); total <strong>42.1¢/player/month</strong>. Each world server handles 10,000 players. Player servers forward <strong>shallow</strong> state (100 B) at 100 Hz: 10,000×100×100 = 100 MB/s = <strong>800 Mbps</strong> (~1 Gbps) per world server. Deep state for owning client is ~1,000 B.</li>
+<li><strong>History memory:</strong> 100 B × 100 Hz × 10,000 players = 100 MB for 1 s; 1 GB for 10 s. Used for lag compensation and delta baselines.</li>
+<li><strong>Client downlink:</strong> world server generates 100 Mbps per 10k players with delta compression (~10× reduction vs 1 Gbps); each of 10,000 clients needs that stream → <strong>O(n²)</strong>; 100 world servers generate <strong>10 Gbps total</strong>. No internet multicast; relay networks or private multicast infrastructure could help but drive cost from cents to dollars per player. Limiting factor is delivery, not CPU.</li>
+<li><strong>World database:</strong> cross-server interactions need async primitives like &quot;raycast and find first hit&quot; and &quot;apply damage to object&quot;; world servers become an in-memory world DB (&quot;like Redis for game servers&quot;). Player servers need a goroutine per player blocking on async calls (~250 goroutines/CPU, 90% CPU headroom because I/O-bound). Missing piece: a flexible game-independent world DB.</li>
+<li><strong>Verdict:</strong> 1M-player FPS is feasible on player/world simulation and cost; game-state delivery cost/multicast is the bottleneck. Bandwidth expected ~1 Mbps down / ~100 kbps up; could relax with Nielsen&#39;s law (~50% CAGR).</li>
+</ul>
+<h3 id="sec-5-8-5-9-writing-highly-scalable-backends-in-udp-question-solution">5.8–5.9 Writing highly scalable backends in UDP (question + solution)</h3>
+<ul>
+<li><strong>Question:</strong> Go client/server on Google Cloud. Client sends <strong>100 requests/s × 100 bytes</strong> over UDP. Server forwards each request over HTTP to a backend; backend returns FNV1a 64-bit hash of request data; server returns it over UDP. Estimate cost at <strong>1M steady clients</strong> and suggest cost reductions.</li>
+<li><strong>Why it is hard:</strong> seems easy; actually &quot;basically impossible&quot; naïvely. Even <strong>10k clients</strong> is hard. Many candidates fool themselves by not tracking expected packets sent vs. actually sent and received — most packets may be dropped.</li>
+<li><strong>Pitfalls/tricks list:</strong> socket send/recv buffer sizes, <code>SO_REUSEPORT</code>, batching, sharding, stateless design, CPU- vs IO-bound diagnosis, identifying bottlenecks, horizontal scaling, Google Cloud load balancing, Linux kernel networking and the many places UDP packets are dropped. Even getting to 10k takes days/weeks.</li>
+<li><strong>Solution:</strong> published at <code>mas-bandwidth/udp</code> <code>001</code>; another solution by Sandeep Nambiar (Coherence) linked. Not advocating replacing HTTPS everywhere; HTTPS remains the right default when it works.</li>
+</ul>
+<h3 id="sec-5-10-xdp-for-game-programmers">5.10 XDP for Game Programmers</h3>
+<ul>
+<li><strong>XDP/eBPF:</strong> eXpress Data Path runs an eBPF program at the earliest NIC receive point, before kernel allocations. Actions: drop, modify/replace, grow/shrink head/tail, send response, forward, or pass to kernel. Unlike DPDK, it does not require a second NIC or a full TCP/IP stack; focus on e.g. IPv4 UDP port 40000 and pass everything else. (Correction noted: DPDK now has a bifurcated driver, but author still prefers XDP.)</li>
+<li><strong>eBPF verifier:</strong> BPF VM inside kernel; programs must terminate and not crash → not Turing complete; pointer bounds must be proven. Simple programs are manageable; complex ones fight the verifier.</li>
+<li><strong>Setup on Ubuntu 22.04 + kernel 6.5:</strong> install build deps and headers, build/install <code>xdp-tools</code> 1.4.2 and matching <code>libbpf</code> from source, copy <code>/sys/kernel/btf/vmlinux</code>; needed for BTF/kfuncs/kernel modules.</li>
+<li><strong>Examples:</strong><ul>
+<li><strong>Reflect:</strong> UDP packets to port 40000 reflected at line rate on 10G NIC when debug off.</li>
+<li><strong>Drop / packet filter:</strong> FNV-64a hash over packet bytes, source/dest IPs and length, reversibly smeared across 15 header bytes with very low entropy; random packets fail; check hash on receiver so source cannot spoof; roll a secret/magic value periodically; not a panacea and doesn&#39;t prevent replay by itself.</li>
+<li><strong>Whitelist:</strong> BPF hash map of allowed IPs, updated from user space; drop unknown senders before kernel cost; combine with hash and per-client keys to stop source spoofing.</li>
+<li><strong>Relay:</strong> combine whitelist and forwarding info; put relays with 10/40/100G NICs in front to hide game server IPs; track per-client sequence to stop replay and rate-limit bandwidth. &quot;Your own Steam Datagram Relay, only not free.&quot;</li>
+<li><strong>Crypto via BTF + kfuncs:</strong> write a kernel module exporting kfuncs for SHA-256/ChaChaPoly and annotate pointer/length args with BTF so the verifier accepts them. Verifier limits (2024): packet access is anchored to left-to-right constant offsets (cannot easily read final bytes); kfunc data arguments must have constant size (e.g., first 256 bytes). Hopes these limits relax.</li>
+</ul>
+</li>
+<li><strong>DDoS/relay architecture:</strong> XDP reflection/filter/whitelist/relay protects the game server; relays only forward valid packets; per-client rate limits and sequence checks.</li>
+<li><strong>Prevalence figures:</strong> ~<strong>5–10%</strong> of players in bad network performance at any time; ~<strong>90%</strong> affected every month; data from <strong>&gt;50M unique players</strong>. (Discrepancy with 10%/60% in §5.1/5.5.)</li>
+<li><strong>Module mapping:</strong> future electives on kernels/relays/DDoS; module 22 network acceleration/relay; module 15/16 server hosting; module 13 trust boundaries.</li>
+</ul>
+<h3 id="sec-5-11-sending-millions-of-packets-per-second-with-afxdp">5.11 Sending millions of packets per-second with AF_XDP</h3>
+<ul>
+<li><strong>Purpose:</strong> XDP is receive-driven (cannot originate arbitrary traffic); AF_XDP is a Linux socket for raw packet TX/RX from user space via lock-free ring buffers, avoiding <code>sendto</code>/<code>recvfrom</code> syscalls.</li>
+<li><strong>Mechanics:</strong> allocate <strong>UMEM</strong> (shared frame array, e.g., 4096 frames × 1500 B); attach an AF_XDP socket to <strong>TX</strong> and <strong>Complete</strong> rings (RX/Fill ignored for pure sender). Write packet into UMEM frame, enqueue offset/length on TX; kernel/driver sends directly to NIC; Complete ring returns finished frames before reuse.</li>
+<li><strong>Raw headers:</strong> must build Ethernet + IPv4 + UDP headers manually, including IPv4 checksum. The example increments the lower 16 bits of the source IP (<code>192.168.x.y</code>) on every packet so Linux&#39;s receive-side hash spreads packets across all NIC RX queues; otherwise a single queue limits throughput.</li>
+<li><strong>Test rig/results:</strong> two Linux boxes, Intel X540-T2 10G NICs, Netgear 10G switch. <strong>6M 100-byte UDP packets/s on one core</strong>; for 64-byte packets, 10G line rate is 14.88M pps, but achieved <strong>~10–11M</strong>; suspects NUMA/ksoftirqd mismatch, unresolved.</li>
+<li><strong>Why it matters:</strong> high-scale game backends (1M players, world state, test generators) hit per-packet kernel overhead; kernel bypass/XDP/AF_XDP is the modern tool, but operational complexity is real.</li>
+</ul>
+<h3 id="sec-5-12-so-i-m-making-a-1000-player-multiplayer-space-game">5.12 So I&#39;m making a 1000 player multiplayer space game</h3>
+<ul>
+<li>Goal: <strong>1,000 players visible in one battle</strong>, FPS-like fidelity rather than MMO spread; no network LOD, no distance culling, all ships visible; fighters, bombers, lasers, missiles, turrets, capital ships.</li>
+<li>Test level contents:<ul>
+<li>1,000 player fighter ships with lasers; true 6DOF; regular speed 200 m/s; boost 1,000 m/s (no cooldown yet, cannot shoot while boosting, less maneuverable).</li>
+<li>Dyson sphere of <strong>8,000 static props</strong> (no sync unless scripted reconfiguration later).</li>
+<li><strong>1,000 dynamic props</strong> (physics-simulated asteroids, gameplay-affecting, can damage ships).</li>
+<li>Up to <strong>16,000 cosmetic props</strong> (recursively fracturing cubes, client-side rigid bodies, no damage/collision with gameplay, zero sync bandwidth; limited only by client 60 fps physics).</li>
+<li>Multiple ship types with armor/penetration; carrier, destroyers, bombers, planned NPC/player turrets, homing missiles; alpha not yet fun; dev server in Los Angeles with simulated clients at full CPU/BW/memory load.</li>
+</ul>
+</li>
+<li><strong>Bandwidth:</strong> <strong>10–20 Mbps per player</strong> = 10–20 Gbps for 1,000 players; compared with typical 256 kbps–1–2 Mbps for standard shooters.</li>
+<li>Early-dev caveat: blockout art; prototype built over ~1.5 years; 120 FPS iOS renderer by collaborator.</li>
+</ul>
+<h3 id="sec-5-13-some-history-around-titanfall-and-apex-legends-multiplayer">5.13 Some history around Titanfall and Apex Legends multiplayer</h3>
+<ul>
+<li>Fiedler&#39;s prior work: God of War: Ascension (P2P async multiplayer, peak <strong>10k CCU</strong>); then Respawn.</li>
+<li>Titanfall 1: Jon Shiring wrote netcode; Microsoft hosted dedicated servers free on Azure-backed <strong>Thunderhead</strong> (&quot;infinite servers&quot; joke); <strong>10 Hz tick rate</strong>; Call of Duty still used player-hosted servers at the time.</li>
+<li>Titanfall 2 work: rewrote server snapshot + delta compression, <strong>more than halving bandwidth and CPU</strong> and fixing kill-replay bugs; this enabled <strong>doubling tick rate from 10 Hz to 20 Hz</strong>; enabled large single-player levels where single-player is a client connected to a <strong>local server thread</strong>, so prediction, lag comp and delta snapshots are all active in single-player (explains why lag-comp bugs showed up there).</li>
+<li>Multiplay: Jon Shiring convinced Multiplay to run a <strong>mix of bare metal + cloud spillover</strong>: steady load on bare metal (effectively free egress baked into monthly price), cloud only when bare metal exhausted/unavailable, to avoid cloud egress costs. Multiplay hosted Rocket League, Apex Legends, Knockout City, MultiVersus, REMATCH and others; acquired by Unity in 2017; shut down in <strong>2026</strong>, name taken over by Rocket Science.</li>
+<li>Apex Legends launched 2019 on Multiplay with Google Cloud spillover, peaked at several million CCU.</li>
+<li>2026 AWS GameLift free egress makes the Multiplay bare-metal-plus-spillover thesis obsolete; cloud fleet can scale freely without egress charges.</li>
+</ul>
+<h3 id="sec-5-14-the-best-thing-that-s-ever-happened-for-multiplayer-games">5.14 The best thing that&#39;s ever happened for multiplayer games?</h3>
+<ul>
+<li><strong>Announcement (20 Jun 2026):</strong> Amazon GameLift Servers provides network bandwidth in and out of AWS at no additional charge for all instance types <strong>gen 6 and later</strong>, including <strong>On-Demand and Spot</strong>, <strong>no commitment</strong>, no enrollment/configuration change; existing eligible fleets benefit immediately; all supported regions <strong>except China</strong>. Pay only for instance hours.</li>
+<li><strong>Cost math:</strong> 100,000 average CCU at 1 Mbps egress per client would cost <strong>$1,650,791/month</strong> at list egress price before; now <strong>zero</strong>.</li>
+<li><strong>Why it matters:</strong> egress was unpredictable and kept studios on bare metal/hybrid hosting; now indies get terms previously available only to giants. Predictions: migration to GameLift, pressure on bare-metal hosts, Google must match or exit, more profitable multiplayer launches, and a new class of high-bandwidth/high-player-count games (25 Mbps like 4K video becomes plausible).</li>
+<li><strong>Module mapping:</strong> 11/12/15 server hosting and cost; 21/22 network economics; elective on backend bandwidth.</li>
+</ul>
+<h3 id="sec-5-15-5-16-brief-notices">5.15–5.16 Brief notices</h3>
+<ul>
+<li><strong>Back in a few months, I&#39;m networking an octopus:</strong> NeuroAnimation VR creatures for stroke rehabilitation; therapist/parent presence in simulation; no reusable networking detail beyond confirming varied real-time domains.</li>
+<li><strong>Come with me if you want to live:</strong> placeholder only.</li>
+</ul>
+<h2 id="sec-6-agones-documentation-and-examples-simple-game-server">6. Agones documentation and <code>examples/simple-game-server</code></h2>
+<p><strong>Sources:</strong> Agones docs extracted from the current site (<strong>1.63.0</strong>), covering Overview, Prerequisite Knowledge, GameServer, Fleet, GameServerAllocation, FleetAutoscaler, health checking, counters &amp; lists, fleet updates, scheduling &amp; autoscaling, allocator service, multi-cluster allocation, high availability, gathering requirements, integration patterns (reusing GameServers, player capacity, matchmaker registration, high-density GameServers); and <code>googleforgames/agones</code> <code>examples/simple-game-server</code> pinned to <strong><code>release-1.51.0</code></strong>. Version caveat: docs and example differ; re-check feature gates/names against the chosen release for any future VM lab.</p>
+<h3 id="sec-6-1-what-agones-is-and-what-it-assumes">6.1 What Agones is and what it assumes</h3>
+<ul>
+<li><strong>Definition:</strong> an open-source library for hosting, running, scaling and orchestrating <strong>dedicated game servers on Kubernetes</strong>. It adds <code>GameServer</code>, <code>Fleet</code>, <code>GameServerAllocation</code>/allocator and <code>FleetAutoscaler</code> as Kubernetes custom resources/controllers. Any Linux game server in any language can run.</li>
+<li><strong>Prerequisite knowledge:</strong> containers/Docker and registries; Kubernetes basics (Pods, Deployments, Services, creating a Deployment with a Service); dedicated game servers; game engine integration (official SDKs for Unity and Unreal); basic Agones mappings (each <code>GameServer</code> has a backing Pod of the same name).</li>
+<li><strong>Why it exists:</strong> bespoke cluster managers do not know that a game server with players must not be casually killed. Agones teaches Kubernetes the difference between <strong>Ready</strong> (warm, no players, replaceable) and <strong>Allocated/Reserved</strong> (players or a session claim, protect it).</li>
+<li><strong>Architecture components:</strong> Agones controller, allocator service (mTLS gRPC/REST), extensions for CRDs, ping service, GameServer SDK sidecar in each Pod; metrics/log aggregation.</li>
+<li><strong>Packed vs Distributed:</strong> <code>Packed</code> (default) is for elastic cloud clusters; it prefers bin-packing Pods onto the smallest set of nodes to enable cluster autoscaler scale-down, sets preferred PodAffinity by hostname, allocates toward nodes that already host allocated GameServers, and scales down Ready servers on the least-used nodes. <code>Distributed</code> is for static/bare-metal clusters; it spreads load, relies on the default scheduler, allocates to nodes with the fewest allocated GameServers, and scales down oldest Ready servers first (with priority tie-breakers). Both integrate with optional counter/list <code>priorities</code>.</li>
+<li><strong>Cluster autoscaler interplay:</strong> scaling Fleets up/down can drive Kubernetes node count, but under Packed scheduling Agones protects game servers from eviction by default; optional eviction settings trade disruption for compaction. Fleet Autoscaler is the only Agones autoscaler; cluster autoscaler is separate.</li>
+</ul>
+<h3 id="sec-6-2-gameserver-lifecycle-and-health">6.2 GameServer lifecycle and health</h3>
+<ul>
+<li><strong>GameServer spec:</strong> container, ports (<code>Dynamic</code>, <code>Static</code>, <code>Passthrough</code>, ranges), health, counters/lists, scheduling, eviction, pod template; status includes state, address/ports, node, counters/lists, players.</li>
+<li><strong>Lifecycle states:</strong> <code>Scheduled</code> → <code>Ready</code> → <code>Allocated</code> (or <code>Reserved</code>) → <code>Shutdown</code>; <code>Unhealthy</code> is a failure branch. Creation and transitions are driven by the Kubernetes API/Agones controller, the allocation controller (<code>Allocated</code>), and the SDK sidecar (<code>Ready</code>, health, <code>Shutdown</code>, <code>Reserve</code>, etc.).</li>
+<li><strong>Health checking:</strong> enabled by default; <code>spec.health</code> controls <code>initialDelaySeconds</code> (5 s default), <code>periodSeconds</code> (5 s), <code>failureThreshold</code> (3). The process must call <code>SDK.Health()</code> more often than <code>periodSeconds</code>.</li>
+<li><strong>Failure behavior:</strong><ul>
+<li>container exits with error <strong>before Ready</strong> → restarted per <code>restartPolicy</code> (default <code>Always</code>);</li>
+<li>health checks fail at any point → <strong>not restarted</strong>, moved to <code>Unhealthy</code>;</li>
+<li>container exits while <code>Ready</code>, <code>Allocated</code> or <code>Reserved</code> → restarted per <code>restartPolicy</code> but immediately marked <code>Unhealthy</code>;</li>
+<li>SDK sidecar failure → restarted under <code>Always</code>/<code>OnFailure</code>;</li>
+<li>with <code>SidecarContainers</code>, SDK runs as a sidecar; unhealthy workload moves <code>Unhealthy</code>; Fleet deletes and replaces unhealthy GameServers; some restart backoff applies before Ready.</li>
+</ul>
+</li>
+<li><strong>Why health checks matter:</strong> a hung but “running” process would otherwise remain in the Ready pool and accept players who cannot play.</li>
+</ul>
+<h3 id="sec-6-3-fleets-allocation-autoscaling-and-updates">6.3 Fleets, allocation, autoscaling and updates</h3>
+<ul>
+<li><strong>Fleet:</strong> set of warm GameServers; <code>replicas</code> counts Ready + Allocated. It keeps capacity ready for matchmakers and separates replacement behavior from Pod lifecycle. <code>GameServerSet</code> underlies it; overflow labels/annotations handle Allocated count exceeding desired replicas.</li>
+<li><strong>RollingUpdate (default strategy for non-replica spec changes):</strong> add up to <code>maxSurge</code>, shut down up to <code>maxUnavailable</code>, <strong>never shutdown Allocated servers</strong>, only count Ready as available, wait for new servers to become Ready before continuing. Recreate shuts down all non-Allocated and replaces them. Blue/green via two Fleets plus shared labels and allocation <code>prefer</code> selectors allows smoke tests/rollback. Replica-only changes bypass surge/unavailable.</li>
+<li><strong>GameServerAllocation:</strong> <code>selectors</code> is an <strong>ordered</strong> list of label/expression selectors plus optional <code>gameServerState</code> (default <code>Ready</code>; the only other option is <code>Allocated</code>), counters (<code>minAvailable</code>/<code>maxAvailable</code>), lists (<code>containsValue</code>, <code>minAvailable</code>, <code>maxAvailable</code>). If the first selector fails, try the next. <code>scheduling</code> Packed/Distributed and counter/list <code>priorities</code>/actions (increment/decrement, add/delete values, capacity updates) are supported. A successful allocation moves the server to <code>Allocated</code>; it should not be removed until <code>SDK.Shutdown()</code> or explicit deletion.</li>
+<li><strong>Allocator service:</strong> mTLS gRPC/REST service externalized via load balancer, independent of the controller. Needed for multi-cluster allocation, allocating from outside the cluster, certificate-based auth instead of Kubernetes RBAC, or non-Kubernetes API integration. gRPC + REST sharing one port uses a slower experimental multiplexer; separate ports or disabling REST is better for performance.</li>
+<li><strong>FleetAutoscaler Buffer policy:</strong> maintains a buffer of Ready servers above Allocated count; <code>bufferSize</code> absolute or percentage; <code>minReplicas</code>/<code>maxReplicas</code>. Counter- and list-based buffers scale on aggregate available counter/list capacity (<code>bufferSize</code> percent rounded up, requires <code>MinCapacity</code>/<code>MaxCapacity</code>). Webhook policy can implement custom logic (including scaling to zero) and runs every sync period (default 30 s); Wasm autoscaler also exists.</li>
+<li><strong>Counters &amp; Lists:</strong> declared at GameServer creation and cannot be added/removed later; counters are integers with optional capacity, lists are values with optional capacity. SDK sees pending local modifications; Kubernetes status updates are eventually consistent (~1 s before allocation sees list changes). Used for player capacity, room counts, weighting and capacity-driven autoscaling.</li>
+<li><strong>Integration patterns:</strong><ul>
+<li><strong>Player capacity:</strong> allocate into an already <code>Allocated</code> server with room (<code>gameServerState: Allocated</code>, lists <code>minAvailable</code>) before falling back to a Ready server — good for lobbies and persistent worlds.</li>
+<li><strong>Reusing GameServers:</strong> after a session the process calls <code>SDK.Ready()</code> to rejoin the warm pool; <strong>developer must reset all state to zero</strong>. One-session-per-process is safer and better for packing, but reuse can win when startup is slow.</li>
+<li><strong>Matchmaker registration / high-density patterns</strong> integrate external matchmakers and multiple game sessions per container.</li>
+</ul>
+</li>
+<li><strong>Fleet updates, health checks and scale-down</strong> are the production mechanics that distinguish game server fleets from web replicas. <code>simple-game-server</code> exposes the commands to drive all of this: <code>READY</code>, <code>ALLOCATE</code>, <code>RESERVE</code>, <code>WATCH</code>, <code>LABEL</code>, <code>ANNOTATION</code>, <code>CRASH</code>, <code>EXIT</code>, <code>UNHEALTHY</code>, <code>GAMESERVER</code>, plus player capacity/connect/disconnect/list/count and counter/list getters/setters. It also accepts UDP/TCP echo text (<code>ACK:&lt;text&gt;</code> / <code>ACK TCP:&lt;text&gt;</code>), port flags (default 7654), passthrough, ready delay/iterations and automatic shutdown delay.</li>
+</ul>
+<h3 id="sec-6-4-failure-models-and-fixes">6.4 Failure models and fixes</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Failure model</th>
+<th>Mechanism</th>
+<th>Agones / modern fix</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Killing a server with live players during deploy/scale-down</td>
+<td>Generic Kubernetes replacement treats all replicas as interchangeable.</td>
+<td><code>Allocated</code> protection; rolling update skips Allocated; scale-down uses scheduling-aware Ready selection.</td>
+</tr>
+<tr>
+<td>Warm pool runs dry during a spike</td>
+<td>Startup takes time and matchmaker allocates faster than new Ready servers appear.</td>
+<td>Fleet <code>replicas</code> + FleetAutoscaler Ready buffer; capacity-based autoscaling; allocator batching awareness.</td>
+</tr>
+<tr>
+<td>Hung process stays Ready</td>
+<td>Process alive but event loop deadlocked; no request to fail.</td>
+<td>Periodic <code>SDK.Health()</code>; <code>Unhealthy</code> transition; Fleet replacement.</td>
+</tr>
+<tr>
+<td>Crash during live match</td>
+<td>Process exits while Allocated/Reserved.</td>
+<td>Marked <code>Unhealthy</code>; Fleet replaces; session recovery/player reconnection is the game&#39;s responsibility.</td>
+</tr>
+<tr>
+<td>Hot spare waste during troughs</td>
+<td>Always-running warm nodes cost money.</td>
+<td>Buffer autoscaler + Packed scheduling + cluster autoscaler, accepting cost vs responsiveness trade-off.</td>
+</tr>
+<tr>
+<td>Fragmented cluster (“swiss cheese”) blocks node removal</td>
+<td>Spread allocations leave isolated pods across many nodes.</td>
+<td>Packed allocation/scale-down empties nodes; Distributed deliberately trades cost for failure isolation on static fleets.</td>
+</tr>
+<tr>
+<td>Double-allocation / race</td>
+<td>Two matchmakers allocate the same Ready server.</td>
+<td>Agones allocation controller transitions state atomically; integrators must still treat allocation response as authoritative and make allocation requests idempotent/batched appropriately.</td>
+</tr>
+<tr>
+<td>Stale capacity view</td>
+<td>SDK list/counter update has not reached allocation cache.</td>
+<td>Eventual-consistency-aware matching; leave headroom or re-check on connect; use reservations.</td>
+</tr>
+<tr>
+<td>Player leak between matches on reused server</td>
+<td>Global/local state persists after <code>Ready()</code>.</td>
+<td>Reset to absolute zero or prefer one-session-per-process; test reused state.</td>
+</tr>
+<tr>
+<td>Allocator bottleneck</td>
+<td>External allocator service batches under high throughput; REST+gRPC mux overhead.</td>
+<td>Tune batching/throughput vs wait latency; separate gRPC/REST ports or disable REST; multi-cluster allocator patterns.</td>
+</tr>
+<tr>
+<td>Version rollback strands sessions</td>
+<td>New build is broken while old Fleet is gone.</td>
+<td>Blue/green two-Fleet rollout; keep old Fleet for in-flight matches; roll back by scaling old Fleet back up.</td>
+</tr>
+<tr>
+<td>Webhook autoscaler becomes dependency</td>
+<td>Every sync period depends on custom service.</td>
+<td>Health/fallback design, bounds, idempotent scaling decisions; understand 30 s sync period.</td>
+</tr>
+</tbody></table></div>
+<h3 id="sec-6-5-module-mapping">6.5 Module mapping</h3>
+<ul>
+<li><strong>11 (draft #16):</strong> GameServer/Pod/SDK lifecycle and command vocabulary.</li>
+<li><strong>12 (draft #17):</strong> Fleet, allocation selectors, buffer autoscaling, Packed vs Distributed, eventual consistency.</li>
+<li><strong>18–19 (draft):</strong> counters/lists, reuse, rolling updates, health, disruption.</li>
+<li><strong>Future VM lab V1:</strong> real <code>simple-game-server</code> on a cluster.</li>
+</ul>
+<hr>
+<h2 id="sec-7-mark-mandel-six-verified-talks">7. Mark Mandel — six verified talks</h2>
+<p><strong>Sources:</strong> Mark Mandel, <em>Online Game Technology, Drawn Badly</em> series and conference talk; all six transcripts read. Verified identities:</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Video ID</th>
+<th>Title / topic</th>
+<th>Published</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Nl_FIGFtYdc</code></td>
+<td><em>Dedicated Game Servers, Drawn Badly</em></td>
+<td>2020</td>
+<td>Authority, cheat boundary, controlled hardware, latency placement.</td>
+</tr>
+<tr>
+<td><code>5tv4Z4FcD74</code></td>
+<td><em>Dedicated Game Server Packing, Drawn Badly</em></td>
+<td>2020</td>
+<td>On-prem redundancy vs cloud tight packing, swiss-cheese scale-down, buffer cost.</td>
+</tr>
+<tr>
+<td><code>CcfxgDIWkz4</code></td>
+<td><em>Databases for Games, Drawn Badly</em></td>
+<td>17 Jul 2020</td>
+<td>Spiky game load, DB bottleneck, vertical scaling, read replicas, sharding, proxy, runtime scaling, load testing.</td>
+</tr>
+<tr>
+<td><code>XtyNJWVyCfs</code></td>
+<td><em>Peer to Peer Multiplayer, Drawn Badly</em></td>
+<td>2020</td>
+<td>Host-authoritative P2P, host advantage, cheating, host migration, NAT traversal, relay fallback.</td>
+</tr>
+<tr>
+<td><code>4fI7jMu2K0o</code></td>
+<td><em>Relay Servers, Drawn Badly</em></td>
+<td>2020</td>
+<td>Relay as lightweight echo/forward, no NAT traversal, density and cost, light anti-cheat.</td>
+</tr>
+<tr>
+<td><code>RHOHkIYdrqw</code></td>
+<td><em>Agones + Quilkin</em> (KubeCon-style talk)</td>
+<td>—</td>
+<td>UDP protocol gap, monolithic server problems, UDP proxy, Quilkin endpoints/filters, XDS/manage mode, Allocated-only endpoints, routing tokens, metrics, P99 ~0.5 ms latency.</td>
+</tr>
+</tbody></table></div>
+<h3 id="sec-7-1-dedicated-servers-nlfigftydc">7.1 Dedicated servers (<code>Nl_FIGFtYdc</code>)</h3>
+<ul>
+<li>A dedicated server runs the simulation and is the <strong>authority</strong> for every player action; clients send inputs/state and receive updates.</li>
+<li>It runs on infrastructure <strong>you control</strong> — better cheat resistance because clients and their traffic are outside your trust boundary; controlled CPU/memory/process count; you choose hardware/updates.</li>
+<li>It gives <strong>latency control:</strong> fast action games often target <strong>~50–200 ms</strong>, so you place servers where players are and account for global distribution.</li>
+<li><strong>Cost/failure:</strong> hosting costs money; server capacity is a real constraint.</li>
+</ul>
+<h3 id="sec-7-2-packing-5tv4z4fcd74">7.2 Packing (<code>5tv4Z4FcD74</code>)</h3>
+<ul>
+<li>Example model: ~1 CPU per dedicated game server, 4-CPU machines.</li>
+<li><strong>On-prem:</strong> you pay for all machines all the time, so optimize <strong>redundancy and failure impact</strong> — spread warm and allocated game servers across machines; if a machine dies only one server is lost; on allocation pick across machines; when scaling down, remove a Ready server from the most-loaded machine to rebalance.</li>
+<li><strong>Cloud:</strong> you pay only for machines in use, so optimize <strong>cost/utilization</strong> — pack game servers tightly onto the fewest machines so empty nodes can be deleted; allocate onto the fullest node until there is no room; scale down by deleting Ready servers to empty nodes.</li>
+<li><strong>Failures:</strong> (1) packing without spread on-prem turns one machine failure into a large outage; (2) cloud <strong>“swiss cheese”</strong> — leaving one isolated game server per machine prevents node deletion; (3) keeping too much Ready buffer directly wastes money. <strong>Fix:</strong> choose scheduling strategy per environment, allocate/scale down to keep nodes emptyable, and match buffer to real player-load curves with autoscaling.</li>
+</ul>
+<h3 id="sec-7-3-databases-ccfxgdiwkz4">7.3 Databases (<code>CcfxgDIWkz4</code>)</h3>
+<ul>
+<li><strong>Failure model:</strong> stateless app/login servers scale horizontally easily, but all requests hit one database → <strong>bottleneck</strong>. Game load is spiky (launch spike, drop-off, content-drop spikes), precisely when revenue/players peak and downtime hurts most.</li>
+<li><strong>Wrong attempt:</strong> repeatedly taking the game down for maintenance to vertically scale a single DB (more CPU/RAM/disk) eventually hits a single-machine ceiling and loses peak opportunity.</li>
+<li><strong>Levers:</strong><ul>
+<li><strong>Read replicas</strong> offload reads (e.g. login lookups) but are <strong>eventually consistent</strong>; writes still hit one primary. Example failure: granting gold coins then immediately reading replica and seeing none.</li>
+<li><strong>Sharding</strong> splits writes across databases (naive A–L / M–S / T–Z example); resharding live is hard.</li>
+<li><strong>Proxy/router</strong> in front of shards/DBs abstracts routing and lets app servers stay unaware of topology changes; lightweight and horizontally scalable.</li>
+<li><strong>Runtime changes:</strong> add shards/proxies/replicas without maintenance mode; design for live scaling and test it.</li>
+</ul>
+</li>
+<li><strong>Operational fix:</strong> load-test while making scaling changes; verify rollback/scale operations under load; avoid maintenance mode during peaks.</li>
+<li><strong>Module mapping:</strong> 15 backend map, 23 databases at launch, 24 live schema change, 25 live data fixes.</li>
+</ul>
+<h3 id="sec-7-4-peer-to-peer-xtynjwvycfs">7.4 Peer-to-peer (<code>XtyNJWVyCfs</code>)</h3>
+<ul>
+<li><strong>Patterns:</strong> (1) two players direct, lower latency because no middle hop, cheap for the developer; (2) <strong>host-authoritative P2P</strong> — one player&#39;s machine acts like a game server, others connect to it.</li>
+<li><strong>Failure models:</strong><ul>
+<li><strong>Trust/cheating:</strong> every machine can send arbitrary data; the host can cheat; tournament or persistent results cannot trust any client report.</li>
+<li><strong>Host advantage:</strong> host has ~zero latency to its own authority.</li>
+<li><strong>Host migration:</strong> if the host disappears, remaining peers must elect a new host, break/re-establish connections, resync state; causes a hiccup.</li>
+<li><strong>NAT/firewalls:</strong> two peers behind NAT may be unable to connect directly; needs relay fallback (extra infra) when traversal fails.</li>
+</ul>
+</li>
+<li><strong>When acceptable:</strong> cheating does not matter (or only harms the cheater), 1v1 games (with relay available), slower/turn-based games where host migration hiccup is tolerable. Avoid for fast/competitive where host advantage and host migration are severe.</li>
+</ul>
+<h3 id="sec-7-5-relay-servers-4fi7jmu2k0o">7.5 Relay servers (<code>4fI7jMu2K0o</code>)</h3>
+<ul>
+<li>Relay is a <strong>lightweight offload/echo/forward</strong> process: clients connect to it; it forwards packets to all other clients. Not a full simulation server; less authority/complexity; no NAT traversal problems; eliminates host advantage and host migration.</li>
+<li><strong>Cost/density:</strong> far lighter than dedicated servers (memory/CPU much lower, potentially thousands per host); small amount of compute can enforce light anti-cheat/rules.</li>
+<li><strong>Limits:</strong> still costs infra; not suitable for games that need authoritative physics/simulation. Good for simple/low-simulation games with low cheat concerns. Modern service-mesh version: Quilkin.</li>
+</ul>
+<h3 id="sec-7-6-agones-quilkin-rhohkiydrqw">7.6 Agones + Quilkin (<code>RHOHkIYdrqw</code>)</h3>
+<ul>
+<li><strong>UDP protocol gap:</strong> games mostly use UDP, often “reliable UDP” libraries (Unreal, Unity, Netcode, KCP, Steam GameNetworkingSockets, proprietary). No HTTP/gRPC standard; the only guaranteed unit is <strong>an array of bytes</strong>; security varies from DTLS/libsodium to none.</li>
+<li><strong>Monolithic server failure:</strong> put proxy features inside the game server and you rebuild/scale them with it. A <strong>UDP proxy layer</strong> provides redundant entry points, hides server IP:port, absorbs DDoS/load-balances, adds telemetry and packet manipulation without touching game code.</li>
+<li><strong>Quilkin:</strong> non-transparent UDP proxy for dedicated servers with two core concepts like Envoy: <strong>endpoints</strong> and <strong>filters</strong> (firewall rules, compression, routing, byte concatenation/capture, token routing, etc.). Config is static YAML or dynamic XDS API.</li>
+<li><strong>XDS / Agones manage mode:</strong> Quilkin can read XDS from Agones: <strong>only <code>Allocated</code> GameServers become endpoints</strong> (players on them), whereas Ready servers are not exposed. ConfigMap supplies filters; XDS control plane is a gRPC endpoint proxies connect to.</li>
+<li><strong>Routing-token demo:</strong> game client sends a token appended to each UDP packet (concatenate-bytes filter). Capture filter strips the last 3 bytes and passes them as metadata; token router matches the token against endpoint annotations and forwards only to the matching server. Tokens are created at allocation time and stored as annotations; an optional local proxy can append tokens for unmodified game clients.</li>
+<li><strong>Access control:</strong> with the right token a player reaches their server; wrong token is dropped; removing/rotating an annotation revokes access across proxies; can block nefarious clients quickly. Not a substitute for in-game encryption by itself; tokens demonstrated are simple bytes.</li>
+<li><strong>Ops/performance:</strong> UDP load balancer in front of proxy pool; UDP-specific metrics (traffic rate, packet drops/errors, session counts); <strong>P99 ≈ 0.5 ms</strong> overhead through the proxy; breaks the monolith into deployable layers. Quilkin was not GA at talk time.</li>
+<li><strong>Failure models and fixes:</strong> game-server IP exposure → proxy hides it; DDoS → distributed entry points/rate limits/whitelisting; per-game metrics absent → generic UDP metrics; game code lock-in → packet filters; unauthenticated connections → routing tokens + annotations. New failure: proxy layer itself becomes critical path — needs HA, load balancing, and token management.</li>
+</ul>
+<hr>
+<h2 id="sec-8-multiplayernetworking-com-curated-reading-map">8. multiplayernetworking.com — curated reading map</h2>
+<p><strong>Source:</strong> <code>multiplayernetworking.com</code>, <em>Multiplayer Networking Resources</em> (curated list of articles, videos, libraries and tools). It is an index, not a primary source of claims; use it for per-module further reading.</p>
+<ul>
+<li><strong>Framing:</strong> multiplayer networking focuses on synchronization under latency, jitter and loss, mitigated by prediction, compensation, reconciliation, interpolation and related mechanisms, tightly tied to physics, animation and gameplay.</li>
+<li><strong>Articles cover:</strong> lockstep critiques (e.g. “Don’t use Lockstep in RTS games”), rollback/delay explanation and optimizations (GGPO, delta rollback), deterministic simulation, lag compensation, client prediction, interest management/fog of war, NAT punch-through, server-authoritative vehicles, Source/Quake/DOOM III/TRIBES/Half-Life architectures, Valorant/Apex/Halo/Overwatch case studies, network protocols, replication, tick rate, wireless latency, and netcode debugging.</li>
+<li><strong>Videos cover:</strong> GDC and engine talks on FPS/MMO replication, Overwatch architecture/replays, For Honor deterministic simulation, rocket science/vehicle replication, network prediction, replication graph, animation networking, server authority, and engine-specific netcode.</li>
+<li><strong>Libraries/tools cover:</strong> ENet, GameNetworkingSockets, GGPO, KCP, <code>mas-bandwidth</code> netcode/reliable/serialize/yojimbo/fixed/proton/schema, SnapNet, Mirror, FishNet, Netcode for GameObjects/Entities, Photon, Nakama, Agones, Quilkin, Rollback/Godot libraries; tools <code>clumsy</code>, <code>netem</code>, Wireshark, <code>websocat</code>, <code>mitmproxy</code>, ns-3, Network Link Conditioner, <code>matchmaker</code>, etc.</li>
+<li><strong>Module mapping:</strong> reinforces tooling choices for modules 08–14, 22, 24 and the future real-socket/VM labs; useful as optional “go deeper” reading rather than new core lessons.</li>
+</ul>
+<hr>
+<h2 id="sec-9-live-database-change-references-supplemental">9. Live database-change references (supplemental)</h2>
+<p><strong>Sources:</strong> Stripe online migrations; Martin Fowler <em>ParallelChange</em>; syntaqx zero-downtime Postgres migrations; GitHub <code>gh-ost</code>. Together they support live module 13 (draft #24) and proposed module 25.</p>
+<h3 id="sec-9-1-stripe-online-migrations">9.1 Stripe — online migrations</h3>
+<ul>
+<li>Four phases: (1) <strong>dual write</strong> to old and new schemas; (2) <strong>backfill</strong> old rows in batched offline job (not one huge transaction); (3) <strong>read cutover</strong> to new schema; (4) <strong>write cutover</strong>, then remove old data.</li>
+<li>Earlier phases may be split further; code must handle old, new and dual-written rows simultaneously. <strong>Scientist</strong>-style comparison runs new and old code paths and reports mismatches without affecting production decisions.</li>
+<li><strong>Failure model:</strong> lock-heavy DDL or backfill in one transaction blocks live traffic; deploying a schema change before code can read both formats breaks requests; rollback must remain possible until cutover completes.</li>
+<li><strong>Fix:</strong> additive changes, backward/forward-compatible code, resumable batched backfill, observability of mismatch rates, destructive step last and separate.</li>
+</ul>
+<h3 id="sec-9-2-fowler-parallel-change-expand-contract">9.2 Fowler — Parallel Change (expand/contract)</h3>
+<ul>
+<li>Three steps: <strong>expand</strong> (add new interface/data structure), <strong>migrate</strong> (move callers/data in batches), <strong>contract</strong> (remove old only when unused).</li>
+<li><strong>Failure model:</strong> big-bang rename breaks callers that still use old API/schema during rolling deploy/rollback.</li>
+<li><strong>Fix:</strong> keep old and new valid at once; contract only after telemetry proves no old callers/readers remain.</li>
+</ul>
+<h3 id="sec-9-3-syntaqx-zero-downtime-postgres-migrations">9.3 syntaqx — zero-downtime Postgres migrations</h3>
+<ul>
+<li><strong>Lock-aware DDL:</strong> <code>CREATE INDEX CONCURRENTLY</code> instead of blocking index creation; add constraints <code>NOT VALID</code> then <code>VALIDATE CONSTRAINT</code>; set <code>lock_timeout</code> (and retry) so DDL fails instead of queueing behind long queries and blocking everything; check lock queues.</li>
+<li><strong>Backfill in batches</strong> with resumable keys and throttling; <strong>shipping order:</strong> expand schema → deploy dual-write/read-compatible code → backfill → switch reads → stop old writes → contract. Removing old columns only in a later release after rollback window.</li>
+<li><strong>Failure model:</strong> DDL waits behind and then blocks subsequent queries (lock queue pile-up); long transactions hold locks and bloat; deploy order mismatch causes writes to be lost or reads of null.</li>
+</ul>
+<h3 id="sec-9-4-github-gh-ost">9.4 GitHub <code>gh-ost</code></h3>
+<ul>
+<li>Online MySQL schema change via <strong>ghost (shadow) table</strong>: copy rows from original to ghost, read binlog changes, replay/apply to ghost, then <strong>atomic cut-over</strong> (rename/swap). Designed for large/hot tables without blocking writes and with pausable/throttled load.</li>
+<li><strong>Failure model:</strong> triggers-based online DDL overloads busy servers; direct <code>ALTER TABLE</code> copies table while holding locks.</li>
+<li><strong>Fix:</strong> external binlog-driven copy and atomic cut-over; still must coordinate app code, schema compatibility and rollback window.</li>
+</ul>
+<h3 id="sec-9-5-direct-answer-carried-into-curriculum-module-13-draft-24-and-25">9.5 Direct answer carried into curriculum (module 13 / draft #24 and 25)</h3>
+<ul>
+<li>Split <strong>routine live data edits</strong> from <strong>schema migrations</strong>: routine edits go through an admin API with auth, idempotency, optimistic concurrency, audit trail, approval/dry-run and compensating ledger; schema edits use expand/dual-write/backfill/read-cutover/stop-old-writes/contract with lock-aware DDL or <code>gh-ost</code>.</li>
+<li>Hard cases still exist (type rewrites, reshards, engine moves); require replication/dual-run/checksums/cutover plan and possibly a scheduled window.</li>
+<li>Game-specific twist: <strong>a live match cannot be migrated mid-tick</strong>; keep client/server builds compatible via versioning and matchmaker/build rules; config/flags must be understandable by existing builds.</li>
+</ul>
+<hr>
+<h2 id="sec-10-cross-source-synthesis-what-the-sources-agree-on">10. Cross-source synthesis: what the sources agree on</h2>
+<h3 id="sec-10-1-failure-model-taxonomy">10.1 Failure-model taxonomy</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Failure model</th>
+<th>Seen in</th>
+<th>Primary fix / modern solution</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Physics/feel</strong></td>
+<td>Input delay, interpolation trade-off, rubber-banding, correction pops</td>
+<td>Gaffer; UDK; mas “What is lag?”</td>
+<td>Prediction, reconciliation, replay, interpolation, lag comp; keep client/server sim in sync and test corrections.</td>
+</tr>
+<tr>
+<td><strong>Determinism</strong></td>
+<td>Lockstep desync from RNG/float/platform/order</td>
+<td>Gaffer; 1500 Archers</td>
+<td>Fixed-point/deterministic math, seeded synced RNG, checksums, recorded replays, sync tools.</td>
+</tr>
+<tr>
+<td><strong>Transport</strong></td>
+<td>TCP head-of-line blocking, UDP loss/reorder/dup, reliable-UDP bugs</td>
+<td>mas “What is lag?”; 1500 Archers; Quilkin talk</td>
+<td>UDP + sequence/ack + redundancy + application-level reliability; avoid TCP for realtime; verify transports.</td>
+</tr>
+<tr>
+<td><strong>Bandwidth/CPU</strong></td>
+<td>Replication overload, actor/function floods, O(n²) delivery, quantized ticks</td>
+<td>UDK; mas FPS scaling; 1500 Archers; Agones</td>
+<td>Relevancy, prioritization, quantization/delta, subticks, interest management, split player/world servers, auto-scaling.</td>
+</tr>
+<tr>
+<td><strong>Environment</strong></td>
+<td>Hitches, low FPS, noisy neighbors, broken hardware, Wi-Fi, mid-match changes</td>
+<td>mas “What is lag?”; UDK</td>
+<td>Telemetry, health checks, host isolation, debug toggles, test in realistic conditions, don’t gate correction behind thresholds.</td>
+</tr>
+<tr>
+<td><strong>Matchmaking</strong></td>
+<td>Fragmented pools, bad routing, cross-region parties, latency divergence, low/high-ping advantage</td>
+<td>mas locations/matchmaker; Mandel packing</td>
+<td>Regional hubs, latency maps, 50/100 ms thresholds, warm bodies, rematch breakup, cap lag comp, skill/latency analytics.</td>
+</tr>
+<tr>
+<td><strong>Topology</strong></td>
+<td>Host advantage/cheating/host migration/NAT; single monolithic server; exposed IP; DDoS</td>
+<td>Mandel P2P/relay/Agones+Quilkin</td>
+<td>Dedicated authoritative servers, relays, Quilkin UDP proxies, routing tokens, load balancing, redundancy.</td>
+</tr>
+<tr>
+<td><strong>Orchestration</strong></td>
+<td>Killing allocated servers; cold-start gaps; unhealthy zombies; swiss-cheese cluster</td>
+<td>Agones; Mandel packing; Titanfall/Multiplay</td>
+<td>GameServer/Fleet/SDK lifecycle, health checks, buffer autoscaler, Packed vs Distributed, rolling updates.</td>
+</tr>
+<tr>
+<td><strong>Data</strong></td>
+<td>DB bottleneck; spiky launch; inconsistent replicas; unsafe live migration; double grants</td>
+<td>Mandel DB talk; Stripe/Fowler/syntaqx/gh-ost</td>
+<td>Read replicas, sharding/proxy, runtime scaling, load tests, expand/contract, batched backfill, idempotent audited admin ledger.</td>
+</tr>
+<tr>
+<td><strong>Security/trust</strong></td>
+<td>Client authority, speedhack/aimbot/wallhack, lag switches, token leakage</td>
+<td>Gaffer; UDK; mas; Mandel; Quilkin</td>
+<td>Server authority, validation, hidden-info filtering, lag-comp caps, token/access control, rate limits, anti-cheat.</td>
+</tr>
+</tbody></table></div>
+<h3 id="sec-10-2-evolution-of-solutions-across-the-sources">10.2 Evolution of solutions across the sources</h3>
+<ol>
+<li><strong>Early lockstep (Doom era / Age of Empires):</strong> commands not state; fails on non-determinism and slowest peer → fixed by deterministic discipline + turn scheduling/speed control (1500 Archers), still dominant for RTS.</li>
+<li><strong>Pure client/server &amp; prediction (QuakeWorld / UDK):</strong> authoritative server + client-side prediction/replay and lag compensation; adds cost, shared code, corrections and lag-comp fairness problems.</li>
+<li><strong>Modern genre-specific models (mas network models):</strong> distributed authority, CSP+remote simulation, rollback, lockstep+relay/authoritative server; there is no universal model. Wrong model cannot be patched out.</li>
+<li><strong>Production backend (mas scaling posts, Mandel, Agones):</strong> separate player servers, world servers, DB and delivery; UDP/XDP/AF_XDP for scale; Agones for orchestrating stateful game servers; proxies/Quilkin for UDP access/metrics; network acceleration for bad routes.</li>
+<li><strong>Live operations (Stripe/Fowler/syntaqx/gh-ost):</strong> migrations as multi-deploy compatibility discipline, not one SQL command; admin actions through audited ledger APIs.</li>
+</ol>
+<h3 id="sec-10-3-source-links-and-artifacts">10.3 Source links and artifacts</h3>
+<ul>
+<li>Gaffer: <code>https://gafferongames.com/post/what_every_programmer_needs_to_know_about_game_networking/</code></li>
+<li>“1500 Archers on a 28.8”: <code>https://www.gamedeveloper.com/programming/1500-archers-on-a-28-8-network-programming-in-age-of-empires-and-beyond</code></li>
+<li>UDK Networking Overview: extracted locally at <code>/home/jinx/.local/share/opencode/tool-output/tool_2b23b8204001j0yeY4ceZgwSp5</code> (source: UDK <em>Unreal Networking Architecture</em> docs).</li>
+<li>Más Bandwidth: <code>https://mas-bandwidth.com/</code> (16 sitemap posts; parsed copies in <code>/tmp/opencode/research/mas/</code>).</li>
+<li>multiplayernetworking: <code>https://multiplayernetworking.com/</code>.</li>
+<li>Agones docs: <code>https://agones.dev/site/docs/</code>; example: <code>https://github.com/googleforgames/agones/tree/release-1.51.0/examples/simple-game-server</code>.</li>
+<li>Mark Mandel talks: <code>Nl_FIGFtYdc</code>, <code>5tv4Z4FcD74</code>, <code>CcfxgDIWkz4</code>, <code>XtyNJWVyCfs</code>, <code>4fI7jMu2K0o</code>, <code>RHOHkIYdrqw</code> (transcripts in <code>/tmp/opencode/research/mandel/</code>).</li>
+<li>Stripe online migrations: <code>https://stripe.com/blog/online-migrations</code>; Fowler ParallelChange: <code>https://martinfowler.com/bliki/ParallelChange.html</code>; syntaqx: <code>https://syntaqx.com/blog/zero-downtime-postgres-migrations/</code>; gh-ost: <code>https://github.com/github/gh-ost</code>.</li>
+</ul>
+<h3 id="sec-10-4-what-remains-unverified">10.4 What remains unverified</h3>
+<ul>
+<li><strong>“Gaming Backend Notes”</strong> — no unique source found; module 15 backend map is provisional (grounded in Agones, Mandel and supplemental DB/backend patterns).</li>
+<li><strong>Sandboxing talk</strong> — <code>CcfxgDIWkz4</code> is the DB talk; module 26 stays parked.</li>
+<li><strong>ChatGPT share link</strong> — inaccessible; no claims from it.</li>
+<li><strong>Exact bad-network prevalence</strong> — cite as “roughly 5–10% at any time and 60–90% monthly, depending on the mas article,” not a single fixed number.</li>
+<li><strong>Agones/example version gap</strong> — docs 1.63.0 vs example <code>release-1.51.0</code>; verify when building VM labs.</li>
+</ul>
+</article>
+      </div>
+    </main>
+
+    <footer class="plan-footer">
+      <div class="plan-footer-links">
+        <a href="/learn-gaming-netcode/">← Back to Learn Gaming Netcode</a>
+        <a href="/learn-gaming-netcode/curriculum.html">Roadmap</a>
+        <a href="/learn-gaming-netcode/source-inventory.html">Sources</a>
+        <a href="/learn-gaming-netcode/zero-to-hundred-plan.html">0→1→100</a>
+      </div>
+      <span>Generated from <code>research/source-inventory.md</code> · static GitHub Pages snapshot</span>
+    </footer>
+
+    <script>
+      (function () {
+        var links = Array.prototype.slice.call(document.querySelectorAll('.plan-toc a[href^="#"]'));
+        if (!links.length || !('IntersectionObserver' in window)) return;
+        var byId = {};
+        links.forEach(function (link) {
+          var id = decodeURIComponent(link.getAttribute('href').slice(1));
+          byId[id] = link;
+        });
+        var targets = Object.keys(byId)
+          .map(function (id) { return document.getElementById(id); })
+          .filter(Boolean);
+        function setActive(id) {
+          links.forEach(function (link) {
+            var isActive = link.getAttribute('href') === '#' + id;
+            link.classList.toggle('is-active', isActive);
+          });
+        }
+        if (targets.length) setActive(targets[0].id);
+        var visible = new Map();
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            visible.set(entry.target.id, entry.isIntersecting);
+          });
+          for (var i = 0; i < targets.length; i++) {
+            if (visible.get(targets[i].id)) {
+              setActive(targets[i].id);
+              break;
+            }
+          }
+        }, { rootMargin: '-96px 0px -68% 0px', threshold: 0 });
+        targets.forEach(function (target) { observer.observe(target); });
+      })();
+    </script>
+  </body>
+</html>

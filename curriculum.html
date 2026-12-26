@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Roadmap preview: the full curriculum and source map for Learn Gaming Netcode. 13 modules are live today, including the six new Level 4 production labs." />
+    <meta name="description" content="Roadmap and source map for Learn Gaming Netcode: 13 live modules, the full draft module map, sources, labs and reconciled numbering." />
     <meta name="theme-color" content="#ffffff" />
-    <meta property="og:title" content="Full curriculum & source map — Learn Gaming Netcode" />
-    <meta property="og:description" content="The proposed advanced netcode and game backend / live operations tracks, with sources, labs and open decisions." />
+    <meta property="og:title" content="Full curriculum &amp; source map — Learn Gaming Netcode" />
+    <meta property="og:description" content="The full module map, sources, labs, shipped Level 4 production labs and open decisions for Learn Gaming Netcode." />
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/learn-gaming-netcode/favicon.svg" />
     <title>Full curriculum &amp; source map — Learn Gaming Netcode</title>
@@ -127,6 +127,46 @@
       border-color: var(--accent-border);
       background: var(--accent-soft);
       color: var(--accent-ink);
+    }
+
+    .doc-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 22px;
+    }
+
+    .doc-switcher a {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 82%, transparent);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 550;
+      line-height: 1.3;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+    }
+
+    .doc-switcher a:hover {
+      border-color: var(--accent-border);
+      color: var(--accent-ink);
+    }
+
+    .doc-switcher a[aria-current='page'] {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .plan-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      align-items: center;
     }
 
     .plan-hero-actions {
@@ -556,19 +596,22 @@
         <div class="plan-hero-inner">
           <span class="plan-eyebrow">
             <span class="plan-eyebrow-dot" aria-hidden="true"></span>
-            Learn Gaming Netcode · Planning preview
+            Learn Gaming Netcode · Roadmap
           </span>
           <h1>Full curriculum &amp; source map</h1>
           <p class="plan-lede">
-            Roadmap and source map for Learn Gaming Netcode: the seven core netcode
-            labs, the six new production labs now live in the browser, and the remaining
-            advanced netcode and backend tracks still to build.
+            Roadmap and source map for Learn Gaming Netcode: the seven core netcode labs, the six Level 4 production labs now live in the browser, and the remaining advanced netcode and backend tracks still to build.
           </p>
           <div class="plan-meta">
             <span class="plan-chip plan-chip-accent">First wave live — 6 new labs</span>
             <span class="plan-chip">13 modules live today</span>
             <span class="plan-chip">Updated 26 Dec 2026</span>
           </div>
+          <nav class="doc-switcher" aria-label="Curriculum documents">
+            <a href="/learn-gaming-netcode/curriculum.html" aria-current="page">Roadmap &amp; source map</a>
+            <a href="/learn-gaming-netcode/source-inventory.html">Source inventory</a>
+            <a href="/learn-gaming-netcode/zero-to-hundred-plan.html">0 → 1 → 100 plan</a>
+          </nav>
           <div class="plan-hero-actions">
             <a class="btn btn-primary" href="/learn-gaming-netcode/">
               Open 13-module site
@@ -606,12 +649,18 @@
         <li class="toc-item">
           <a class="toc-link toc-h2" href="#sec-6-open-decisions-before-any-implementation">6. Open decisions before any implementation</a>
         </li>
+        <li class="toc-item">
+          <a class="toc-link toc-h2" href="#sec-7-reconciliation-source-pass-and-deliverable-addendum-26-dec-2026">7. Reconciliation, source pass &amp; deliverable addendum (26 Dec 2026)</a>
+          <ul class="plan-toc-sub"><li><a class="toc-link toc-h3" href="#sec-7-1-what-changed-since-the-original-map-was-written">7.1 What changed since the original map was written</a></li><li><a class="toc-link toc-h3" href="#sec-7-2-public-order-draft-id-crosswalk">7.2 Public-order ↔ draft-ID crosswalk</a></li><li><a class="toc-link toc-h3" href="#sec-7-3-refresh-of-earlier-decisions">7.3 Refresh of earlier decisions</a></li><li><a class="toc-link toc-h3" href="#sec-7-4-source-corrections-carried-forward">7.4 Source corrections carried forward</a></li></ul>
+        </li>
           </ul>
         </aside>
 
-        <article class="plan-body"><div class="callout"><p><strong>Status:</strong> first implementation wave shipped. The original seven modules stay intact, and six new Level 4 production labs are live in the browser: 08 <em>Is It Even the Network?</em>, 09 <em>Same Inputs, Same World</em>, 10 <em>Packets Get Lost, Streams Get Stuck</em>, 16 <em>Your Game Server Isn&#39;t a Web API</em>, 17 <em>Fleets, Allocation &amp; Autoscaling</em>, and 24 <em>Change the Schema While Players Are Online</em>. Every other module below remains a proposal; VM, live-server and real-game labs are deferred.
+        <article class="plan-body"><div class="callout"><p><strong>Status:</strong> first implementation wave shipped. The original seven modules stay intact, and six new Level 4 production labs are live in the browser: public order <strong>08</strong> <em>Is It Even the Network?</em>, <strong>09</strong> <em>Same Inputs, Same World</em>, <strong>10</strong> <em>Packets Get Lost, Streams Get Stuck</em>, <strong>11</strong> <em>Your Game Server Isn&#39;t a Web API</em>, <strong>12</strong> <em>Fleets, Allocation &amp; Autoscaling</em>, and <strong>13</strong> <em>Change the Schema While Players Are Online</em>. Draft IDs stay stable for planning: live order 11 = draft #16, live order 12 = draft #17, live order 13 = draft #24. Every other module below remains a proposal; VM, live-server and real-game labs are deferred. <strong>New companion documents:</strong> <a href="source-inventory.html">Source inventory</a> records every supplied source&#39;s concepts, failure models, fixes and modern solutions; <a href="zero-to-hundred-plan.html">0 → 1 → 100 curriculum plan</a> gives the complete staged path, prerequisites, crosswalk and electives.
 <strong>Date:</strong> 2026-12-26
-<strong>Current baseline:</strong> the seven existing modules (21 sections, ~2 h 20 min) are kept in order as Part 1, followed by the first six Level 4 production labs.</p></div>
+<strong>Current baseline:</strong> the seven existing modules (21 sections, ~2 h 20 min) are kept in order as Part 1, followed by the first six Level 4 production labs. Deployed site: <code>https://pranav767.github.io/learn-gaming-netcode/</code> (static GitHub Pages).</p></div>
+<p><strong>Reconciliation note (26 Dec 2026):</strong> this map is preserved additively. Section 4 keeps the original draft numbers (#01–#26) as stable planning IDs; the public site order is L01–L13. Live L08–L10 equal draft #08–#10, while live L11–L13 equal draft #16, #17 and #24. See §7 for the full crosswalk, refreshed decisions and links.</p>
+<hr>
 <h2 id="sec-1-the-shape-in-one-page">1. The shape in one page</h2>
 <p>Keep the current product rhythm everywhere: <strong>plain-language lesson → code-edit lab with deterministic checks and a simulation proof → short recap and self-explaining quiz.</strong> Browser-first, static, <code>localStorage</code> progress, no install.</p>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
@@ -650,6 +699,7 @@
 <li><strong>Candidate</strong> — needs source confirmation or is genuinely optional.</li>
 </ul>
 <p><strong>Suggested build order if we want a small first proof wave:</strong> 08 <em>Is It Even the Network?</em>, 09 <em>Same Inputs, Same World</em>, 10 <em>Packets Get Lost, Streams Get Stuck</em>, 16 <em>Your Game Server Isn&#39;t a Web API</em>, 17 <em>Fleets, Allocation &amp; Autoscaling</em>, 24 <em>Change the Schema While Players Are Online</em>. That wave exercises trace, sim, code, and backend-style labs without yet needing any VM.</p>
+<p><strong>Update:</strong> that six-module wave is now <strong>live</strong> as public order L08–L13. The public site uses contiguous display orders (L08–L13) while this map&#39;s draft #16/#17/#24 remain the stable planning IDs for those three shipped labs; future modules should retain draft IDs in cross-references until a display order is assigned.</p>
 <hr>
 <h2 id="sec-2-what-the-sources-actually-support">2. What the sources actually support</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
@@ -726,6 +776,7 @@
 <li><strong>Sandboxing video:</strong> <code>https://www.youtube.com/watch?v=CcfxgDIWkz4</code> is <em>Databases for Games, Drawn Badly</em>. If there was a separate sandboxing talk/video, we need its link before grounding a sandboxing module. A candidate module is drafted as <strong>26</strong> but marked candidate.</li>
 <li><strong>&quot;Gaming Backend Notes&quot;:</strong> please share the link/file or confirm the provisional domain map is an acceptable substitute.</li>
 </ol>
+<p><strong>Update after full source pass (see §7 and <a href="source-inventory.html">source inventory</a>):</strong> both remain open; neither blocks the shipped or planned core path. Two additional source checks: (a) mas bad-network prevalence differs between posts (~10% at any time / ~60% monthly in <em>What is lag?</em> and the acceleration post vs ~5–10% / ~90% monthly in <em>XDP for Game Programmers</em>) — cite the approximate range and the disagreement; (b) Agones docs were read from the current site (1.63.0) while <code>examples/simple-game-server</code> is pinned to <code>release-1.51.0</code> — verify feature gates against the chosen release before VM labs. The ChatGPT share link remained inaccessible and contributes no claims.</p>
 <hr>
 <h2 id="sec-3-direct-answer-changing-a-live-database-without-maintenance-mode">3. Direct answer: changing a live database without maintenance mode</h2>
 <p>This is a product question as much as a technical one, so the curriculum should answer it explicitly rather than hide it inside a DBA lesson.</p>
@@ -750,6 +801,9 @@ Old and new app versions must coexist during rolling deploys and rollbacks. Use 
 <p>Also include the game-specific twist: a running match cannot be schema-migrated mid-tick. Matchmaking must keep compatible client/server builds together, and config/flags should be versioned and keyed to builds that understand them.</p>
 <hr>
 <h2 id="sec-4-the-full-module-and-lab-map">4. The full module &amp; lab map</h2>
+<blockquote>
+<p><strong>Numbering reconciliation (added 26 Dec 2026):</strong> the headings below keep the original draft numbers (#01–#26) as stable planning IDs. The public site order is separate: shipped modules are L01–L07 = #01–#07, L08 = #08, L09 = #09, L10 = #10, <strong>L11 = #16</strong>, <strong>L12 = #17</strong>, <strong>L13 = #24</strong>. Draft #11–#15, #18–#23 and #25–#26 are unbuilt proposals. Do not confuse public order 11–13 with draft #11–#13 below. See <a href="zero-to-hundred-plan.html">0 → 1 → 100 curriculum plan</a> for each module&#39;s stage, prerequisites, failure models, fixes and modern solutions.</p>
+</blockquote>
 <h3 id="sec-part-1-core-netcode-existing-unchanged-in-scope">Part 1 — Core netcode (existing, unchanged in scope)</h3>
 <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable table"><table>
 <thead>
@@ -1003,7 +1057,6 @@ Old and new app versions must coexist during rolling deploys and rollbacks. Use 
 <td>Source <strong>unconfirmed</strong>; Agones/Kubernetes security docs; CNCF &quot;Sandbox&quot; is a different use of the word</td>
 </tr>
 </tbody></table></div>
-<hr>
 <h2 id="sec-5-part-4-capstones-and-real-environments-future-only-not-being-built-now">5. Part 4 — Capstones and real environments (future only, not being built now)</h2>
 <p>These are deliberately parked so the browser-first static product bar stays intact.</p>
 <ul>
@@ -1027,13 +1080,240 @@ Old and new app versions must coexist during rolling deploys and rollbacks. Use 
 <li><strong>Capstones/VMs:</strong> confirm browser-only now with CP-1, and treat all VM/real-game labs as a later phase.</li>
 </ol>
 <p>No implementation work should start until these are settled.</p>
+<hr>
+<h2 id="sec-7-reconciliation-source-pass-and-deliverable-addendum-26-dec-2026">7. Reconciliation, source pass &amp; deliverable addendum (26 Dec 2026)</h2>
+<h3 id="sec-7-1-what-changed-since-the-original-map-was-written">7.1 What changed since the original map was written</h3>
+<ul>
+<li><strong>Six shipped labs are live</strong> at public orders <strong>L08–L13</strong>; the original seven modules remain Part 1 in the same order. No module was deleted.</li>
+<li><strong>Numbering is explicitly reconciled</strong> rather than overwritten: draft IDs #01–#26 remain stable; shipped L11/L12/L13 map to #16/#17/#24. Future proposals keep draft IDs until they ship and receive the next available public order (L14+).</li>
+<li><strong>Full source pass completed:</strong> <a href="source-inventory.html">source inventory</a> covers Gaffer, <em>1500 Archers on a 28.8</em>, UDK Networking Overview, all 16 mas-bandwidth sitemap posts, multiplayernetworking.com (index reading map), Agones docs (1.63.0) and <code>examples/simple-game-server</code> (<code>release-1.51.0</code>), six Mark Mandel talks, and Stripe/Fowler/syntaqx/gh-ost live database-change sources.</li>
+<li><strong>0 → 1 → 100 plan completed:</strong> <a href="zero-to-hundred-plan.html">zero-to-hundred-plan</a> gives stages, prerequisites, per-module concepts, failure models, fixes/modern solutions, labs/proofs, exit checks, specialisation paths, capstones and deferred VM/real-game labs.</li>
+<li><strong>Delivery:</strong> static GitHub Pages at <code>https://pranav767.github.io/learn-gaming-netcode/</code>; generated pages at <code>/curriculum.html</code>, <code>/source-inventory.html</code>, <code>/zero-to-hundred-plan.html</code>. No tunnel dependency.</li>
+</ul>
+<h3 id="sec-7-2-public-order-draft-id-crosswalk">7.2 Public-order ↔ draft-ID crosswalk</h3>
+<div class="table-wrap table-wide" tabindex="0" role="region" aria-label="Scrollable table"><table>
+<thead>
+<tr>
+<th>Public order</th>
+<th>Module</th>
+<th>Draft ID</th>
+<th>Status</th>
+<th>Stage</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>L01</td>
+<td>Feel the Lag</td>
+<td>#01</td>
+<td>Live</td>
+<td>0→1</td>
+</tr>
+<tr>
+<td>L02</td>
+<td>Tick Rate Trade-off</td>
+<td>#02</td>
+<td>Live</td>
+<td>0→1</td>
+</tr>
+<tr>
+<td>L03</td>
+<td>Smooth Remote Players</td>
+<td>#03</td>
+<td>Live</td>
+<td>0→1</td>
+</tr>
+<tr>
+<td>L04</td>
+<td>Predict Your Input</td>
+<td>#04</td>
+<td>Live</td>
+<td>1</td>
+</tr>
+<tr>
+<td>L05</td>
+<td>Reconcile &amp; Replay</td>
+<td>#05</td>
+<td>Live</td>
+<td>1</td>
+</tr>
+<tr>
+<td>L06</td>
+<td>Rubber-band Detective</td>
+<td>#06</td>
+<td>Live</td>
+<td>1</td>
+</tr>
+<tr>
+<td>L07</td>
+<td>Lag Compensation</td>
+<td>#07</td>
+<td>Live</td>
+<td>1</td>
+</tr>
+<tr>
+<td>L08</td>
+<td>Is It Even the Network?</td>
+<td>#08</td>
+<td>Live</td>
+<td>1</td>
+</tr>
+<tr>
+<td>L09</td>
+<td>Same Inputs, Same World</td>
+<td>#09</td>
+<td>Live</td>
+<td>1</td>
+</tr>
+<tr>
+<td>L10</td>
+<td>Packets Get Lost, Streams Get Stuck</td>
+<td>#10</td>
+<td>Live</td>
+<td>1</td>
+</tr>
+<tr>
+<td>L11</td>
+<td>Your Game Server Isn&#39;t a Web API</td>
+<td><strong>#16</strong></td>
+<td>Live</td>
+<td>100</td>
+</tr>
+<tr>
+<td>L12</td>
+<td>Fleets, Allocation &amp; Autoscaling</td>
+<td><strong>#17</strong></td>
+<td>Live</td>
+<td>100</td>
+</tr>
+<tr>
+<td>L13</td>
+<td>Change the Schema While Players Are Online</td>
+<td><strong>#24</strong></td>
+<td>Live</td>
+<td>100</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Rewind the Whole Match</td>
+<td>#11</td>
+<td>Proposal (Advanced)</td>
+<td>100</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Who Gets the Bandwidth?</td>
+<td>#12</td>
+<td>Proposal (Core)</td>
+<td>100</td>
+</tr>
+<tr>
+<td>—</td>
+<td>The Server Is the Man</td>
+<td>#13</td>
+<td>Proposal (Core)</td>
+<td>100</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Bits on the Wire</td>
+<td>#14</td>
+<td>Proposal (Candidate/elective)</td>
+<td>100</td>
+</tr>
+<tr>
+<td>—</td>
+<td>The Other Half of Online</td>
+<td>#15</td>
+<td>Proposal (Core; backend map provisional)</td>
+<td>100</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Rooms, Seats &amp; Reuse</td>
+<td>#18</td>
+<td>Proposal (Advanced)</td>
+<td>100</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Update the Fleet Without Kicking Players Out</td>
+<td>#19</td>
+<td>Proposal (Core)</td>
+<td>100</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Where on Earth Should the Servers Live?</td>
+<td>#20</td>
+<td>Proposal (Core)</td>
+<td>100</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Matchmaking Is a Latency Product</td>
+<td>#21</td>
+<td>Proposal (Core)</td>
+<td>100</td>
+</tr>
+<tr>
+<td>—</td>
+<td>When the Direct Path Fails</td>
+<td>#22</td>
+<td>Proposal (Advanced/elective)</td>
+<td>100</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Databases at Launch</td>
+<td>#23</td>
+<td>Proposal (Core)</td>
+<td>100</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Fix Live Player Data Safely</td>
+<td>#25</td>
+<td>Proposal (Core)</td>
+<td>100</td>
+</tr>
+<tr>
+<td>—</td>
+<td>Sandboxing &amp; Blast Radius</td>
+<td>#26</td>
+<td><strong>Parked</strong> — source unconfirmed</td>
+<td>100</td>
+</tr>
+</tbody></table></div>
+<h3 id="sec-7-3-refresh-of-earlier-decisions">7.3 Refresh of earlier decisions</h3>
+<ol>
+<li><strong>First proof wave</strong> (#1 in §6): completed — live as L08–L13.</li>
+<li><strong>Ordering</strong> (#3): resolved for shipped modules — L01–L07 stay Part 1; L08–L13 stay in current public order; draft IDs remain in documentation. Future display ordering is a plan-level decision, not a reason to renumber live labs.</li>
+<li><strong>Capstones/VMs</strong> (#6): confirmed browser-only for the main path; VM V1–V4 and real-game edits remain deferred and non-blocking.</li>
+<li><strong>Module count</strong> (#5): all proposals retained; <a href="zero-to-hundred-plan.html">zero-to-hundred plan</a> §3 proposes Wave 2/Wave 3 sequencing and optional merges (e.g. #14 into #12) without deleting IDs.</li>
+<li><strong>Still open:</strong> intended source for sandboxing (#26) and the &quot;Gaming Backend Notes&quot; link/file (#15). Neither blocks the static path.</li>
+<li><strong>No implementation work should start until these are settled</strong> applied to the original pre-first-wave plan; the six-module browser wave is now shipped and the remaining proposals above still require explicit prioritisation before build.</li>
+</ol>
+<h3 id="sec-7-4-source-corrections-carried-forward">7.4 Source corrections carried forward</h3>
+<ul>
+<li><code>CcfxgDIWkz4</code> = <em>Databases for Games, Drawn Badly</em> (17 Jul 2020), <strong>not</strong> sandboxing.</li>
+<li>Mark Mandel&#39;s six talks verified: <code>Nl_FIGFtYdc</code> dedicated servers, <code>5tv4Z4FcD74</code> packing, <code>CcfxgDIWkz4</code> databases, <code>XtyNJWVyCfs</code> P2P, <code>4fI7jMu2K0o</code> relay servers, <code>RHOHkIYdrqw</code> Agones + Quilkin.</li>
+<li>Bad-network prevalence: quote approximate range (mas <em>What is lag?</em>/acceleration ~10% at any time, ~60% monthly; <em>XDP for Game Programmers</em> ~5–10%, ~90% monthly).</li>
+<li>Agones docs 1.63.0 vs example <code>release-1.51.0</code>: verify feature gates before VM labs.</li>
+<li>ChatGPT share link inaccessible; &quot;Gaming Backend Notes&quot; unverified; backend domain map is provisional.</li>
+<li>2026 mas posts (AWS GameLift free egress, Multiplay shutdown, 1000-player space game) are dated context; space-game 10–20 Mbps/player is a distinct design from the 1M-player FPS ~1 Mbps thought experiment.</li>
+</ul>
 </article>
       </div>
     </main>
 
     <footer class="plan-footer">
-      <a href="/learn-gaming-netcode/">← Back to Learn Gaming Netcode</a>
-      <span>Roadmap preview generated from <code>research/curriculum-map.md</code> · temporary share</span>
+      <div class="plan-footer-links">
+        <a href="/learn-gaming-netcode/">← Back to Learn Gaming Netcode</a>
+        <a href="/learn-gaming-netcode/curriculum.html">Roadmap</a>
+        <a href="/learn-gaming-netcode/source-inventory.html">Sources</a>
+        <a href="/learn-gaming-netcode/zero-to-hundred-plan.html">0→1→100</a>
+      </div>
+      <span>Generated from <code>research/curriculum-map.md</code> · static GitHub Pages snapshot</span>
     </footer>
 
     <script>
